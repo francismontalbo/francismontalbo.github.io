@@ -236,6 +236,16 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 #entry-seal.aiming :is(#entry-name,#entry-heading,.seal-options){opacity:0;transition:opacity .14s}
 #entry-seal.repeating :is(#entry-name,#entry-heading,.seal-options){visibility:hidden}
 #entry-seal .yumi{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+/* Only the archer is visible between the seal fade and the flyby.
+   Visibility keeps the geometry and the paused brush clocks intact. */
+html.covered.yumi-focus body>:not(#entry-seal),
+html.covered.yumi-focus .seal-face{visibility:hidden!important}
+html.covered.yumi-focus body::before,html.covered.yumi-focus body::after{display:none!important}
+html.covered.yumi-focus #entry-seal.aiming{background:#100b09}
+#entry-seal.aiming .leaflet{animation-play-state:paused!important}
+#entry-seal.aiming:not(.breaking){transform:translateZ(0);contain:strict;backface-visibility:hidden}
+#entry-seal.aiming .seal-print{will-change:transform,opacity}
+#entry-seal.aiming .yumi{transform:translateZ(0);contain:strict;backface-visibility:hidden}
 #entry-seal.breaking{pointer-events:none;animation:seal-exit .76s ease-out both}
 .breaking .seal-sky,.breaking .seal-flecks{animation:seal-ring .68s ease-out both}
 .breaking .seal-fracture{animation:seal-split .265s ease-out both}
@@ -434,61 +444,288 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   </div>
 </dialog>
 <script>
-// The archer is a painted plate. The asymmetric yumi, string, arrow
-// and gold leaf share the plate's 1536 x 1024 coordinates until release.
-// The camera then follows the arrowhead back to the real seal in the DOM.
+// The guardian's shoulder, elbow, glove and bow all share the same
+// timeline. Coordinates below are independent of the device pixel ratio.
 const prepareYumi=(()=>{
 'use strict'
-const release=1.36,impact=1.94
+const release=3.72,impact=4.52
 const {sin,cos,exp,PI,min,max}=Math
 const unit=t=>min(1,max(0,t))
 const smooth=t=>(t=unit(t),t*t*(3-2*t))
-// Damped return to brace height, shared by the string and the shot.
-function springAt(t){
-  const age=max(0,t-release)
-  return 1-exp(-25*age)*(cos(25*age)+sin(25*age))
-}
 let portrait
+// One illustrated atlas, authored at 1536 x 1024. Solve the elbow in
+// three dimensions, then project the armour to the plane of the painting.
+// The shoulder and wrist are targets. The pole chooses which way the
+// joint bends without letting the elbow switch sides at extension.
+function elbow(a,b,upper,lower,px,py,pz){
+  const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z
+  const span=Math.hypot(dx,dy,dz)
+  const u=dx/span,v=dy/span,w=dz/span
+  const dot=u*px+v*py+w*pz
+  const i=px-dot*u,j=py-dot*v,l=pz-dot*w
+  const d=(span*span+upper*upper-lower*lower)/(2*span)
+  const altitude=Math.sqrt(max(0,upper*upper-d*d))/Math.hypot(i,j,l)
+  return {x:a.x+d*u+altitude*i,y:a.y+d*v+altitude*j,z:a.z+d*w+altitude*l}
+}
+function pose(t){
+  const lift=smooth((t-.13)/1.28),draw=smooth((t-.39)/1.94)
+  const age=max(0,t-release),open=smooth((age+.028)/.112)
+  const settle=smooth((t-2.07)/.63),breath=sin(t*3.18)
+  const back=smooth(age/.243),kick=exp(-9*age)*sin(age*28)
+  const torso=.114*(1-draw)-.026*settle-.032*back+.007*breath
+  const center=460+36*(1-draw)-11*back,rise=898-14*lift+9*settle+3*breath
+  const at=(x,y)=>({x:center+cos(torso)*(x-460)-sin(torso)*(y-898),
+    y:rise+sin(torso)*(x-460)+cos(torso)*(y-898),z:0})
+  // Independent neck pitch keeps the sight line level as the ribs rise.
+  const pitch=-.067*(1-lift)+.017*sin(t*4)-.042*back
+  const rear=at(224,509),lead=at(686,519)
+  const eye=at(468+130*cos(pitch)+111*sin(pitch),418+130*sin(pitch)-111*cos(pitch))
+  const x=1235+116*lift+61*draw+12*kick
+  const y=633-201*lift+21*draw+11*settle+4*breath+17*kick
+  const wrist={x:x-57,y:y+10,z:214}
+  const front=elbow(lead,wrist,376,347,.06,.42,-1)
+  // Anchor the drawing fingers to the cheek after expansion. The right
+  // hand then continues back along the jaw as the string flies forward.
+  const nx=eye.x-168+355*(1-draw),ny=eye.y+92+181*(1-lift)+13*(1-draw)
+  const bowAngle=Math.atan2(y-69-ny,x-nx)
+  const reach=Math.hypot(x-nx,y-69-ny)
+  const handX=nx-111*back,handY=ny-43*back+6*kick
+  const angle=-.21*(1-draw)-.082+.16*open+.08*back
+  const hand={x:handX-157*cos(angle)-49*sin(angle),y:handY-157*sin(angle)+49*cos(angle),z:305}
+  const joint=elbow(rear,hand,346,352,-.99,-.31-.018*draw,.22)
+  return {center,rise,torso,pitch,eye,rear,lead,front,joint,hand,wrist,handX,handY,
+    angle,open,draw,lift,back,kick,x,y,nx,ny,bowAngle,reach}
+}
+// Bake non-rectangular borders once. The live draw uses small textured
+// surfaces instead of re-clipping the entire illustration for each joint.
+function surface(width,height){
+  const c=document.createElement('canvas')
+  c.width=width;c.height=height
+  return c.getContext('2d',{willReadFrequently:true})
+}
+function armour(ctx){
+  const factor=portrait.naturalWidth/1536
+  // Each region includes overlap beneath the neighbouring plate. The
+  // lacquer cuffs hide the joints as the forearms rotate and shorten.
+  const sprite=(x,y,w,h,shape)=>{
+    const tex=surface(Math.ceil(w*factor),Math.ceil(h*factor))
+    tex.scale(tex.canvas.width/w,tex.canvas.height/h)
+    tex.translate(-x,-y)
+    tex.clip(new Path2D(shape))
+    tex.drawImage(portrait,x*factor,y*factor,w*factor,h*factor,x,y,w,h)
+    return ()=>ctx.drawImage(tex.canvas,x,y,w,h)
+  }
+  const chest=sprite(0,387,920,637,'M0 505L148 412L248 420L337 389L506 412L602 455L621 466L770 424L795 803L918 850V1024H0Z')
+  const helmet=sprite(0,0,970,491,'M0 0H970V250H726V450L621 462L562 436L504 440L391 459L276 412L150 409L0 490Z')
+  const sleeve=sprite(741,271,439,242,'M743 271H1118Q1218 364 1155 464Q1132 500 1086 501H784V444H743Z')
+  const fore=sprite(1084,295,342,205,'M1092 341L1158 298H1420V432L1108 499Q1080 415 1092 341Z')
+  const fist=sprite(1366,270,169,177,'M1380 274H1535V438H1380Q1352 390 1380 274Z')
+  const jointCover=sprite(882,628,181,182,'M1016 651Q933 612 900 663Q868 725 909 783Q958 802 1017 780Q1050 714 1016 651Z')
+  const glove=sprite(851,615,407,201,'M851 615H1258V783L1028 812H851Z')
+  const palm=sprite(1221,600,161,192,'M1221 600H1363L1378 687L1356 758L1221 789Z')
+  const fingers=[
+    [1340,650,-.46,sprite(1324,602,137,70,'M1324 617H1461V672L1388 661L1358 656L1324 640Z')],
+    [1356,675,-.21,sprite(1349,647,106,80,'M1349 654L1418 665L1448 676V715L1411 714L1349 688Z')],
+    [1352,710,.07,sprite(1347,684,99,63,'M1347 685L1419 714L1411 743L1347 723Z')],
+    [1347,735,.34,sprite(1337,718,75,54,'M1337 718L1407 739V771H1337Z')]
+  ]
+  function link(piece,a,b,ax,ay,bx,by,mirror=false){
+    const dx=b.x-a.x,dy=b.y-a.y
+    const length=Math.hypot(dx,dy),base=Math.hypot(bx-ax,by-ay)
+    ctx.save()
+    ctx.translate(a.x,a.y)
+    ctx.rotate(Math.atan2(dy,dx))
+    ctx.scale(length/base,mirror?-1:1)
+    ctx.rotate(-Math.atan2(by-ay,bx-ax))
+    ctx.translate(-ax,-ay)
+    piece()
+    ctx.restore()
+  }
+  return p=>{
+    // Rear upper arm behind the near forearm. A fixed pivot at the
+    // belt lets the torso lean into the lift and expand on the draw.
+    link(sleeve,p.rear,p.joint,825,361,1136,402,true)
+    ctx.save()
+    ctx.translate(p.center,p.rise);ctx.rotate(p.torso);ctx.translate(-460,-898)
+    chest()
+    ctx.translate(468,418);ctx.rotate(p.pitch);ctx.translate(-468,-418)
+    helmet()
+    ctx.restore()
+    ctx.save()
+    ctx.translate(p.front.x,p.front.y)
+    ctx.rotate(.35*(1-p.lift))
+    ctx.translate(-954,-714)
+    jointCover()
+    ctx.restore()
+    link(fore,p.front,p.wrist,1128,401,1412,374)
+    link(sleeve,p.lead,p.front,825,360,1130,404)
+    ctx.save()
+    ctx.translate(p.x,p.y);ctx.rotate(-.16*(1-p.draw)+.05*p.kick)
+    ctx.translate(-1465,-354)
+    fist()
+    ctx.restore()
+    link(glove,p.joint,p.hand,927,719,1242,708)
+    ctx.save()
+    ctx.translate(p.handX,p.handY);ctx.rotate(p.angle);ctx.translate(-1399,-659)
+    for(const [x,y,r,part] of fingers){
+      ctx.save()
+      ctx.translate(x,y);ctx.rotate(r*p.open);ctx.translate(-x,-y)
+      part()
+      ctx.restore()
+    }
+    palm()
+    ctx.restore()
+  }
+}
 function scene(ctx){
   const path=(d,color,width=0)=>{
     const p=new Path2D(d)
     if(width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(p)}
     else{ctx.fillStyle=color;ctx.fill(p)}
   }
-  const light=ctx.createRadialGradient(0,0,0,0,0,1)
+  const glow=surface(256,256)
+  const light=glow.createRadialGradient(128,128,0,128,128,128)
   for(const [s,c] of [[0,'#fffde1'],[.07,'#ffe09cdb'],[.27,'#ffb32775'],[.62,'#ed5b121c'],[1,'#dc300000']])light.addColorStop(s,c)
+  glow.fillStyle=light
+  glow.fillRect(0,0,256,256)
   function halo(x,y,w,h,a=1){
-    ctx.save()
-    ctx.translate(x,y)
-    ctx.scale(w,h)
-    ctx.globalAlpha*=a
-    ctx.fillStyle=light
-    ctx.fillRect(-1,-1,2,2)
-    ctx.restore()
+    const opacity=ctx.globalAlpha
+    ctx.globalAlpha=opacity*a
+    ctx.drawImage(glow.canvas,x-w,y-h,w*2,h*2)
+    ctx.globalAlpha=opacity
   }
   const metal=ctx.createLinearGradient(0,-32,0,32)
   ;['#68300b','#fac15b','#fff4af','#ad560e','#ffe190','#6f3009'].forEach((color,i)=>metal.addColorStop(i/5,color))
-  function bow(t){
-    const draw=smooth(t/1.2)
-    const spring=springAt(t)
-    const flex=draw-spring
-    const nock=407+76*(1-draw)+875*spring
-    // The longer upper limb unbends further. Keep the grip between
-    // the fingers, with the two pieces of the riser behind the fist.
-    const top=1210-345*flex,bottom=1240-248*flex
-    const arms='M1477 408 C1480 60 '+(top+55)+' -400 '+top+' -785 M1478 532 C1470 845 '+(bottom+25)+' 1110 '+bottom+' 1332'
-    path(arms,'#361404',36)
-    path(arms,'#ffeead',32)
-    path(arms,'#a86b1f',29)
-    path(arms,'#130e0c',23)
-    path(arms,'#6c200d',12)
+  // The grip is the origin. Each limb has its own string length. As
+  // draw distance grows, the tips travel down and back toward the archer.
+  function bow(p,cord){
+    const flex=unit((cord-210)/780)
+    function end(length,side){
+      const chord=length+19-68*flex
+      const x=(chord*chord+cord*cord-length*length)/(2*cord)
+      return [-x,side*Math.sqrt(chord*chord-x*x)]
+    }
+    const [a,b]=end(1270,-1),[c,d]=end(934,1)
+    ctx.save()
+    ctx.translate(p.x,p.y-69)
+    ctx.rotate(p.bowAngle)
+    const arms=new Path2D()
+    arms.moveTo(0,13)
+    arms.bezierCurveTo(32,b*.34,a+52,b*.74,a,b)
+    arms.moveTo(0,133)
+    arms.bezierCurveTo(4,d*.56,c+24,d*.78,c,d)
+    for(const [color,width] of [['#391105',34],['#ffea9d',31],['#945618',27],['#160e0a',22],['#71250e',12]]){
+      ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(arms)
+    }
     ctx.setLineDash([7,5,2,5,7,67])
-    path(arms,'#ffc666',26)
+    ctx.strokeStyle='#ecb45a';ctx.lineWidth=26;ctx.stroke(arms)
     ctx.setLineDash([])
-    const cord='M'+top+' -785L'+nock+' 397L'+bottom+' 1332'
-    path(cord,'#42130088',5)
-    path(cord,'#fff3b0',2.2)
-    halo(nock,397,47,47,.8)
+    const string=new Path2D()
+    string.moveTo(a,b);string.lineTo(-cord,0);string.lineTo(c,d)
+    ctx.strokeStyle='#310b058c';ctx.lineWidth=5;ctx.stroke(string)
+    ctx.strokeStyle='#ffebba';ctx.lineWidth=2.05;ctx.stroke(string)
+    ctx.restore()
+  }
+  const gem=surface(64,64)
+  const ruby=gem.createRadialGradient(21,18,1,32,32,32)
+  for(const [fraction,color] of [[0,'#ffe5c8'],[.12,'#ff5740'],[.32,'#e8160b'],[.8,'#850207'],[1,'#3e0203']])ruby.addColorStop(fraction,color)
+  gem.fillStyle=ruby
+  gem.beginPath();gem.arc(32,32,32,0,PI*2);gem.fill()
+  function drop(x,y,w,h,r=0){
+    if(w<=0||h<=0)return
+    ctx.save()
+    ctx.translate(x,y);ctx.rotate(r)
+    ctx.drawImage(gem.canvas,-w,-h,w*2,h*2)
+    ctx.restore()
+  }
+  function forge(t,p){
+    const formed=smooth((t-.62)/1.6),gold=smooth((t-2.17)/.87)
+    const length=(p.reach+30+238*formed)*smooth((t-.57)/.74)
+    const flame=sin(gold*PI)
+    ctx.save()
+    ctx.translate(p.nx,p.ny);ctx.rotate(p.bowAngle)
+    if(gold<1){
+      // Liquid leaves the hooked glove, stretches into a crimson vein
+      // and condenses around the patterned point. Scatter travels inward.
+      const bead=sin(PI*smooth((t-.18)/1.14))
+      if(bead>.01){
+        ctx.fillStyle='#a80808'
+        ctx.beginPath();ctx.moveTo(0,-4)
+        ctx.quadraticCurveTo(0,10,15*bead,22*bead)
+        ctx.lineTo(-14*bead,22*bead);ctx.closePath();ctx.fill()
+        drop(0,6+26*bead,20*bead,24*bead)
+      }
+      if(length>1){
+        const head=smooth((t-1.31)/.75)
+        const end=length-169*head,amp=(1-formed)*26,depth=8+amp*.38
+        const fill=ctx.createLinearGradient(0,-depth,0,depth)
+        fill.addColorStop(0,'#ff6446');fill.addColorStop(.34,'#f12715')
+        fill.addColorStop(.59,'#b10605');fill.addColorStop(1,'#500102')
+        for(let strand=0;strand<3;strand++){
+          ctx.beginPath()
+          for(let i=0;i<=32;i++){
+            const u=i/32
+            ctx.lineTo(end*u,amp*sin(PI*u)*sin(4*PI*u-t*8+strand*2.4))
+          }
+          ctx.lineCap='round'
+          ctx.lineWidth=strand===0?depth*1.62:strand===1?2:3
+          ctx.strokeStyle=strand===0?fill:strand===1?'#ff9a61':'#a5080b'
+          ctx.stroke()
+        }
+        drop(length,0,16*(1-head),13*(1-head))
+        if(head>0){
+          ctx.save()
+          ctx.translate(length,0);ctx.scale(head,head)
+          path('M0 0Q-95-13-160-46L-135-13L-190-6V6L-135 13L-160 46Q-95 13 0 0',fill)
+          path('M-3 0L-136-6L-160-46Q-83-18-3 0','#ff5738')
+          path('M-18 0L-110-6L-148-34Q-88-10-18 0','#8c0b0a')
+          path('M-142 28L-130 6L-61 3L-121 11Z','#fb3217')
+          path('M-4 0L-128-1L-135 1Z','#ffe2bc')
+          ctx.restore()
+          ctx.save();ctx.scale(head,head)
+          path('M19 0L65-31Q168-27 225 0Q168 27 65 31Z','#a20809')
+          path('M21 0L65-31L166-15L76-23Z','#ff6640')
+          path('M26 0L211-1L25 3Z','#ffdbab')
+          for(let i=0;i<13;i++){
+            const h=22-i
+            ctx.fillStyle='#ed4b2c';ctx.fillRect(75+i*8,-h,1.6,h*2)
+          }
+          ctx.restore()
+        }
+        for(let i=0;i<26;i++){
+          const phase=(t*1.19+i*.278)%1
+          const size=(1-gold)*(2+(i%5))*sin(phase*PI)
+          const dx=end*phase
+          drop(dx,(i%2?1:-1)*(1-phase)**1.6*(46+(i%6)*16),size*1.9,size,.12*cos(i))
+        }
+      }
+    }
+    // The gold front travels down the same shaft from nock to tip.
+    if(gold>0){
+      const x=gold*1355
+      ctx.save()
+      if(gold<1){
+        ctx.beginPath();ctx.rect(-180,-220,x+180,440);ctx.clip()
+      }
+      ctx.translate(1238,0);ctx.scale(1238/1333,1)
+      missile(t,0)
+      ctx.restore()
+      if(flame>.001){
+        halo(x,0,340,106,flame);halo(x,0,25,352,flame)
+        for(let i=0;i<38;i++){
+          const a=i*2.4+t*4,r=(.5+.5*sin(i*335+t*11))*120
+          ctx.fillStyle=i%3?'#ffc34b':'#fff6cf'
+          ctx.fillRect(x-95+r*cos(a),r*sin(a),flame*(3+i%9),flame*3)
+        }
+      }
+      if(t>3.02){
+        const charge=smooth((t-3.02)/.65)
+        halo(1238,0,410,44,charge)
+        halo(1238,0,20,278,charge)
+        halo(0,0,82,82,charge)
+      }
+    }
+    ctx.restore()
   }
   function missile(t,k){
     // Local origin at the point. The fletching and vanes roll in flight.
@@ -578,28 +815,41 @@ function scene(ctx){
     }
     ctx.restore()
   }
-  return {halo,bow,missile,nimbus,comet}
+  return {halo,bow,missile,nimbus,comet,forge}
 }
 function run(seal,plate,hit){
   const canvas=document.createElement('canvas')
   canvas.setAttribute('aria-hidden','true')
   canvas.className='yumi'
-  const ctx=canvas.getContext('2d')
+  // A short-lived 2D surface avoids compiling a new set of GPU
+  // programs mid-draw on a cold Chromium renderer.
+  const ctx=canvas.getContext('2d',{willReadFrequently:true})
   if(!ctx)return hit()
-  const {halo,bow,missile,nimbus,comet}=scene(ctx)
+  const {halo,bow,missile,nimbus,comet,forge}=scene(ctx)
+  const warrior=armour(ctx)
   let w,h,cy,s,ratio,frame,spent=false,stopped=false,dirty=true,origin
   const resize=()=>{dirty=true}
+  // Do not re-composite the lacquer, animated foil and hidden page under
+  // the opaque middle of the shot. Restore before the seal slides back.
+  let focused=false,budget=1
+  function focusScene(next){
+    if(next===focused)return
+    focused=next
+    document.documentElement.classList.toggle('yumi-focus',next)
+  }
   function measure(){
     const box=seal.getBoundingClientRect(),target=plate.getBoundingClientRect()
     w=box.width;h=box.height
     cy=target.top+target.height*.5-box.top
-    s=min(w/1980,h/968)
-    ratio=min(devicePixelRatio||1,2,Math.sqrt(1700000/(w*h)))
+    s=min(w/1930,h/968)
+    ratio=min(devicePixelRatio||1,2,Math.sqrt((w<700?590000:1060000)/(w*h)))
+    ratio*=budget
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
     dirty=false
   }
   function cleanup(){
+    focusScene(false)
     stopped=true
     clearTimeout(timeout)
     cancelAnimationFrame(frame)
@@ -612,6 +862,7 @@ function run(seal,plate,hit){
   function strike(){
     if(stopped||spent)return
     spent=true
+    focusScene(false)
     plate.style.removeProperty('opacity')
     plate.style.removeProperty('transform')
     hit()
@@ -623,34 +874,37 @@ function run(seal,plate,hit){
   seal.append(canvas)
   function render(t){
     if(dirty)measure()
+    const p=pose(t)
     const k=unit((t-release)/(impact-release))
-    const start=smooth(t/.26),arrival=smooth((k-.58)/.42)
+    const start=smooth(t/.29),arrival=smooth((k-.62)/.38)
     const narrow=unit((1.22-w/h)*2)
-    const travel=smooth((k-.07)/.43)
-    const zoom=1+.088*smooth(t/release)
-    const scale=s*zoom
-    const angle=-(.022+.19*narrow)*(1-travel)
-    // Move with the string up to brace height, then pull ahead for
-    // the travelling close-up. Keep the nock on the cord until release.
-    const recoil=min(1,springAt(t))*875
-    const x=-18*scale-w*(.044*narrow+travel*.99)-recoil*.94*scale*cos(angle)
-    const y=h*(.46+.083*narrow)-recoil*.94*scale*sin(angle)
-    const tip=1740+76*(1-smooth(t/1.2))+recoil
-    const power=smooth((k-.6)/.4)
-    const front=x+tip*scale*cos(angle)
-    const height=y+tip*scale*sin(angle)
-    // Track through the release, overtake the shaft and then let its
-    // tip accelerate into the centre of the stationary seal.
-    const follow=smooth((k-.114)/.194)
-    const tx=front*(1-follow)+
-      w*follow*(.915-.676*smooth((k-.15)/.68)+.261*power**3)
-    const ty=height*(1-follow)+follow*(h*(.45+.08*sin(k*PI))*(1-power)+cy*power)
-    ctx.clearRect(0,0,w,h)
+    const travel=smooth((k-.19)/.39)
+    const scale=s*(1+.082*smooth(t/release)+narrow*.115*(1-p.draw))
+    const angle=-(.018+.18*narrow)*(1-travel)
+    // The fingers open first. The arrow departs at brace height, while
+    // the bowstring overshoots, then vibrates independently of it.
+    const age=max(0,t-release),power=smooth((k-.57)/.43)
+    const n=min(1,age/.174),stroke=(1-cos(n*PI/2))*(p.reach-211)
+    const cord=age<.174?p.reach-stroke:211-76*exp(-16*(age-.174))*sin(76*(age-.174))
+    const distance=stroke+max(0,age-.174)*6950
+    const drift=min(distance,1370)*.95*scale
+    const x=w*(.026-.036*narrow)-travel*w*.87-drift*cos(angle)
+    const y=h*(.456+.086*narrow)-drift*sin(angle)
+    const pitch=angle+p.bowAngle
+    const nose=distance+1238
+    const front=x+scale*(p.nx*cos(angle)-(p.ny-397)*sin(angle)+nose*cos(pitch))
+    const height=y+scale*(p.nx*sin(angle)+(p.ny-397)*cos(angle)+nose*sin(pitch))
+    const follow=smooth((k-.19)/.186)
+    const tx=front*(1-follow)+w*follow*(.91-.694*smooth((k-.29)/.52)+.284*power**3)
+    const ty=height*(1-follow)+follow*(h*(.4+.1*sin(k*PI))*(1-power)+cy*power)
+    focusScene(start===1&&k<.56)
+    if(!focused)ctx.clearRect(0,0,w,h)
     if(t<impact){
       if(start<1||arrival>0||plate.style.opacity!=='0')plate.style.opacity=String((1-start)+arrival)
       if(travel>0)plate.style.transform='translateX('+((1-arrival)*w*.37*travel)+'px)'
-      ctx.globalAlpha=start*(1-arrival)*.85
-      ctx.fillStyle='#0e0908';ctx.fillRect(0,0,w,h)
+      ctx.globalAlpha=focused?1:start*(1-arrival)*.85
+      ctx.fillStyle=focused?'#100b09':'#0e0908'
+      ctx.fillRect(0,0,w,h)
       if(travel<1){
         ctx.save()
         ctx.globalAlpha=start*(1-travel)
@@ -659,21 +913,29 @@ function run(seal,plate,hit){
         ctx.scale(scale,scale)
         ctx.translate(0,-397)
         nimbus(t)
-        ctx.drawImage(portrait,0,0,1536,1024)
-        halo(601,306,29,9,.42+.36*smooth(t/1.2))
-        bow(t)
-        if(k>0)halo(417,397,275,218,1-travel)
+        warrior(p)
+        halo(p.eye.x,p.eye.y,42,10,.3+.6*smooth((t-2.1)/1.47))
+        bow(p,cord)
+        if(t<=release)forge(t,p)
+        else{
+          const flash=sin(PI*unit(age/.28))
+          halo(p.handX,p.handY,196,130,flash*.82)
+          halo(p.nx+stroke,p.ny,500,74,flash)
+          halo(p.nx+stroke,p.ny,16,460,flash)
+        }
         ctx.restore()
       }
-      ctx.save()
-      ctx.globalAlpha=start
-      ctx.translate(tx,ty)
-      ctx.rotate(angle+.11*sin(PI*k)-.045*power)
-      const a=scale*(1+1.06*sin(k*PI)**2*follow-.58*power)
-      ctx.scale(a,a)
-      if(k>0)comet(k)
-      missile(t,k)
-      ctx.restore()
+      if(t>release){
+        ctx.save()
+        ctx.globalAlpha=start
+        ctx.translate(tx,ty)
+        ctx.rotate(pitch*(1-follow)+(.11*sin(PI*k)-.045*power)*follow)
+        const a=scale*(1+1.06*sin(k*PI)**2*follow-.58*power)
+        ctx.scale(a*1238/1333,a)
+        comet(k)
+        missile(t,k)
+        ctx.restore()
+      }
     }else{
       const age=t-impact
       const q=unit(age/.39),r=min(w,h)*(.045+.36*(1-(1-q)**3))
@@ -703,7 +965,7 @@ function run(seal,plate,hit){
     }
     ctx.globalAlpha=1
   }
-  let last=-Infinity
+  let last=-Infinity,sampled=0,slow=0
   function paint(){
     if(stopped)return
     try{
@@ -719,7 +981,16 @@ function run(seal,plate,hit){
       const elapsed=(now-origin)/1000
       if(elapsed>=impact)strike()
       if(elapsed>=impact+.4)return cleanup()
-      if(now-last>=10){
+      if(now-last>=8){
+        // Adapt once, during the lift, only for sustained frame pressure.
+        // A single slow decode must not soften the rest of the shot.
+        if(elapsed>.36&&elapsed<1.75&&sampled<14){
+          if(now-last>22)slow++
+          if(++sampled===14&&slow>=9){
+            budget=w<700 ? .83 : .86
+            dirty=true
+          }
+        }
         last=now
         render(elapsed)
       }
@@ -734,7 +1005,7 @@ return function prepare(){
   if(!portrait||portrait.complete&&!portrait.naturalWidth){
     portrait=new Image()
     portrait.decoding='async'
-    portrait.src=innerWidth<=700?'art/guardian-768.webp':'art/guardian.webp'
+    portrait.src=innerWidth<=700?'art/guardian-draw-864.webp':'art/guardian-draw.webp'
   }
   const decoded=portrait.decode?portrait.decode().catch(()=>{}):Promise.resolve()
   return (seal,hit)=>{
@@ -747,11 +1018,13 @@ return function prepare(){
       if(!portrait.naturalWidth)return hit()
       try{stop=run(seal,plate,hit)}catch{hit()}
     }
-    Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,650)})]).then(begin)
+    Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,1150)})]).then(begin)
     return abort
   }
 }
 })()
+
+
 
 
 // Install the entrance guard before any site shortcuts become active.
@@ -3405,7 +3678,7 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=5950a17110b5"></script>
+<script defer src="soundscape.js?v=811d12511b63"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>

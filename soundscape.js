@@ -38,8 +38,8 @@ let birdTimer,stopTimer,away=false,lastBird=-1
 const buffers={},loads={},levels={},sources=new Set(),last={}
 const files={pines:'art/sound/pines.mp3',water:'art/sound/water.mp3',gestures:'art/sound/gestures.mp3'}
 if(replay)files.unseal='art/sound/unseal.mp3'
-// Garden media never blocks the opening or the main ambient tracks.
-const optional={garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'}
+// Optional effects never block the opening or the main ambient tracks.
+const optional={kiai:'art/sound/kiai.mp3',garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'}
 const soundURL=name=>new URL(optional[name]||files[name],base)
 const rand=(min,max)=>min+Math.random()*(max-min)
 const visible=()=>!document.hidden&&!away
@@ -200,7 +200,7 @@ function settleHinge(){
 }
 function stopVoices(group,delay=.12){
   if(native)return native.stop(group)
-  if(!group||group==='effects')liftRake()
+  if(!group||group==='effects'){shotID++;liftRake()}
   for(const item of sources){
     if(group&&item.group!==group)continue
     if(item.stopping)continue
@@ -228,7 +228,7 @@ function measurePadding(buffer){
 const strike=4.07325
 const clips={
   // The two catches precede a lacquer clapper and low shell resonance.
-  arrival:[0,2.8,.78,'makimono'],
+  arrival:[0,2.8,.78,'makimono'],kiai:[0,1.1,.87,'kiai'],
   // A single clock for the four pawl contacts. The breath begins after
   // the silent handle, independently of any overlapping crest pickups.
   crank:[0,.66,.71,'hotaru'],stopClick:[0,.155,.49,'pawl'],breath:[1,4,.58,'hotaru'],
@@ -264,60 +264,121 @@ function impact(when,level,rate=1){
   track(src,'effects',[amp])
   src.start(when,0)
 }
-// One finite waveform on the audio clock. The shot ends at contact so the
-// stamp keeps its own attack, even if the animation misses a frame.
+// Render the bow separately from the seal. It has a short silent lead
+// before the pull, leaving time for small batches without blocking paint.
+let shotID=0
+function* bowSamples(out,hz,release,contact){
+  const {min,max,sin,exp,PI}=Math,turn=2*PI
+  const unit=x=>min(1,max(0,x))
+  let speed=0,wood=0,grain=0,slip=0,low=0,high=0,reed=0,velocity=0
+  for(let i=0;i<out.length;i++){
+    if(i&&i%1024===0)yield
+    const t=i/hz,noise=rand(-1,1),age=t-release
+    let sample=0
+    // Irregular friction excites the wood. The slower grains sound
+    // at the first bend, with shorter intervals near the anchor.
+    if(t>.42&&t<2.32){
+      const u=(t-.42)/1.9
+      slip+=(17+83*u*u+5*sin(23*t))/hz
+      if(slip>=1){slip--;speed+=rand(.019,.055)}
+      const w=turn*(276+208*u+16*sin(t*13))/hz
+      speed=.989*speed-w*w*wood
+      wood+=speed
+      grain+=.23*(noise-grain)
+      sample=(wood*(.46+.27*grain)+.047*grain)*unit(u*6)*unit((1-u)*6)
+    }
+    // A low pressure wave under the drop and the change of colour.
+    // The third impulse starts exactly when the fingers let go.
+    const since=t<2.2?t-.28:t<release?t-2.2:age
+    if(since>0&&since<.68){
+      const p=turn*(49*since+1.85*(1-exp(-31*since)))
+      const amount=t<2.2?.34:t<release?.52:.63
+      const decay=(1-exp(-315*since))*exp(-8*since)
+      sample+=amount*decay*(sin(p)+.31*sin(2*p)+.21*sin(3*p))
+    }
+    const air=t-2.20
+    high+=.59*(noise-high)
+    low+=.046*(noise-low)
+    if(air>0&&age<0){
+      // Two inharmonic glints rise through the air. Let them die
+      // before the voice, then pull the air inward ahead of release.
+      const ring=turn*air*(638+331*air)
+      sample+=unit(air*9)*unit((1.04-air)*5)*(
+        .18*(high-low)+(.104*sin(ring)+.04*sin(2.37*ring))*exp(-air*2.4))
+      sample+=(high-low)*.37*exp(age*11)
+    }
+    if(age>=0){
+      const u=age/(contact-release)
+      // A short whip crack over a damped string, then a falling band
+      // of turbulent air as the arrow passes the listener.
+      const phi=turn*(124*age+2.9*(1-exp(-40*age)))
+      const snap=(1-exp(-1700*age))*exp(-18*age)*
+        (.29*sin(phi)+.16*sin(2.08*phi)+.12*sin(5.13*phi))
+      const w=turn*(710+1630/(1+exp(16*(u-.48))))/hz
+      velocity=.968*velocity-w*w*reed+.018*noise
+      reed+=velocity
+      const rush=(high-low+.62*reed)*(7.4*u*u*(1-u)*(1-u)+.37*exp(-68*age))
+      sample+=snap+rush+.21*noise*exp(-170*age)
+    }
+    // Round only the sharpest coincident peaks under the vocal.
+    const over=Math.abs(sample)-.5
+    if(over>0)sample=Math.sign(sample)*(.5+over/(1+over*4))
+    out[i]=sample*unit((out.length-1-i)/(hz*.028))
+  }
+}
+
 function yumiShot({detail}){
-  if(native||!active()||!levels.effects)return
-  const {release,impact}=detail||{}
-  if(!(release>0&&impact>release&&impact<=5))return
-  const start=ctx.currentTime,hz=16000,n=Math.round(release*hz)
-  const buffer=ctx.createBuffer(1,Math.round(impact*hz),hz)
-  const out=buffer.getChannelData(0),turn=2*Math.PI/hz
-  // Uneven stick-slip impulses in the bending wood excite a damped
-  // resonance. The clicks draw closer together under load.
-  let speed=0,wood=0,grain=0,phase=0
-  for(let i=0;i<n;i++){
-    const u=i/n
-    phase+=(16+79*u*u)/hz
-    if(phase>=1){phase--;speed+=rand(.02,.051)}
-    const w=turn*(312+167*u)
-    speed=.987*speed-w*w*wood
-    wood+=speed
-    grain+=.23*(rand(-1,1)-grain)
-    out[i]=(wood*(.44+.37*grain)+.03*grain)*4*u*(1-u)
+  if(!active()||!levels.effects)return
+  const {release,impact:contact}=detail||{}
+  if(!(release>0&&contact>release&&contact<=6))return
+  // The shout peaks just before the string snaps. Its short recorded
+  // tail settles 40 ms before the seal takes over.
+  const voiceAt=release-.34
+  if(native){
+    // The native fallback has no synthesis clock. Reuse the short
+    // recordings already in memory and schedule on its cancellable pool.
+    native.warmVoice()
+    cue('air',{delay:.42,rate:.78,level:.81})
+    cue('glass',{delay:2.2,rate:1.32,level:.71})
+    cue('kiai',{delay:voiceAt,space:0})
+    cue('blade',{delay:release-.12,rate:1.33,level:.85})
+    return
   }
-  // The string sheds tension rapidly. A pair of moving filter edges
-  // sweeps the turbulent air past the listener, high to low.
-  let high=0,low=0,reed=0,velocity=0
-  for(let i=n;i<out.length;i++){
-    const t=(i-n)/hz,u=(i-n)/(out.length-n)
-    const phi=2*Math.PI*(121*t+2.9*(1-Math.exp(-40*t)))
-    const snap=t>.32?0:(1-Math.exp(-1700*t))*Math.exp(-15*t)*
-      (.46*Math.sin(phi)+.26*Math.sin(2.08*phi)+.13*Math.sin(5.13*phi))
-    const pass=1/(1+Math.exp(16*(u-.48)))
-    const air=rand(-1,1)
-    high+=(.23+.46*pass)*(air-high)
-    low+=(.036+.16*pass)*(air-low)
-    const w=turn*(880+1140*pass)
-    velocity=.965*velocity-w*w*reed+.019*air
-    reed+=velocity
-    const rush=(high-low+.57*reed)*(6.88*u*u*(1-u)*(1-u)+.28*Math.exp(-92*t))
-    out[i]=(snap+rush)*Math.min(1,t*2200,(out.length-1-i)/(hz*.012))
+  const token=++shotID,start=ctx.currentTime
+  const current=()=>token===shotID&&active()&&levels.effects
+  // A late or missing voice cannot delay the seal, play over the
+  // brush, or reappear after mute, tab suspension or a new opening.
+  load('kiai').then(()=>{
+    const delay=start+voiceAt-ctx.currentTime
+    if(current()&&delay>=0)cue('kiai',{delay,space:0})
+  }).catch(()=>{})
+  const hz=16000
+  const buffer=ctx.createBuffer(1,Math.round(contact*hz),hz)
+  const samples=bowSamples(buffer.getChannelData(0),hz,release,contact)
+  function render(){
+    if(!current())return
+    const until=performance.now()+1.8
+    while(!samples.next().done){
+      if(performance.now()>=until){setTimeout(render,0);return}
+    }
+    const now=ctx.currentTime
+    if(now-start>=contact)return
+    const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
+    src.buffer=buffer
+    const pan=ctx.createStereoPanner?.()
+    if(pan){
+      pan.pan.setValueAtTime(-.24,start)
+      pan.pan.linearRampToValueAtTime(-.53,start+release)
+      pan.pan.linearRampToValueAtTime(.73,start+contact-.14)
+      pan.pan.linearRampToValueAtTime(0,start+contact)
+      src.connect(pan)
+      pan.connect(amp)
+      nodes.push(pan)
+    }else src.connect(amp)
+    track(src,'effects',nodes)
+    src.start(now,now-start)
   }
-  const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
-  src.buffer=buffer
-  const pan=ctx.createStereoPanner?.()
-  if(pan){
-    pan.pan.value=-.48
-    pan.pan.setValueAtTime(-.48,start+release)
-    pan.pan.linearRampToValueAtTime(.68,start+impact)
-    src.connect(pan)
-    pan.connect(amp)
-    nodes.push(pan)
-  }else src.connect(amp)
-  track(src,'effects',nodes)
-  const now=ctx.currentTime
-  src.start(now,now-start)
+  setTimeout(render,0)
 }
 function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=null,soft=0,damp=0,rise=.003}={}){
   const group=bird?'ambience':'effects'
@@ -774,6 +835,7 @@ function mediaPlayer(){
         el.play()?.catch(()=>{if(el.onended===ended)release(voice)})
         return voice
       }
+      if(file==='kiai')el.onended=()=>release(voice)
       if(voice.home!==offset||Math.abs(el.currentTime-offset)>.001)el.currentTime=offset
       // Bound both by the playback head and a timer, even on a slow seek.
       el.ontimeupdate=()=>{if(el.currentTime>=offset+duration)release(voice)}
@@ -842,6 +904,9 @@ function mediaPlayer(){
     stop()
     for(const el of beds){el.pause();el.volume=0}
   }
+  function warmVoice(){
+    if(!voices.some(v=>v.file==='kiai'))voices.push({el:element('kiai'),file:'kiai'})
+  }
   function scroll(){
     if(!voices.some(v=>v.file==='makimono'))voices.push({el:element('makimono'),file:'makimono'})
   }
@@ -863,7 +928,7 @@ function mediaPlayer(){
     }
   }
   const ready=file=>voices.some(v=>v.file===file&&!v.group&&v.el.readyState>=1)
-  return {start,pause,mix,play,stop,garden,scroll,release,ready}
+  return {start,pause,mix,play,stop,garden,scroll,warmVoice,release,ready}
 }
 
 function indicate(){
