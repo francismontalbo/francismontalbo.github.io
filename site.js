@@ -39,28 +39,44 @@ if(ink.complete&&!ink.naturalWidth)textName()
 const index=$('#site-index'),finder=$('#finder')
 const settings=$('[data-action=motion]'),replay=$('[data-action=opening]'),reprise=$('[data-reprise]')
 const horse=$('.steed')
+// Resolve the OS preference once. A deliberate choice here also applies
+// to Chrome's CSS effects, the garden, the guide and the footer.
 const contrast=matchMedia('(forced-colors: active)')
-function setMotion(still){
-  const quiet=still||contrast.matches
+const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const enable=$('#motion-enable')
+let choice=null
+try{choice=localStorage.getItem('fjpm.still')}catch{}
+function setMotion(){
+  const explicit=choice==='0'||choice==='1'
+  const quiet=contrast.matches||(explicit?choice==='1':systemMotion.matches)
+  html.classList.toggle('motion-on',!quiet&&explicit)
   html.classList.toggle('still',quiet)
-  settings.setAttribute('aria-pressed',html.classList.contains('still'))
-  settings.querySelector('span').textContent=contrast.matches?'High contrast':still?'Enable motion':'Reduce motion'
+  settings.setAttribute('aria-pressed',String(quiet))
+  settings.querySelector('span').textContent=contrast.matches?'High contrast':quiet?'Enable motion':'Reduce motion'
   settings.disabled=contrast.matches
-  // A deliberate single play never enables autoplay or changes the saved setting.
+  enable.hidden=contrast.matches||!quiet
   reprise.hidden=replay.hidden=contrast.matches
   reprise.querySelector('span').textContent=replay.querySelector('span').textContent=quiet?'Play opening once':'Replay opening'
   if(quiet){fjpmOpening.finish();stopRide()}
+  document.dispatchEvent(new CustomEvent('fjpm-motion',{detail:{enabled:!quiet,explicit}}))
 }
-let saved=false
-try{saved=localStorage.getItem('fjpm.still')==='1'}catch{}
-setMotion(saved)
-settings.onclick=()=>{
-  saved=!saved;setMotion(saved)
-  try{localStorage.setItem('fjpm.still',saved?'1':'0')}catch{}
+function chooseMotion(enabled){
+  choice=enabled?'0':'1'
+  try{localStorage.setItem('fjpm.still',choice)}catch{}
+  setMotion()
 }
-const syncContrast=()=>setMotion(saved)
-if(contrast.addEventListener)contrast.addEventListener('change',syncContrast)
-else contrast.addListener(syncContrast)
+setMotion()
+settings.onclick=()=>chooseMotion(html.classList.contains('still'))
+for(const query of [contrast,systemMotion]){
+  if(query.addEventListener)query.addEventListener('change',setMotion)
+  else query.addListener(setMotion)
+}
+window.addEventListener('storage',event=>{
+  if(event.key==='fjpm.still'||event.key===null){
+    choice=event.newValue
+    setMotion()
+  }
+})
 const nav=all('.mast nav a')
 const sections=all('main>section')
 const map={socials:'about',experience:'about',skills:'about',achievements:'news'}
@@ -180,7 +196,9 @@ if('IntersectionObserver' in window){
   all('.site-end,.section-head,.study-title,.study-scene,.cord-print,.profile-directory,.expert-portrait,.contact-scene,.career-list,.pub-reading,.impact-record,.bio-grid,.news-story')
     .forEach(node=>observer.observe(node))
 }
-reprise.onclick=replay.onclick=()=>{
+enable.onclick=()=>{chooseMotion(true);playOpening(true)}
+reprise.onclick=replay.onclick=()=>playOpening(false)
+function playOpening(ask){
   index.close()
   fjpmOpening.finish()
   if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)
@@ -190,7 +208,7 @@ reprise.onclick=replay.onclick=()=>{
   window.scrollTo({top:0,behavior:'instant'})
   $('#hero-title').focus({preventScroll:true})
   html.classList.add('opening')
-  fjpmOpening.play()
+  fjpmOpening.play(ask)
 }
 listen('#index-toggle',()=>index.showModal())
 listen('[data-dismiss],#site-index a',el=>el.closest('dialog').close())

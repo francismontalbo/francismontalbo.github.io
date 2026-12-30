@@ -6,14 +6,8 @@
   const $=s=>document.querySelector(s)
   const html=document.documentElement
   const quiet=matchMedia('(forced-colors:active)')
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-  // An explicit guide preview requests the flight. A normal visit with
-  // reduced motion gets a stationary perch, never a missing insect.
-  const preview=new URLSearchParams(location.search).get('guide')==='kabuto'
-  function stationary(){
-    if(!reduced.matches||preview)return false
-    try{return localStorage.getItem('fjpm.still')!=='0'}catch{return true}
-  }
+  // site.js resolves OS defaults and explicit visitor choices into .still.
+  // The same class stops the guide, the sword and the surrounding scene.
   const touch=matchMedia('(hover:none)')
   const {sin,cos,PI,hypot,abs,min,max,random}=Math
   const clamp=(x,a=0,b=1)=>min(b,max(a,x))
@@ -83,9 +77,7 @@
         pending=null
         if(!ready)return resolve(null)
         delete guide.dataset.thread
-        hide()
-        draw=null
-        prepare(true)
+        replaceRenderer()
       }
       // One unacknowledged pose and one latest pose. No catch-up queue
       // when a driver stalls, the tab sleeps or the refresh rate changes.
@@ -122,6 +114,12 @@
       }catch{stop()}
     })
   }
+  function replaceRenderer(){
+    // Keep the route and current pose. Losing a GL context halfway down
+    // the page must not leave an intercepted Publications link stranded.
+    draw=null
+    prepare(true)
+  }
   async function prepare(fallback=false){
     if(loading||broken)return
     loading=true
@@ -129,14 +127,16 @@
       if(fallback||location.protocol==='file:')await atlas()
       else{
         const opening=html.classList.contains('opening')
+        const start=performance.now()
         draw=opening?await flightWorker():null
         if(!draw){
+          // A timed-out worker already spent almost half the prelude.
+          // Avoid a second slow fetch for the same module before impact.
+          if(opening&&performance.now()-start>1500)throw Error('Flight worker timed out')
           const module=await import(modelURL)
           draw=opening?await module.prepareKabuto(body):module.createKabuto(body)
           body.addEventListener('webglcontextlost',()=>{
-            hide()
-            draw=null
-            prepare(true)
+            replaceRenderer()
           },{once:true})
         }
         guide.dataset.renderer='webgl2'
@@ -146,7 +146,14 @@
     }
     loading=false
     if(!broken&&!ctx&&!prepareWake())broken=true
-    if(!broken)choose()
+    if(broken){
+      const interrupted=flight?.route&&goal?.a
+      hide()
+      if(interrupted)interrupted.scrollIntoView({block:'center',behavior:'instant'})
+    }else{
+      choose()
+      if(goal&&draw)queue()
+    }
   }
 
   // An anchor must have a clear upper edge. The footprint is 52% of the
@@ -397,8 +404,8 @@
     goal=flight=loc=null
     threads.length=motes.length=0
     restingGlow=0
-    ctx.clearRect(-300,-210,600,420)
-    last=landedAt=0
+    ctx?.clearRect(-300,-210,600,420)
+    last=landedAt=nextPose=0
   }
   // When two prints trade places within the same viewport, keep the guide
   // on its path instead of launching from the edge again. Particle positions
@@ -408,7 +415,7 @@
     const delta=scrollY-guideScroll
     guideScroll=scrollY
     if(!delta||!loc||goal?.kind!=='article'||flight?.route||flight?.entry||
-       innerWidth>580||stationary())return
+       innerWidth>580)return
     const top=goal.y-scrollY
     if(top>=58&&top<innerHeight+90)return
     const y=top+delta
@@ -448,7 +455,6 @@
   function joinOpening(){
     if(flight?.entry||!stage?.getAnimations||!bird?.getAnimations||!publications)return
     if(goal)hide()
-    if(stationary())return
     if(!draw)return prepare()
     const depart=stage.getAnimations().find(a=>a.animationName==='depart')
     const approach=bird.getAnimations().find(a=>a.animationName==='approach')
@@ -646,7 +652,7 @@
     delete guide.dataset.sense
   }
   function sense(){
-    if(!goal||flight||blocked()||stationary())return
+    if(!goal||flight||blocked())return
     if(goal.a!==publications){
       // Return from a secondary landmark when the visitor calls the guide.
       const ledgeHere=attending()&&ledge(publications)
@@ -720,7 +726,7 @@
   }
   function beginRoute(e){
     if(e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
-       !draw||blocked()||stationary()||html.classList.contains('opening')||!filters)return
+       !draw||blocked()||html.classList.contains('opening')||!filters)return
     if(flight?.route){e.preventDefault();return}
     const dest=routeTarget()
     if(!dest)return
@@ -832,12 +838,17 @@
       lift:(old?.lift||0)*(1-pre),spread,landing,height:rise*coast,fade:1}
   }
 
+  let nextPose=0
   function tick(ms){
     frame=0
     if(!goal||!draw)return
     const t=ms*.001
-    const interval=flight?.route ? .013 : (flight||guide.dataset.sense)?(touch.matches ? .023 : .015):.04
-    if(t-last<interval){queue();return}
+    // Accumulate fractional frame time. A hard interval test halves the
+    // rate on 60 Hz touchscreens and locks a 144 Hz display to 48 fps.
+    const interval=flight||guide.dataset.sense?1/60:.04
+    if(t+.001<nextPose){queue();return}
+    nextPose=max(t,nextPose+interval)
+    if(nextPose===t)nextPose+=interval
     // A cold GPU or a long layout task should never advance the flight
     // by hundreds of milliseconds between two consecutive frames.
     const elapsed=max(0,t-last)
@@ -939,30 +950,14 @@
     if(blocked()||broken)return hide()
     if(html.classList.contains('opening'))return joinOpening()
     if(flight?.route){
-      if(stationary()||goal.a.hidden)releaseRoute()
+      if(goal.a.hidden)releaseRoute()
       return
     }
     if(flight?.entry&&!flight.launched)hide()
     const list=ranked()
     if(!list.length)return hide()
-    if(!draw)return prepare(stationary())
+    if(!draw)return prepare()
     const chosen=list[0]
-    if(stationary()){
-      if(goal?.a!==chosen.a||guide.dataset.state!=='still'||goal.size!==chosen.size){
-        hide()
-        guide.dataset.state='still'
-        guide.dataset.target=chosen.kind
-        body.style.transform='scale('+(chosen.size/256)+')'
-        shadow.style.opacity='0'
-        guide.style.opacity='1'
-        draw({turn:PI,spread:0,look:0})
-        guide.hidden=false
-      }
-      goal=loc=chosen
-      position()
-      return
-    }
-    if(guide.dataset.state==='still')hide()
     if(goal?.a===chosen.a){
       const shift=hypot(goal.x-chosen.x,goal.y-chosen.y)
       if(shift>1){
@@ -980,7 +975,7 @@
     if(blocked())return hide()
     if(html.classList.contains('opening'))return joinOpening()
     if(flight?.route){
-      if(stationary()||goal.a.hidden)releaseRoute()
+      if(goal.a.hidden)releaseRoute()
       return
     }
     if(flight?.entry&&!flight.launched)hide()
@@ -1020,13 +1015,11 @@
   document.addEventListener('visibilitychange',reconsider)
   window.addEventListener('pagehide',hide)
   window.addEventListener('pageshow',reconsider)
-  for(const preference of [quiet,reduced]){
-    if(preference.addEventListener)preference.addEventListener('change',reconsider)
-    else preference.addListener(reconsider)
-  }
+  if(quiet.addEventListener)quiet.addEventListener('change',reconsider)
+  else quiet.addListener(reconsider)
   document.addEventListener('click',reconsider)
   function curious(e){
-    if(!goal||goal.a===publications||flight||stationary()||!goal.a.contains(e.target)||now()-glance<1.8)return
+    if(!goal||goal.a===publications||flight||!goal.a.contains(e.target)||now()-glance<1.8)return
     glance=now();spin=glance+1.56;queue()
   }
   document.addEventListener('pointerover',curious)

@@ -181,7 +181,7 @@ function createReader(archive,notes,readerFilm){
     render()
     const spread=$('.reader-spread')
     turn?.cancel()
-    if(spread.animate&&!document.documentElement.classList.contains('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    if(spread.animate&&!document.documentElement.classList.contains('still')){
       turn=spread.animate([{opacity:.54,transform:'translateX('+(direction*14)+'px)'},{opacity:1,transform:'none'}],{duration:265,easing:'cubic-bezier(.2,.75,.25,1)'})
     }
   }

@@ -5,7 +5,7 @@
   'use strict'
   if(!window.IntersectionObserver||!window.SVGAnimateElement||!window.CSS||!CSS.supports||!URL.createObjectURL)return
   const root=document.documentElement
-  const quiet=matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)')
+  const quiet=matchMedia('(forced-colors:active)')
   const routes={
     gate:'M1 4Q12 7 22 4L6 6 5 22 7 10H22L17 6 20 22 12 15',
     lens:'M11 11C10 3 4 2 3 11S14 22 18 15 16 2 10 3L22 22',

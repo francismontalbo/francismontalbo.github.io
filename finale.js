@@ -112,7 +112,7 @@ function arrive(here){
   if(!offer.hidden||document.hidden||$('dialog[open]'))return
   prepare()
   page.classList.add('gilded')
-  if(quiet()||matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)').matches||!window.requestAnimationFrame)return seatScroll()
+  if(quiet()||matchMedia('(forced-colors:active)').matches||!window.requestAnimationFrame)return seatScroll()
   const [x,y]=center($('.steed'))
   if(!positionScroll())return seatScroll()
   const px=innerWidth*.5,py=innerHeight*.51
@@ -265,7 +265,7 @@ if(typeof letter.showModal==='function'){
   document.addEventListener('close',resumeArrival,true)
   document.addEventListener('visibilitychange',()=>document.hidden?interrupted():resumeArrival())
   window.addEventListener('pageshow',resumeArrival)
-  page.querySelector('[data-action=motion]')?.addEventListener('click',()=>{
+  document.addEventListener('fjpm-motion',()=>{
     if(!offer.hidden)seatScroll(true)
   })
   progress.addEventListener('journey-end',e=>arrive(e.detail))

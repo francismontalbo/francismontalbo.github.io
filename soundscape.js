@@ -75,12 +75,46 @@ function bus(parent){
   gain.connect(parent)
   return gain
 }
+// Leave quiet transients and the sand untouched. Round only peaks from
+// overlapping impacts, with no look-ahead delay or automatic make-up gain.
+function outputCurve(){
+  return Float32Array.from({length:1025},(_,i)=>{
+    const x=i/512-1,over=Math.max(0,Math.abs(x)-.6)
+    return x-Math.sign(x)*over*over/.8
+  })
+}
+// Two short, damped pressure pulses. The first settles near 48 Hz. Its
+// harmonics carry the same rhythm on speakers that roll off the low end.
+// Render once per context, with a silent release at the last sample.
+function pressure(data,hz){
+  function strike(time,start,end,fall,level){
+    const first=Math.round(time*hz)
+    for(let i=first;i<data.length;i++){
+      const t=(i-first)/hz
+      const phase=2*Math.PI*(end*t+(start-end)*(1-Math.exp(-36*t))/36)
+      const env=(1-Math.exp(-410*t))*Math.exp(-fall*t)
+      const body=Math.sin(phase)+Math.exp(-6*t)*(
+        .36*Math.sin(2*phase)+.25*Math.sin(3*phase)+.11*Math.sin(4*phase))
+      data[i]+=level*env*body*Math.min(1,(data.length-i-1)/(hz*.05))
+    }
+  }
+  strike(0,93,48,10,.78)
+  strike(.185,87,56,15,.46)
+}
+let pulse
 function create(early){
   ctx=early?.ctx||new Audio()
-  master=bus(ctx.destination)
+  let output=ctx.destination
+  if(ctx.createWaveShaper){
+    output=ctx.createWaveShaper()
+    output.curve=outputCurve()
+    output.connect(ctx.destination)
+  }
+  master=bus(output)
   master.gain.value=0
   habitat=bus(master)
   foley=bus(master)
+  habitat.gain.value=foley.gain.value=0
   wind=bus(habitat)
   water=bus(habitat)
 }
@@ -123,7 +157,7 @@ function mix(immediate=false){
   fade(wind,w,settle)
   fade(water,s,settle)
   fade(habitat,a,immediate ? .01 : .09)
-  fade(foley,f)
+  fade(foley,f,immediate ? .01 : .035)
 }
 
 // Loop points sit inside real crossfaded audio, away from codec padding.
@@ -214,6 +248,22 @@ const clips={
   wings:[5,2.12,.50],blade:[7.5,1.16,.88],glass:[9,1.92,.54],
   warbler:[11,2.73,.20],canopy:[14,3.68,.43],grove:[18,2.23,.43]
 }
+// Use the same effects bus, mute handling and lifetime as the recordings.
+// Keep the everyday clicks, wings and page turns light.
+function impact(when,level,rate=1){
+  if(native||!active()||!levels.effects)return
+  if(!pulse){
+    pulse=ctx.createBuffer(1,13440,24000)
+    pressure(pulse.getChannelData(0),pulse.sampleRate)
+  }
+  const src=ctx.createBufferSource(),amp=bus(foley)
+  src.buffer=pulse
+  src.playbackRate.value=rate
+  amp.gain.value=level
+  src.connect(amp)
+  track(src,'effects',[amp])
+  src.start(when,0)
+}
 function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=null,soft=0,damp=0,rise=.003}={}){
   const group=bird?'ambience':'effects'
   if(!levels[group]||!active())return
@@ -274,6 +324,15 @@ function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=nul
   if(name==='hinge')hingeVoice=voice
   const start=file==='garden'?Math.max(0,offset+gardenPadding):offset
   src.start(when,start,duration)
+  // The fracture reel starts at 2.63 s and shatters at 4.21 s. The
+  // blade begins at 190 ms and crosses the paper at 466 ms.
+  if(name==='burst')impact(when+1.58,.91)
+  if(name==='clasp')impact(when+.072,.48,1.13)
+  if(name==='blade')impact(when+.276,.51,1.23)
+  if(name==='crank'&&when-(last.weight??-Infinity)>=.34){
+    last.weight=when
+    impact(when+.255,.42,1.18)
+  }
   return voice
 }
 function birds(wait){
@@ -453,6 +512,7 @@ function mechanism(name,index,pan){
       // A heavy seat, a catch releasing into air and the diffuse tail of
       // the entrance effect. The lower layers clear before the paper opens.
       settleHinge()
+      if(!native)impact(ctx.currentTime,.8,.97)
       touch('seat',{rate:.54,level:1.33,soft:1820,damp:.077})
       if(!native)touch('bronze',{rate:.69,level:.81,soft:4800,damp:.037,delay:.026})
       touch('spring',{rate:.78,level:.86,soft:3450,damp:.04,delay:.052})
@@ -523,7 +583,11 @@ function bindScenes(){
         warmScroll()
         if(buffers.makimono||native?.ready('makimono'))arrivalVoice=cue('arrival')
         else cue('spring',{rate:.83,level:1.04,space:0})
-      }else if(detail==='strike'&&!arrivalVoice){
+      }else if(detail==='strike'){
+        // A canceled draw never dispatches the strike. Wait for the
+        // actual flash so skimming the footer leaves no delayed thump.
+        if(!native)impact(ctx.currentTime,arrivalVoice ? .58 : .92,.95)
+        if(arrivalVoice)return
         // A direct jump to the footer can beat the optional download.
         cue('seat',{rate:.57,level:1.6,space:0})
         cue('air',{rate:.94,level:1.25,pan:.17})

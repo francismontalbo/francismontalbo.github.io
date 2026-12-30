@@ -78,7 +78,7 @@ body:has(#work-reader[open]) :is(#all-publications,.steed,#hero,#site-nav) *{
 #reader-url{width:100%;font-size:16px;border:1px solid var(--rule)}
 /* Two halves of a printed stage curtain pull apart within the plate.
    Each act is readable even when a texture is late or timing is disabled. */
-@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+@media screen and (forced-colors:none){
   html:not(.still) #work-reader[open] .reader-print:before,
   html:not(.still) #work-reader[open] .reader-print:after{
     content:"";position:absolute;inset:0 50% 0 0;z-index:1;--direction:-1;pointer-events:none;

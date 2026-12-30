@@ -632,7 +632,7 @@ function createCrests(){
   const atlas=new Image()
   const parts=coins.map((coin,i)=>{
     const surface=coin.querySelector('canvas')
-    const ink=surface.getContext('2d',localPixels)
+    const ink=surface.getContext('2d',{willReadFrequently:true})
     // Each die covers 160% of its hit area. Match the visible pixel grid,
     // with extra room for the bank and the moving glint at either edge.
     let side=320
@@ -815,16 +815,11 @@ const {max,min,abs,sin,cos,sqrt,floor,ceil,PI}=Math
 const clamp=(x,a,b)=>max(a,min(b,x))
 const discovered=new Set(),claimed=new Set(),crossed=new Set(),maps=new Map()
 const sound=name=>document.dispatchEvent(new CustomEvent('garden-audio',{detail:name}))
-// Honour an explicit motion choice without turning on unrequested autoplay.
-const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+// The document class is the resolved preference. Both the OS default
+// and a visitor override are handled once, in site.js. The observer
+// below resumes the basin when a visitor switches motion back on.
 const contrastMode=matchMedia('(forced-colors: active)')
-let allowMotion=false
-try{allowMotion=localStorage.getItem('fjpm.still')==='0'}catch{}
-document.querySelector('[data-action=motion]')?.addEventListener('click',()=>{
-  allowMotion=!document.documentElement.classList.contains('still')
-  active()
-})
-const quiet=()=>document.documentElement.classList.contains('still')||(reduce.matches&&!allowMotion)
+const quiet=()=>document.documentElement.classList.contains('still')||contrastMode.matches
 const basin=createBasin(find('#garden-water'),photo,find('#garden-spout'),sound,quiet)
 let wideSpots=hidingPlaces(false),smallSpots=hidingPlaces(true)
 let w,h,space,spots,field,mask,image,history,square
@@ -2010,11 +2005,15 @@ function createVault(release,complete){
     restoreStage=watch=measure=batch=link=layer=null
   }
   // Pre-render the engraved brass. All per-frame work is local to the tray.
+  // These detached plates are rasterized once and repeatedly sampled
+  // into the live layer. Keeping them in CPU memory avoids a synchronous
+  // GPU readback for each new engraving on Chrome's first gate frame.
+  const platePixels={willReadFrequently:true}
   function wheel(teeth){
     const image=document.createElement('canvas')
     const main=teeth===36
     image.width=image.height=main?512:208
-    const g=image.getContext('2d',localPixels)
+    const g=image.getContext('2d',platePixels)
     g.translate(image.width/2,image.height/2)
     g.scale(image.width/250,image.height/250)
     const brass=g.createLinearGradient(-74,-92,83,90)
@@ -2080,7 +2079,7 @@ function createVault(release,complete){
   function plate(size,paint){
     const surface=document.createElement('canvas')
     surface.width=surface.height=size
-    const pen=surface.getContext('2d',localPixels)
+    const pen=surface.getContext('2d',platePixels)
     pen.translate(size/2,size/2)
     paint(pen,size/2)
     return surface
@@ -2115,7 +2114,7 @@ function createVault(release,complete){
   function panel(side){
     const door=document.createElement('canvas')
     door.width=442;door.height=738
-    const g=door.getContext('2d',localPixels)
+    const g=door.getContext('2d',platePixels)
     const lacquer=g.createLinearGradient(0,0,60,732)
     ;['#080e19','#132639','#081522','#060e18','#381a12'].forEach((v,i)=>lacquer.addColorStop(i/4,v))
     g.fillStyle=lacquer;g.fillRect(0,0,442,738)
@@ -2326,7 +2325,7 @@ function createVault(release,complete){
     const scene=document.createElement('canvas')
     function loadScene(){
       scene.width=496;scene.height=744
-      scene.getContext('2d',localPixels).drawImage(moonPrint,0,0,496,744)
+      scene.getContext('2d',platePixels).drawImage(moonPrint,0,0,496,744)
       batch?.add(scene,898,1303)
       sceneReady=true
     }
@@ -2822,7 +2821,7 @@ function createFireflies(host){
     const state=new MutationObserver(sync)
     for(const el of [garden,stage,bed,veil,document.documentElement])state.observe(el,{attributes:true,attributeFilter:['class']})
     document.addEventListener('visibilitychange',sync)
-    for(const query of [reduce,contrastMode])query.addEventListener?.('change',sync)
+    contrastMode.addEventListener?.('change',sync)
   }
   return {prepare,crop}
 }

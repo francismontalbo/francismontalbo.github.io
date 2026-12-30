@@ -2,17 +2,26 @@
 // A late image can upgrade the next cut without changing one already playing.
 ;(()=>{
   const root=document.documentElement
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let optedIn=false,started=false
-  try{optedIn=localStorage.getItem('fjpm.still')==='0'}catch{}
+  // The global .still state already includes OS preferences and the
+  // visitor's explicit choice. Use the brush sequence to fetch the sheet
+  // before a visitor's first Index click can arrive.
+  let started=false,retries=0
   function prepare(){
-    if(optedIn&&!root.classList.contains('full-cut'))root.classList.add('full-cut')
-    if(started||root.matches('.still,.opening,.priming')||reduced.matches&&!optedIn)return
+    if(started||root.matches('.still,.priming'))return
     started=true
     const atlas=new Image()
+    atlas.onerror=()=>{
+      // The guard remains available while offline. Retry on a later intent
+      // instead of leaving the katana disabled for the entire visit.
+      if(retries++>=2)return
+      started=false
+      window.addEventListener('online',prepare,{once:true})
+      document.querySelector('#index-toggle')?.addEventListener('pointerenter',prepare,{once:true})
+      document.querySelector('.study-choices')?.addEventListener('focusin',prepare,{once:true})
+    }
     atlas.onload=async()=>{
       if(atlas.naturalWidth!==2520||atlas.naturalHeight!==1344)return
-      try{if(atlas.decode)await atlas.decode()}catch{return}
+      try{if(atlas.decode)await atlas.decode()}catch{if(!atlas.naturalWidth)return}
       for(const panel of document.querySelectorAll('#site-index,#research .study')){
         function mount(){
           if(panel.matches('[open],.struck:not([hidden])'))return
@@ -31,12 +40,6 @@
     atlas.fetchPriority='low'
     atlas.src='art/katana.webp?v=2'
   }
-  document.querySelector('[data-action=motion]')?.addEventListener('click',()=>{
-    optedIn=!root.classList.contains('still')
-    root.classList.toggle('full-cut',optedIn)
-    prepare()
-  })
-  if(reduced.addEventListener)reduced.addEventListener('change',prepare)
   const watch=new MutationObserver(()=>{prepare();if(started)watch.disconnect()})
   watch.observe(root,{attributes:true,attributeFilter:['class']})
   prepare()

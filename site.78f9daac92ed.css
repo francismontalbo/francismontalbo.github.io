@@ -1044,7 +1044,7 @@ section#socials {
 }
 /* Print the ink into view as the reader reaches the illustration. Browsers
    without view timelines show the full plate immediately. */
-@media screen and (prefers-reduced-motion:no-preference){
+@media screen{
   @supports (animation-timeline:view()) and (animation-range:entry 0% entry 60%){
     html:not(.still) #works .paper-print{
       /* Release the polygon clip once the print is fully revealed. */
@@ -2108,19 +2108,6 @@ html:is(.priming,.preparing) #hero:before{background-image:none}
 }
 /* Respect the OS preference with a short, stationary steel reflection.
    Enabling motion explicitly in Index restores the full performance. */
-@media (prefers-reduced-motion:reduce){
-  html:not(.still,.full-cut) :is(#site-index[open],#research .study.struck):before{animation:steel-fade .38s linear}
-  html:not(.still,.full-cut) :is(#site-index[open],#research .study.struck).forged:after,
-  html:not(.still,.full-cut) :is(#site-index[open],#research .study.struck):after{
-    content:"";animation:steel-glint .38s linear;
-    transform:translateY(-50%) rotate(-17deg) scale(.91);transform-origin:50% 50%
-  }
-  html:not(.still,.full-cut) :is(#site-index[open],#research .study.struck)>.sword-film,
-  html:not(.still,.full-cut) :is(#site-index[open] nav,#research .study.struck>div):before,
-  html:not(.still,.full-cut) :is(#site-index[open] nav,#research .study.struck>div):after{display:none}
-}
-@keyframes steel-glint{0%,100%{opacity:0}20%,72%{opacity:1}}
-@keyframes steel-fade{0%,65%{opacity:var(--density,1)}100%{opacity:0}}
 @media (forced-colors:active){
   html:not(.still) :is(#site-index[open],#research .study.struck)>.sword-film{display:none}
   html:not(.still) :is(#site-index[open],#research .study.struck):before,
@@ -2514,7 +2501,7 @@ html:has(#letter[open]){scrollbar-gutter:stable}
 }
 @keyframes offer-type{from{opacity:0;transform:translateX(-10px)}}
 .still #unseal .unwrap{animation:none}
-@media(prefers-reduced-motion:reduce){#unseal:not(.awaiting) .unwrap{animation:none}}
+
 @media(forced-colors:active),print{.night-offer{display:none}}
 @supports not (translate:-50% -50%){
   .offer-crest,.offer-flash,.night-offer>img{margin-left:calc(-.5 * var(--gift-width));width:var(--gift-width)}
@@ -2890,7 +2877,7 @@ html:has(#letter[open]){scrollbar-gutter:stable}
    rollers while focus has already returned to the page. The closing
    surface never captures a second click. Other engines close immediately. */
 @supports (overlay:auto) and (transition-behavior:allow-discrete){
-  @media screen and (prefers-reduced-motion:no-preference){
+  @media screen{
     html:not(.still) #site-index{--recoil:.25s cubic-bezier(.44,.04,.72,.78);clip-path:inset(0)}
     html:not(.still) #site-index:not([open]){
       --roll:none,none;
@@ -2915,15 +2902,6 @@ html:has(#letter[open]){scrollbar-gutter:stable}
     }
   }
 }
-@media (prefers-reduced-motion:reduce){
-  html:not(.still) :is(.sheet[open],#chatbot-widget:not([hidden]),#sound-panel:not([hidden])),
-  html:not(.still) #news #press-gallery[open],html:not(.still) #works #pub-citation[open],
-  html:not(.still) :is(.bio-speaker,.expert-tools,#contact-review)[open]{animation:none}
-  :is(.panel-title,.press-top,.pub-dialog-head)::before,
-  :is(.panel-title,.press-top,.pub-dialog-head)::after,
-  :is(.bio-speaker,.expert-tools,#contact-review)[open]::after{content:none!important}
-}
-
 /* Keep the dimmed scene on its current frame. Only the paper, its
    illustration and the steel need to move above the backdrop. */
 @media screen{
@@ -3027,7 +3005,7 @@ html:has(#letter[open]){scrollbar-gutter:stable}
 .edo-copy,.edo-badge,.edo-printer{--gesture:translateY(2px)}
 .edo-up,.edo-pause,.edo-muted{--gesture:scale(.8)}
 .edo-houses{--gesture:translateY(-1px)}
-@media screen and (prefers-reduced-motion:no-preference){
+@media screen{
   /* Hold the two full-screen layers in place for the short brush pass. */
   html:not(.still) body.painting-icons::before,html:not(.still) body.painting-icons::after{animation-play-state:paused}
   html:not(.still) .edo-detail{transition:transform .34s cubic-bezier(.22,.72,.21,1)}
@@ -3116,7 +3094,7 @@ html:has(#letter[open]){scrollbar-gutter:stable}
 #contact .direct-contact .end-link svg{width:23px;height:23px;fill:currentColor;--network-cutout:var(--ink)}
 #contact .direct-contact .end-link:is(:hover,:focus-visible) svg{--network-cutout:var(--paper)}
 #contact .direct-contact .end-link:is(:hover,:focus-visible){color:var(--ink);background:var(--paper)}
-@media screen and (prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) #contact .direct-contact .end-link svg{transition:transform .24s ease-out}
   html:not(.still) #contact .direct-contact .end-link:is(:hover,:focus-visible) svg{transform:translateY(-2px)}
 }
@@ -3334,7 +3312,7 @@ html.enhanced #garden .garden-tools[hidden]{display:flex!important;visibility:hi
 .garden-crest:focus-visible{outline:3px solid #a12a15;outline-offset:2px}
 .garden-crest.settled:hover canvas{filter:brightness(1.12)}
 .garden-crest canvas{transition:transform .26s var(--ease)}
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) .garden-stage.live .garden-crest:not(.found):after{animation:sand-glint 4.8s ease-in-out infinite}
   html:not(.still) .garden-stage.live .garden-crest[data-buried="1"]:after{animation-delay:-3.2s}
   html:not(.still) .garden-stage.live .garden-crest[data-buried="2"]:after{animation-delay:-1.6s}
@@ -3473,7 +3451,7 @@ html.enhanced #garden:not(.garden-ready) [data-garden-panel]:not([data-garden-pa
   .letter-topics svg{width:18px}
   #garden .letter-content p{font-size:17px}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) .garden-layout .garden-keepsake.new-scroll{animation:make-room .56s var(--ease) both}
   html:not(.still) .new-scroll #garden-open{animation:find-gift .89s var(--ease) .12s backwards}
   html:not(.still) .new-scroll #garden-open .garden-knot{animation:knot-stamp .5s var(--ease) .68s backwards}
@@ -3663,7 +3641,7 @@ html.garden-immersive,html.garden-immersive body{overflow:hidden;overscroll-beha
   #garden-full .garden-knot{display:grid}
   #garden-full #garden-open svg{display:block}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) #garden-full[open]{animation:retreat-arrive .42s ease-out}
 }
 @keyframes retreat-arrive{from{opacity:0}to{opacity:1}}
@@ -3836,7 +3814,7 @@ html:not(.still) .garden-frame.eclipsed :is(.garden-dusk,.garden-fireflies){tran
   #garden-full #garden-open{width:64px}
   #garden-full .garden-tools{gap:0}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) .emblem-seat.collected:after{animation:seat-coin .42s var(--ease)}
   html:not(.still) .garden-dusk,html:not(.still) .garden-fireflies{transition:opacity 1.95s ease-in-out}
 }
@@ -3996,7 +3974,7 @@ html.garden-in-view:not(.still) body:after{opacity:.72}
 @supports (-webkit-nbsp-mode:space){
   /* Each 24px cell is one pose of the five audio bars. Step through
      the strip on its own layer so each beat leaves the masthead intact. */
-  @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  @media screen and (forced-colors:none){
     html.garden-in-view:not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer{
       width:22px;overflow:hidden;position:relative
     }
@@ -4143,7 +4121,7 @@ html.garden-in-view:not(.still) body:after{opacity:.72}
   background:linear-gradient(#4a240f61,#ffd67a29 38%,#fff5ce57 55%,transparent)
 }
 #garden-letter .scroll-sleeve:after{inset:auto 0 0;transform:scaleY(-1)}
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) .garden-layout .garden-keepsake.new-scroll,
   html:not(.still) .new-scroll #garden-open{animation:none}
   html:not(.still) .new-scroll #garden-open :is(.scroll-sleeve,.scroll-shuttle),
@@ -4276,6 +4254,41 @@ html.garden-in-view:not(.still) body:after{opacity:.72}
 }
 
 
+/* hints.css */
+#motion-enable{
+  display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:12px 0 0;padding:7px 14px;
+  font:580 14px/1.35 Inter,Arial,sans-serif;color:#ffe8ac;background:#291010;
+  border:1px solid #b58939;box-shadow:inset 0 0 0 3px #291010,inset 0 0 0 4px #e8c26d5e
+}
+#motion-enable[hidden],#field-hint[hidden]{display:none}
+#motion-enable:hover,#motion-enable:focus-visible{background:#5b1414}
+#motion-enable .edo-icon{width:21px;height:21px}
+#site-index .index-extras{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.65fr)) 1fr}
+#field-hint{
+  --gold-tip:#e5b55e;position:fixed;z-index:48;pointer-events:none;
+  width:max-content;max-width:min(268px,calc(100vw - 24px));
+  padding:11px 16px 11px 33px;border:1px solid var(--gold-tip);border-radius:3px;
+  background:linear-gradient(117deg,#421018,#200e0e 53%,#180f0e);color:#fff6e1;
+  font:500 13px/1.46 Inter,Arial,sans-serif;letter-spacing:0;text-wrap:pretty;
+  box-shadow:inset 0 0 0 3px #220f0e,inset 0 0 0 4px #d49c433b,0 4px 16px #200b0526
+}
+#field-hint:before{
+  content:'';position:absolute;left:12px;top:15px;width:12px;height:12px;
+  background:var(--gold-tip);clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)
+}
+#field-hint:after{
+  content:'';position:absolute;bottom:-6px;left:calc(var(--point) - 6px);width:10px;height:10px;
+  border:solid var(--gold-tip);border-width:0 1px 1px 0;background:#200e0e;transform:rotate(45deg)
+}
+#field-hint.below:after{bottom:auto;top:-6px;transform:rotate(225deg)}
+html:not(.still) #field-hint{animation:hint-in .24s var(--ease) both}
+@keyframes hint-in{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:620px){
+  #site-index .index-extras{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #site-index .index-extras button:nth-child(n){grid-column:span 1;line-height:1.25;min-height:44px}
+}
+@media(forced-colors:active), print{#field-hint,#motion-enable{display:none}}
+
 /* soundscape.css */
 /* The home player sits on the silk scroll. Direct links use the same
    controls on a compact paper sheet, without loading the scroll engine. */
@@ -4287,7 +4300,7 @@ body>.mast #audio-toggle:hover,#audio-toggle:is(.valley-on,.playing) .equalizer{
 .equalizer i:nth-child(2){height:16px;animation-delay:-.35s}
 .equalizer i:nth-child(3){height:22px;animation-delay:-.55s}
 .equalizer i:nth-child(4){height:12px;animation-delay:-.16s}
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   html:not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer i{animation-name:valley-meter;animation-duration:.95s;animation-iteration-count:infinite;animation-direction:alternate}
   @keyframes valley-meter{to{transform:scaleY(.46)}}
 }

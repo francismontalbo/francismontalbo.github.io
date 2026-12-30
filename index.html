@@ -4,15 +4,18 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.2510c29e4d7f.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.78f9daac92ed.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
 {
   const root=document.documentElement
   root.classList.add('enhanced')
-  let quiet=matchMedia('(forced-colors: active)').matches
-  try { quiet=quiet||localStorage.getItem('fjpm.still')==='1' } catch {}
+  let choice
+  try { choice=localStorage.getItem('fjpm.still') } catch {}
+  const quiet=matchMedia('(forced-colors: active)').matches||
+    (choice==='1'||(choice!=='0'&&matchMedia('(prefers-reduced-motion: reduce)').matches))
+  root.classList.toggle('motion-on',!quiet&&choice==='0')
   if (!quiet) {
     root.classList.remove('still')
     if ((!location.hash || location.hash==='#hero') && performance.getEntriesByType('navigation')[0]?.type!=='back_forward') root.classList.add('opening')
@@ -220,7 +223,7 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   .seal-options button{min-height:42px;padding:8px 10px;min-width:0;font-size:14px}
   #entry-name{margin-bottom:0}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   #entry-seal:not(.breaking) .leaflet{animation:foil-drift 4.9s ease-in-out infinite alternate}
   #entry-seal .leaflet.l1{animation-delay:-2.1s}
   #entry-seal .leaflet.l2{animation-delay:-3.5s}
@@ -261,13 +264,13 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 }
 @keyframes settle-plate{0%{transform:none}21%{transform:scale(1.064)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){
-  html.opening #hero>.lead,html.opening .opening-panels:after,
-  .breaking :is(.seal-sky,.seal-flecks,.shard-left,.shard-right,.tie-left,.tie-right){animation:none}
+  html.still.opening #hero>.lead,html.still.opening .opening-panels:after,
+  html.still .breaking :is(.seal-sky,.seal-flecks,.shard-left,.shard-right,.tie-left,.tie-right){animation:none}
 }
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.2510c29e4d7f.css"></noscript>
+<noscript><link rel="stylesheet" href="site.78f9daac92ed.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -275,7 +278,7 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 <link rel="preload" href="vendor/inter.woff2" media="screen and (min-width:961px)" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/ridge-ink.webp" as="image" type="image/webp" media="screen and (min-width:961px)" fetchpriority="high">
 <link rel="preload" href="art/signature.svg" media="screen and (min-width:961px)" as="image">
-<link rel="preload" imagesrcset="art/light-540.webp 540w, art/light-640.webp 640w, art/light-840.webp 840w, art/light.webp 1170w" imagesizes="(max-width: 522px) 70vw, (max-width: 740px) 366px, (max-width: 960px) 37vw, (min-width: 1024px) and (max-height: 820px) min(39vw, 53vh), (max-width: 1455px) 39vw, 556px" media="screen and (min-width:961px)" as="image" type="image/webp">
+<link rel="preload" imagesrcset="art/light-540.webp?v=2 540w, art/light-640.webp?v=2 640w, art/light-840.webp?v=2 840w, art/light.webp?v=2 1170w" imagesizes="(max-width: 522px) 70vw, (max-width: 740px) 366px, (max-width: 960px) 37vw, (min-width: 1024px) and (max-height: 820px) min(39vw, 53vh), (max-width: 1455px) 39vw, 556px" media="screen and (min-width:961px)" as="image" type="image/webp">
 <title>Dr. Francis Jesmar P. Montalbo | AI Research &amp; Code</title>
 <link rel="canonical" href="https://francismontalbo.github.io/">
 <meta name="description" content="Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.">
@@ -796,7 +799,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.2510c29e4d7f.css">
+<link rel="stylesheet" href="site.78f9daac92ed.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -1171,13 +1174,13 @@ function paintGoldLeaf(stage){
       <div class="sound-status" role="status" data-loading="Tuning in…" data-error="Sound is unavailable. Please try again."></div>
       <div class="sound-level">
     <label for="ambience-level">Ambience</label>
-    <input type="range" id="ambience-level" value="30" min="0" max="100" step="1">
-    <span aria-hidden="true">30%</span>
+    <input type="range" id="ambience-level" value="19" min="0" max="100" step="1">
+    <span aria-hidden="true">19%</span>
   </div>
       <div class="sound-level">
     <label for="effects-level">Effects</label>
-    <input type="range" id="effects-level" value="35" min="0" max="100" step="1">
-    <span aria-hidden="true">35%</span>
+    <input type="range" id="effects-level" value="32" min="0" max="100" step="1">
+    <span aria-hidden="true">32%</span>
   </div>
       <button id="sound-replay" hidden><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg>Replay opening with sound</button>
     </div>
@@ -1260,6 +1263,7 @@ function paintGoldLeaf(stage){
  <path d="M0 8 23 7 1 9ZM244 62 298 59 280 61ZM206 1 269 0 253 1ZM0 47 26 44 1 48ZM290 23 300 21 290 24ZM5 24 1 29 2 24Z"/>
 </g><use class="wet-ink" href="#papers-mark"/>
   </svg><svg class="edo-icon edo-book" data-ink="book" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-book"/><use class="edo-detail" href="#edo-book-detail"/></svg>Publications</a><a href="#contact"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg>Get in touch</a></div>
+      <button hidden type="button" id="motion-enable"><svg class="edo-icon edo-play" data-ink="play" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-play"/><use class="edo-detail" href="#edo-play-detail"/></svg>Play full experience</button>
       <div class="profile-links"><a target="_blank" rel="me noopener noreferrer" title="Google Scholar" aria-label="Google Scholar" href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google Scholar</title><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="ORCID" aria-label="ORCID" href="https://orcid.org/0000-0002-1493-5080"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>ORCID</title><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Scopus" aria-label="Scopus" href="https://www.scopus.com/authid/detail.uri?authorId=57212309186"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Scopus</title><path d="M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="GitHub" aria-label="GitHub" href="https://github.com/francismontalbo"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/sirjmmontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="2"/><circle cx="5.6" cy="6" r="1.9" fill="var(--network-cutout,var(--paper))"/><path fill="var(--network-cutout,var(--paper))" d="M4 9h3.2v11H4zM10 9h3v1.5C14 9 15 8.8 16.5 8.8c3 0 3.9 1.7 3.9 5V20h-3.3v-6c0-1.8-.6-2.4-1.8-2.4-1.3 0-2.1.9-2.1 2.7V20H10z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Facebook" aria-label="Facebook" href="https://www.facebook.com/docfrancismontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12A12 12 0 1 0 10 23.83v-8.36H7V12h3V9.4c0-3 1.8-4.75 4.6-4.75 1.2 0 2.45.2 2.7.24V8h-1.65c-1.3 0-1.78.72-1.78 1.76V12h3.34l-.54 3.47h-2.8v8.38A12 12 0 0 0 24 12Z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="TikTok" aria-label="TikTok" href="https://www.tiktok.com/@francisjesmarmontalbo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 0h4.1a5.65 5.65 0 0 0 5.65 5.65v4.1a9.7 9.7 0 0 1-5.65-1.8v8.67a7.38 7.38 0 1 1-6.08-7.26v4.25a3.27 3.27 0 1 0 1.98 3.01Z"/></svg></a><a class="all-links" href="#socials">All profiles <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></div>
     </div>
     <figure id="portrait-series" class="reel" aria-label="Explore my work" aria-roledescription="carousel">
@@ -1312,7 +1316,7 @@ function paintGoldLeaf(stage){
 </div>
           <span class="jp" lang="ja">人工知能研究</span>
           <picture>
-            <source type="image/webp" srcset="art/light-540.webp 540w, art/light-640.webp 640w, art/light-840.webp 840w, art/light.webp 1170w" sizes="(max-width: 522px) 70vw, (max-width: 740px) 366px, (max-width: 960px) 37vw, (min-width: 1024px) and (max-height: 820px) min(39vw, 53vh), (max-width: 1455px) 39vw, 556px" width="1170" height="1170">
+            <source type="image/webp" srcset="art/light-540.webp?v=2 540w, art/light-640.webp?v=2 640w, art/light-840.webp?v=2 840w, art/light.webp?v=2 1170w" sizes="(max-width: 522px) 70vw, (max-width: 740px) 366px, (max-width: 960px) 37vw, (min-width: 1024px) and (max-height: 820px) min(39vw, 53vh), (max-width: 1455px) 39vw, 556px" width="1170" height="1170">
             <img src="assets/img/profile-hero-cutout.png" width="612" height="504" alt="Portrait of Dr. Francis Jesmar P. Montalbo" fetchpriority="high">
           </picture>
           <span class="cross b"></span>
@@ -3033,7 +3037,7 @@ function paintGoldLeaf(stage){
   </g></svg>Zen garden <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#works"><svg viewBox="0 0 48 48" class="crest crest-works" data-ink="works" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h34v38H7Zm7 2h-2v34h2ZM4 10h13v2H4Zm0 9h13v2H4Zm0 9h13v2H4Zm0 8h13v2H4ZM27 8v17h9V8Z"/>
     <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg>Publications <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#news"><svg viewBox="0 0 48 48" class="crest crest-news" data-ink="news" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 15 10 8l12 23-12-8Zm11-8 11-2v26Zm13-2 11 2-11 24Zm13 3 9 7-9 8-12 8Z"/>
     <path stroke="currentColor" stroke-width="2" fill="none" d="m6 20 23 22m13-22L19 42m5-21v16m-7-15 7 15 7-15"/><circle cx="24" cy="37" r="3"/></svg>News <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#achievements"><svg viewBox="0 0 48 48" class="crest crest-achievements" data-ink="achievements" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="5.6"/><g transform="rotate(0 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(22.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(45 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(67.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(90 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(112.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(135 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(157.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(180 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(202.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(225 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(247.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(270 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(292.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(315 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(337.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g></svg>Recognition <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#contact"><svg viewBox="0 0 48 48" class="crest crest-contact" data-ink="contact" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 6 23 22l-5 9Zm19 26L45 3 32 31Zm-5-7L8 21l-6 4 6-9 5 2Zm-1 1 5 8 13-2-8 9ZM35 30l2-5 10-6Z"/></svg>Contact <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></nav>
-<div class="index-extras"><button data-action="saved" aria-label="Saved reading list" title="Saved reading list"><svg class="edo-icon edo-bookmark" data-ink="bookmark" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-bookmark"/><use class="edo-detail" href="#edo-bookmark-detail"/></svg>Saved</button><button data-action="search"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg>Search</button><button data-action="print" aria-label="Print profile" title="Print profile"><svg class="edo-icon edo-printer" data-ink="printer" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-printer"/><use class="edo-detail" href="#edo-printer-detail"/></svg>Print</button><button data-action="opening"><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg><span>Replay opening</span></button><button data-action="motion" aria-pressed="false"><svg class="edo-icon edo-wind" data-ink="wind" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-wind"/><use class="edo-detail" href="#edo-wind-detail"/></svg><span>Reduce motion</span></button></div></dialog>
+<div class="index-extras"><button data-action="saved" aria-label="Saved reading list" title="Saved reading list"><svg class="edo-icon edo-bookmark" data-ink="bookmark" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-bookmark"/><use class="edo-detail" href="#edo-bookmark-detail"/></svg>Saved</button><button data-action="search"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg>Search</button><button data-action="print" aria-label="Print profile" title="Print profile"><svg class="edo-icon edo-printer" data-ink="printer" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-printer"/><use class="edo-detail" href="#edo-printer-detail"/></svg>Print</button><button data-action="opening"><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg><span>Replay opening</span></button><button data-action="motion" aria-pressed="false"><svg class="edo-icon edo-wind" data-ink="wind" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-wind"/><use class="edo-detail" href="#edo-wind-detail"/></svg><span>Reduce motion</span></button><button id="tips-toggle" type="button" aria-pressed="true"><svg class="edo-icon edo-fan" data-ink="fan" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-fan"/><use class="edo-detail" href="#edo-fan-detail"/></svg><span>Hints on</span></button></div></dialog>
 <dialog id="finder" class="sheet" aria-label="Search the site"><div class="panel-title"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg><input type="search" id="find" placeholder="Search research, people, topics…" aria-label="Search site" autocomplete="off" autofocus><button data-dismiss aria-label="Close search"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div><div class="find-results"></div><div class="find-help">↑ ↓ Navigate &nbsp; ↵ Open &nbsp; Esc Close</div></dialog>
 <dialog id="image-credits" class="sheet" aria-labelledby="credits-title">
   <div class="panel-title"><h2 id="credits-title">Image credits</h2><button data-dismiss aria-label="Close image credits"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div>
@@ -3060,19 +3064,20 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=afbb4b44d9e5"></script>
+<script defer src="soundscape.js?v=cdcb1ef2d531"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
-<script defer src="library.js?v=091b964ca771" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=d9ea75e54a4b" data-reader-style="reader.css?v=e0a26d1e2ae9"></script>
+<script defer src="library.js?v=091b964ca771" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=ed921031bf56" data-reader-style="reader.css?v=474681c209b7"></script>
 <script defer src="closing.js?v=fdb947e0efbf"></script>
-<script defer src="garden.js?v=b163d33906cd" data-scene="garden-scene.js?v=cadc2b9cb1a8"></script>
-<script defer src="site.js?v=c17bc77eef05" data-guide="kabuto.js?v=9cd8e535ba9f" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
-<script defer src="katana.js?v=28891035380e"></script>
+<script defer src="garden.js?v=e3de61c7394c" data-scene="garden-scene.js?v=8f66bf4f21ef"></script>
+<script defer src="site.js?v=bf4f431a27ab" data-guide="kabuto.js?v=89fadcb60788" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
+<script defer src="katana.js?v=3b59fd362ca5"></script>
 <script defer src="inkwash.js?v=aafe9454ec15"></script>
-<script defer src="icon-ink.js?v=533e6f468c49"></script>
+<script defer src="icon-ink.js?v=05ef53644045"></script>
 <script defer src="assistant.js?v=6838b0edc7d7" data-connector="gemini.js?v=7809b437a469"></script>
 <script defer src="gold.js?v=d4f41794fc6f"></script>
 <script defer src="passage.js?v=7eaaa9ae553d"></script>
-<script defer src="finale.js?v=0ae12a84b52b"></script>
+<script defer src="finale.js?v=74ca29eac4e8"></script>
 <script defer src="share-page.js?v=e7eb5165c586"></script>
+<script defer src="hints.js?v=2a355f9615ea"></script>
 </body></html>

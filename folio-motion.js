@@ -2051,13 +2051,19 @@ if(printList&&window.Path2D&&window.IntersectionObserver){
     control.textContent=quiet?'Play illustration':'Still image'
     control.hidden=forced.matches
   }
-  let quiet=false
-  try{quiet=localStorage.getItem('fjpm.still')==='1'}catch{}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  let quiet=reduce.matches,choice
+  try{choice=localStorage.getItem('fjpm.still')}catch{}
+  if(choice==='0'||choice==='1')quiet=choice==='1'
   tune(quiet)
+  reduce.addEventListener?.('change',()=>{
+    if(!choice){quiet=reduce.matches;tune(quiet)}
+  })
   control.addEventListener('click',()=>{
     quiet=!quiet
     tune(quiet)
-    try{localStorage.setItem('fjpm.still',quiet?'1':'0')}catch{}
+    choice=quiet?'1':'0'
+    try{localStorage.setItem('fjpm.still',choice)}catch{}
   })
   forced.addEventListener?.('change',()=>tune(quiet))
   printList.readerFilm=readerFilm
