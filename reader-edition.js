@@ -8,6 +8,7 @@ function createReader(archive,notes,readerFilm){
   const leaf=$('#reader-leaf')
   const tools=$('#reader-tools')
   const icon=id=>'<svg class="press-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#print-mark-'+id+'"/></svg>'
+  const ya=dir=>`<svg class="ya ya-${dir}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-${dir}"/></svg>`
   const tip=(id,label,mark)=>'<button type="button" id="'+id+'" title="'+label+'" aria-label="'+label+'">'+icon(mark)+'</button>'
   const external='target="_blank" rel="noopener noreferrer"'
   // Keep each role with its part of the story. The masthead and sources
@@ -45,15 +46,15 @@ function createReader(archive,notes,readerFilm){
           <div><h4><span>${pad(i+1)}</span> ${label}</h4><p></p></div>
         </div>`).join('')}
         <div class="reader-sources">
-          <a class="reader-source" ${external} hidden>Source for this overview ↗</a>
-          <a class="reader-code" ${external} hidden>View code ↗</a>
+          <a class="reader-source" ${external} hidden>Source for this overview ${ya('out')}</a>
+          <a class="reader-code" ${external} hidden>View code ${ya('out')}</a>
         </div>
       </div>
     </div>`
   tools.innerHTML=`
-    <button id="reader-prev" type="button" aria-label="Previous entry" title="Previous entry (←)">←</button>
-    <button id="reader-next" type="button" aria-label="Next entry" title="Next entry (→)">→</button>
-    <a id="reader-open" ${external}></a>
+    <button id="reader-prev" type="button" aria-label="Previous entry" title="Previous entry (left arrow)">${ya('left')}</button>
+    <button id="reader-next" type="button" aria-label="Next entry" title="Next entry (right arrow)">${ya('right')}</button>
+    <a id="reader-open" ${external}><span></span>${ya('out')}</a>
     ${tip('reader-save','Save to reading list','save')}
     ${tip('reader-cite','Cite this work','cite')}
     ${tip('reader-share','Copy a link to this overview','share')}
@@ -170,7 +171,7 @@ function createReader(archive,notes,readerFilm){
     point('.reader-source',note.source)
     point('.reader-code',p.codeUrl)
     point('#reader-open',main?.href)
-    link.textContent=lesson?'':(!p.doiUrl&&!p.url&&!p.publicationUrl&&!p.pubmedUrl?'Find':p.kind==='chapter'?'Chapter':'Paper')+' ↗'
+    link.querySelector('span').textContent=lesson?'':(!p.doiUrl&&!p.url&&!p.publicationUrl&&!p.pubmedUrl?'Find':p.kind==='chapter'?'Chapter':'Paper')
     link.title=lesson?'':main.textContent.trim()+' · '+p.title
     prev.disabled=next.disabled=order.length<2
     sync()

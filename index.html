@@ -4,7 +4,7 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.78f9daac92ed.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.f335de9076ec.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -230,8 +230,13 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   #entry-seal .leaflet.l3{animation-delay:-1.1s}
 }
 @keyframes foil-drift{from{opacity:.33;transform:translateY(2px)}to{opacity:.95;transform:translateY(-6px)}}
+/* The arrow targets the existing stamp. Keep its geometry intact
+   while fading the choices and drawing the shot above the seal. */
+#entry-seal.aiming{overflow:hidden;pointer-events:none}
+#entry-seal.aiming :is(#entry-name,#entry-heading,.seal-options){opacity:0;transition:opacity .14s}
+#entry-seal.repeating :is(#entry-name,#entry-heading,.seal-options){visibility:hidden}
+#entry-seal .yumi{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
 #entry-seal.breaking{pointer-events:none;animation:seal-exit .76s ease-out both}
-.breaking :is(#entry-name,#entry-heading,.seal-options){animation:seal-exit .31s ease both}
 .breaking .seal-sky,.breaking .seal-flecks{animation:seal-ring .68s ease-out both}
 .breaking .seal-fracture{animation:seal-split .265s ease-out both}
 .breaking :is(.shard-left,.shard-right,.tie-left,.tie-right){
@@ -270,7 +275,7 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.78f9daac92ed.css"></noscript>
+<noscript><link rel="stylesheet" href="site.f335de9076ec.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -308,7 +313,7 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://francismontalbo.github.io/#profile-page","url":"https://francismontalbo.github.io/","name":"Dr. Francis Jesmar P. Montalbo | AI Research & Code","description":"Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://francismontalbo.github.io/#website","url":"https://francismontalbo.github.io/","name":"Dr. Francis Jesmar P. Montalbo","alternateName":["FJPM","Francis Montalbo"],"publisher":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"inLanguage":"en"},"mainEntity":{"@type":"Person","@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo","name":"Francis Jesmar P. Montalbo","honorificPrefix":"Dr.","alternateName":["FJP Montalbo","Francis Jesmar P Montalbo","Francis Jesmar Montalbo","Francis Montalbo"],"url":"https://francismontalbo.github.io/","mainEntityOfPage":{"@id":"https://francismontalbo.github.io/#profile-page"},"image":"https://francismontalbo.github.io/assets/img/profile-hero-cutout.png","jobTitle":["Research Scientist","Associate Professor","AI Software Engineer"],"worksFor":{"@type":"CollegeOrUniversity","@id":"https://francismontalbo.github.io/#batstateu","name":"Batangas State University","address":{"@type":"PostalAddress","addressCountry":"PH"},"department":{"@type":"Organization","name":"College of Informatics and Computing Sciences"}},"affiliation":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"Organization","name":"Center for Artificial Intelligence and Smart Technologies","alternateName":"CAIST"}],"alumniOf":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"CollegeOrUniversity","name":"Technological Institute of the Philippines – Manila"}],"knowsAbout":["Efficient deep learning","Computer vision","Medical imaging","Biomedical signal processing","Speech analysis","Smart agriculture","Software engineering"],"memberOf":[{"@type":"Organization","name":"IEEE"},{"@type":"Organization","name":"National Research Council of the Philippines"}],"identifier":[{"@type":"PropertyValue","propertyID":"ORCID","value":"0000-0002-1493-5080","url":"https://orcid.org/0000-0002-1493-5080"},{"@type":"PropertyValue","propertyID":"Scopus Author ID","value":"57212309186","url":"https://www.scopus.com/authid/detail.uri?authorId=57212309186"},{"@type":"PropertyValue","propertyID":"Google Scholar","value":"PV8dJDkAAAAJ","url":"https://scholar.google.com/citations?user=PV8dJDkAAAAJ"}],"sameAs":["https://scholar.google.com/citations?user=PV8dJDkAAAAJ","https://orcid.org/0000-0002-1493-5080","https://www.scopus.com/authid/detail.uri?authorId=57212309186","https://github.com/francismontalbo","https://www.linkedin.com/in/sirjmmontalbo/","https://www.facebook.com/docfrancismontalbo/","https://www.tiktok.com/@francisjesmarmontalbo","https://www.webofscience.com/wos/author/record/2163797","https://www.researchgate.net/profile/Francis_Jesmar_Montalbo","https://loop.frontiersin.org/people/1267355/overview","https://www.kaggle.com/francismon","https://x.com/francismontalbo"]},"author":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://francismontalbo.github.io/assets/img/profile-hero-cutout.png","caption":"Dr. Francis Jesmar P. Montalbo"},"citation":[{"@type":"ScholarlyArticle","name":"MHADFormer: A Cost-Efficient Multiscale Hybrid Transformer Mixer Model for Automating Alzheimer’s Disease Diagnosis from MRI Scans","datePublished":"2026","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2026.114624","url":"https://doi.org/10.1016/j.asoc.2026.114624","identifier":"10.1016/j.asoc.2026.114624","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/mhadformer","url":"https://github.com/francismontalbo/mhadformer"}},{"@type":"ScholarlyArticle","name":"TUMbRAIN: A transformer with a unified mobile residual attention inverted network for diagnosing brain tumors from magnetic resonance scans","datePublished":"2025","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.neucom.2024.128583","url":"https://doi.org/10.1016/j.neucom.2024.128583","identifier":"10.1016/j.neucom.2024.128583","isPartOf":{"@type":"Periodical","name":"Neurocomputing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/tumbrain","url":"https://github.com/francismontalbo/tumbrain"}},{"@type":"ScholarlyArticle","name":"DySARNet: a lightweight self‑attention deep learning model for diagnosing dysarthria from speech recordings","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-024-20053-w","url":"https://doi.org/10.1007/s11042-024-20053-w","identifier":"10.1007/s11042-024-20053-w","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"A Multi‑Vision Monitoring Framework for Simultaneous Real‑Time Unmanned Aerial Monitoring of Farmer Activity and Crop Health","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.atech.2024.100466","url":"https://doi.org/10.1016/j.atech.2024.100466","identifier":"10.1016/j.atech.2024.100466","isPartOf":{"@type":"Periodical","name":"Smart Agricultural Technology"}},{"@type":"ScholarlyArticle","name":"On the optimized fused filament fabrication of polylactic acid using multiresponse central composite design and desirability function algorithm","datePublished":"2024","author":[{"@type":"Person","name":"RD Maalihan"},{"@type":"Person","name":"JCV Aggari"},{"@type":"Person","name":"AS Alon"},{"@type":"Person","name":"RB Latayan"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"AD Javier"}],"@id":"https://doi.org/10.1177/09544089241247454","url":"https://doi.org/10.1177/09544089241247454","identifier":"10.1177/09544089241247454","isPartOf":{"@type":"Periodical","name":"Journal of Process Mechanical Engineering"}},{"@type":"ScholarlyArticle","name":"S3AR U‑Net: A Separable Squeezed Similarity Attention‑gated Residual U‑Net for Glottis Segmentation","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2024.106047","url":"https://doi.org/10.1016/j.bspc.2024.106047","identifier":"10.1016/j.bspc.2024.106047","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Automating Mosquito Taxonomy by Compressing and Enhancing a Feature Fused EfficientNet with Knowledge Distillation and a Novel Residual Skip Block","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2023.102072","url":"https://doi.org/10.1016/j.mex.2023.102072","identifier":"10.1016/j.mex.2023.102072","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Machine‑based Mosquito Taxonomy with a Lightweight Network‑fused Efficient Dual ConvNet with Residual Learning and Knowledge Distillation","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2022.109913","url":"https://doi.org/10.1016/j.asoc.2022.109913","identifier":"10.1016/j.asoc.2022.109913","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"}},{"@type":"ScholarlyArticle","name":"Fusing Compressed Deep ConvNets with a Self‑Normalizing Residual Block and Alpha Dropout for a Cost‑Efficient Classification and Diagnosis of Gastrointestinal Tract Diseases","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2022.101925","url":"https://doi.org/10.1016/j.mex.2022.101925","identifier":"10.1016/j.mex.2022.101925","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"An overview of remote monitoring methods in biodiversity conservation","datePublished":"2022","author":[{"@type":"Person","name":"R. G. Kerry"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"R. Das"},{"@type":"Person","name":"S. Patra"},{"@type":"Person","name":"G. P. Mahaptra"},{"@type":"Person","name":"G. K. Maurya"},{"@type":"Person","name":"V. Nayak"},{"@type":"Person","name":"A. B. Jena"},{"@type":"Person","name":"K. E. Ukhurebor"},{"@type":"Person","name":"R. C. Jena"},{"@type":"Person","name":"S. Gouda"},{"@type":"Person","name":"S. Majhi"},{"@type":"Person","name":"J. R. Rout"}],"@id":"https://doi.org/10.1007/s11356-022-23242-y","url":"https://doi.org/10.1007/s11356-022-23242-y","identifier":"10.1007/s11356-022-23242-y","isPartOf":{"@type":"Periodical","name":"Environmental Science and Pollution Research"}},{"@type":"ScholarlyArticle","name":"Diagnosing Gastrointestinal Diseases from Endoscopy Images through a Multi‑Fused CNN with Auxiliary Layers, Alpha Dropouts, and a Fusion Residual Block","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2022.103683","url":"https://doi.org/10.1016/j.bspc.2022.103683","identifier":"10.1016/j.bspc.2022.103683","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Truncating Fined‑Tuned Vision‑Based Models to Lightweight Deployable Diagnostic Tools for SARS‑CoV‑2 Infected Chest X‑Rays and CT‑Scans","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-022-12484-0","url":"https://doi.org/10.1007/s11042-022-12484-0","identifier":"10.1007/s11042-022-12484-0","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"Automated Diagnosis of Diverse Coffee Leaf Images through a Stage‑Wise Aggregated Triple Deep Convolutional Neural Network","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s00138-022-01277-y","url":"https://doi.org/10.1007/s00138-022-01277-y","identifier":"10.1007/s00138-022-01277-y","isPartOf":{"@type":"Periodical","name":"Machine Vision and Applications"}},{"@type":"ScholarlyArticle","name":"Truncating a Densely Connected Convolutional Neural Network with Partial Layer Freezing and Feature Fusion for Diagnosing COVID‑19 from Chest X‑Rays","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2021.101408","url":"https://doi.org/10.1016/j.mex.2021.101408","identifier":"10.1016/j.mex.2021.101408","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Diagnosing Covid‑19 Chest X‑Rays with a Lightweight Truncated DenseNet with Partial Layer Freezing and Feature Fusion","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2021.102583","url":"https://doi.org/10.1016/j.bspc.2021.102583","identifier":"10.1016/j.bspc.2021.102583","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Empirical Analysis of a Fine‑Tuned Deep Convolutional Model in Classifying and Detecting Malaria Parasites from Blood Smears","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. S. Alon"}],"@id":"https://doi.org/10.3837/tiis.2021.01.009","url":"https://doi.org/10.3837/tiis.2021.01.009","identifier":"10.3837/tiis.2021.01.009","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"A Computer‑Aided Diagnosis of Brain Tumors Using a Fine‑Tuned YOLO‑based Model with Transfer Learning","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.3837/tiis.2020.12.011","url":"https://doi.org/10.3837/tiis.2020.12.011","identifier":"10.3837/tiis.2020.12.011","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"Classifying Barako coffee leaf diseases using deep convolutional models","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.26555/ijain.v6i2.495","url":"https://doi.org/10.26555/ijain.v6i2.495","identifier":"10.26555/ijain.v6i2.495","isPartOf":{"@type":"Periodical","name":"International Journal of Advances in Intelligent Informatics (IJAIN)"}},{"@type":"ScholarlyArticle","name":"CT Scan Liver and Liver Tumor 2D Segmentation: A Deep Learning Review and Empirical Analysis","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"LP Palad"},{"@type":"Person","name":"RL Castillo"},{"@type":"Person","name":"KI Marasigan"},{"@type":"Person","name":"ALP De Ocampo"}],"@id":"https://doi.org/10.1109/ICSPC63060.2024.10862188","url":"https://doi.org/10.1109/ICSPC63060.2024.10862188","identifier":"10.1109/ICSPC63060.2024.10862188"},{"@type":"ScholarlyArticle","name":"Intelligent Control for Automated Fish Feeding System in an Aquaponic Environment","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@type":"Person","name":"AS Alon"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"JR Macalisang"},{"@type":"Person","name":"JCV Aggari"}],"@id":"https://doi.org/10.1109/ICICoS62600.2024.10636920","url":"https://doi.org/10.1109/ICICoS62600.2024.10636920","identifier":"10.1109/ICICoS62600.2024.10636920"},{"@type":"ScholarlyArticle","name":"Performance Analysis of Lightweight Vision Transformers and Deep Convolutional Neural Networks in Detecting Brain Tumors in MRI Scans: An Empirical Approach","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1145/3634875.3634878","url":"https://doi.org/10.1145/3634875.3634878","identifier":"10.1145/3634875.3634878"},{"@type":"ScholarlyArticle","name":"An IoT Smart Lighting System for University Classrooms","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Erwin Enriquez"}],"@id":"https://doi.org/10.1109/ISET49818.2020.00011","url":"https://doi.org/10.1109/ISET49818.2020.00011","identifier":"10.1109/ISET49818.2020.00011"},{"@type":"ScholarlyArticle","name":"An Optimized Classification Model for Coffea Liberica Disease using Deep Convolutional Neural Networks","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/CSPA48992.2020.9068683","url":"https://doi.org/10.1109/CSPA48992.2020.9068683","identifier":"10.1109/CSPA48992.2020.9068683"},{"@type":"ScholarlyArticle","name":"Classification of Stenography using Convolutional Neural Networks and Canny Edge Detection Algorithm","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"DPY Barfeh"}],"@id":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","url":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","identifier":"10.1109/ICCIKE47802.2019.9004359"},{"@type":"ScholarlyArticle","name":"Classification of Fish Species with Augmented Data using Deep Convolutional Neural Network","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906433","url":"https://doi.org/10.1109/ICSEngT.2019.8906433","identifier":"10.1109/ICSEngT.2019.8906433"},{"@type":"ScholarlyArticle","name":"Comparative Analysis of Ensemble Learning Methods in Classifying Network Intrusions","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"E. D. Festijo"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906310","url":"https://doi.org/10.1109/ICSEngT.2019.8906310","identifier":"10.1109/ICSEngT.2019.8906310"},{"@type":"Chapter","name":"The application of magnetic sorbents in seed germination","datePublished":"2024","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Lucky Evbuomwan"},{"@type":"Person","name":"Bamikole Olaleye Akinsehinde"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"},{"@type":"Person","name":"Ahmed El Nemr"}],"@id":"https://doi.org/10.1088/978-0-7503-5909-2ch8","url":"https://doi.org/10.1088/978-0-7503-5909-2ch8","identifier":"10.1088/978-0-7503-5909-2ch8","isPartOf":{"@type":"Book","name":"Environmental Applications of Magnetic Sorbents","isbn":"978-0-7503-5909-2","url":"https://iopscience.iop.org/book/edit/978-0-7503-5909-2"}},{"@type":"Chapter","name":"The challenges of, and perspectives on adsorption applications for environmental sustainability","datePublished":"2023","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Robert Birundu Onyancha"},{"@type":"Person","name":"Kenneth Kennedy Adama"},{"@type":"Person","name":"Osikemekha Anthony Anani"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"}],"@id":"https://doi.org/10.1088/978-0-7503-5598-8ch15","url":"https://doi.org/10.1088/978-0-7503-5598-8ch15","identifier":"10.1088/978-0-7503-5598-8ch15","isPartOf":{"@type":"Book","name":"Adsorption Applications for Environmental Sustainability","isbn":"978-0-7503-5598-8","url":"https://iopscience.iop.org/book/edit/978-0-7503-5598-8.pdf"}}]}</script>
 <noscript><style>.requires-js,#hero .reel-controls,.toolset{display:none!important}#site-nav .index-fallback{display:block!important}</style></noscript>
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="edo-gate"><path d="M2 4q10 3 20 0M3 10h18M7 6 5 21m12-15 2 15M3 21h4m10 0h4"/></g><g id="edo-gate-detail"><circle cx="12" cy="15.5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-lens"><circle cx="11" cy="11" r="8"/><path d="m17 17 5 5M6 11h2m6 0h2M11 6v2m0 6v2"/></g><g id="edo-lens-detail"><circle cx="11" cy="11" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-robe"><path d="M3 21v-4q0-3 5-4l4 4 4-4q5 1 5 4v4H3Zm9-4-3 4"/></g><g id="edo-robe-detail"><circle cx="12" cy="6.7" r="4.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scroll"><path d="M5 17V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2h-3m0-3v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2h12l1 3"/></g><g id="edo-scroll-detail"><path d="M9 3h5v10l-2.5-2L9 13Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-fan"><path d="M2 7q10-8 20 0l-7 9h-6ZM6 13l8 9m4-9-8 9M8 5l4 14 4-14"/></g><g id="edo-fan-detail"><circle cx="12" cy="9" r="3.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-letter"><path d="M2 5h20v14H2ZM3 6l9 7 9-7M3 18l5-5m13 5-5-5"/></g><g id="edo-letter-detail"><circle cx="12" cy="13" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-search"><circle cx="10" cy="10" r="7.4"/><path d="m15.5 15.5 6 6"/></g><g id="edo-search-detail"><path d="M5 10a5 5 0 0 1 5-5v2.4A2.6 2.6 0 0 0 7.4 10Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-menu"><path d="M2 5h20M2 12h13M2 19h20"/></g><g id="edo-menu-detail"><circle cx="20" cy="12" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-next"><path d="M1 11h15v2H1l4-1Z" fill="currentColor" stroke="none"/><path d="m4 9 3 3-3 3"/></g><g id="edo-next-detail"><path d="M12 5 23 12 12 19l3-7Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-close"><path d="M3 2 21 19l-2 2L3 5Z" fill="currentColor" stroke="none"/></g><g id="edo-close-detail"><path d="M21 2 3 19l2 2L21 5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></g><g id="edo-expand-detail"><path d="M12 7l5 5-5 5-5-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-play"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-play-detail"><path d="M9 6 19 12 9 18Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-pause"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-pause-detail"><path d="M7 6h3.5v12H7Zm6.5 0H17v12h-3.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-sound"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-sound-detail"><path d="M15 8q4 4 0 8l-1.3-1.5q2.6-2.5 0-5Zm3-4q8 8 0 16l-1.5-1.6q6.5-6.4 0-12.8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-muted"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-muted-detail"><path d="M15 9l1.5-1.5 2.5 3 2.5-3L23 9l-2.7 3L23 15l-1.5 1.5-2.5-3-2.5 3L15 15l2.7-3Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scan"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M12 6a6 6 0 0 0 0 12 6 6 0 0 0 0-12Zm0 1v10"/></g><g id="edo-scan-detail"><path d="M1 10h22v2H1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-voice"><path d="M2 10v4m8-11v18m8-15v12"/></g><g id="edo-voice-detail"><path d="M5 6h2v12H5zm8-1h2v14h-2zm8 5h2v4h-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-farm"><path d="M2 17q3-2 6 0t6 0 7 0M3 21q3-2 6 0t6 0 6 0M12 17v-6Q4 12 3 5q8-1 9 6Z"/></g><g id="edo-farm-detail"><path d="M12 13Q11 3 22 2q0 9-10 11Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-network"><path d="M4 6l8 6 8-7M4 18l8-6 8 7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></g><g id="edo-network-detail"><circle cx="12" cy="12" r="4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-code"><path d="m7 6-5 6 5 6M17 6l5 6-5 6"/></g><g id="edo-code-detail"><path d="M8 22 13 3l3-1-5 19Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-book"><path d="M2 7q6 0 10 4 4-4 10-4v13q-5-2-10 1-5-3-10-1ZM12 11v10"/></g><g id="edo-book-detail"><circle cx="12" cy="5" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-brush"><path d="M8 13 18 2l4 4-11 10ZM14 7l3 3"/></g><g id="edo-brush-detail"><path d="M10 17Q9 23 1 22c4-3 0-7 6-8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-copy"><path d="M5 16H2V3h13v2M7 8h14v14H7Z"/></g><g id="edo-copy-detail"><path d="M11 11h6v2h-6Zm0 4h4v2h-4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-photo"><path d="M2 4h20v16H2ZM3 18l6-7 4 4 2-2 6 6"/></g><g id="edo-photo-detail"><circle cx="16" cy="9" r="2.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-seal"><path d="M7 14l-2 8 7-3 7 3-2-8"/><circle cx="12" cy="9" r="7.5"/></g><g id="edo-seal-detail"><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-badge"><path d="M2 4h20v16H2ZM14 10h5m-5 4h3M5 16q3-5 6 0"/></g><g id="edo-badge-detail"><circle cx="8" cy="9" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-cabinet"><path d="M3 3h7v7H3Zm0 11h7v7H3Zm11 0h7v7h-7Z"/></g><g id="edo-cabinet-detail"><circle cx="17.5" cy="6.5" r="4.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-podium"><path d="M3 13h18m-15 0 2 8h8l2-8M5 10V7h2M8 12q4-4 8 0"/></g><g id="edo-podium-detail"><circle cx="12" cy="5" r="3.8" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-degree"><path d="m1 8 11-5 11 5-11 5Zm5 3v5q6 5 12 0v-5"/></g><g id="edo-degree-detail"><path d="M20 8h2v7l1 5h-4l1-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-bookmark"><path d="M4 3h12v18l-6-4-6 4ZM16 3h4v6"/></g><g id="edo-bookmark-detail"><path d="m20 7 2 2-1 2 1.5 5h-5l1.5-5-1-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-printer"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6Z"/></g><g id="edo-printer-detail"><path d="M9 16h6v2H9Z" fill="var(--cinnabar,#d53420)" stroke="none"/><circle cx="18" cy="11" r="1.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-replay"><path d="M3 8a10 10 0 1 1 0 8M3 3v5h5"/></g><g id="edo-replay-detail"><path d="M10 7 18 12 10 17Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-wind"><path d="M2 8h10a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h9a3 3 0 1 1-3 3"/></g><g id="edo-wind-detail"><path d="M15 17q3-3 8-1-3 6-8 1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-crane"><path d="M1 9 6 5l4 8 6 1 6-4-4 6-7 5-6-12Z" fill="currentColor" stroke="none"/></g><g id="edo-crane-detail"><path d="M9 14 21 2l-5 13-5 4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-join"><circle cx="8" cy="12" r="6.6"/></g><g id="edo-join-detail"><path d="M16 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16m0 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-compass"><path d="m11 6-8 15m10-15 8 15M6 15q6 3 12 0M12 3V1"/></g><g id="edo-compass-detail"><circle cx="12" cy="6" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-houses"><path d="m1 13 6-6 6 6m-2 0 6-6 6 6M3 12v8h18v-8M9 20v-5h6v5"/></g><g id="edo-houses-detail"><circle cx="12" cy="5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-up"><path d="M5 14l7-7 7 7M5 20h14"/></g><g id="edo-up-detail"><path d="M7 4h10v2H7Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="edo-gate"><path d="M2 4q10 3 20 0M3 10h18M7 6 5 21m12-15 2 15M3 21h4m10 0h4"/></g><g id="edo-gate-detail"><circle cx="12" cy="15.5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-lens"><circle cx="11" cy="11" r="8"/><path d="m17 17 5 5M6 11h2m6 0h2M11 6v2m0 6v2"/></g><g id="edo-lens-detail"><circle cx="11" cy="11" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-robe"><path d="M3 21v-4q0-3 5-4l4 4 4-4q5 1 5 4v4H3Zm9-4-3 4"/></g><g id="edo-robe-detail"><circle cx="12" cy="6.7" r="4.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scroll"><path d="M5 17V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2h-3m0-3v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2h12l1 3"/></g><g id="edo-scroll-detail"><path d="M9 3h5v10l-2.5-2L9 13Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-fan"><path d="M2 7q10-8 20 0l-7 9h-6ZM6 13l8 9m4-9-8 9M8 5l4 14 4-14"/></g><g id="edo-fan-detail"><circle cx="12" cy="9" r="3.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-letter"><path d="M2 5h20v14H2ZM3 6l9 7 9-7M3 18l5-5m13 5-5-5"/></g><g id="edo-letter-detail"><circle cx="12" cy="13" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-search"><circle cx="10" cy="10" r="7.4"/><path d="m15.5 15.5 6 6"/></g><g id="edo-search-detail"><path d="M5 10a5 5 0 0 1 5-5v2.4A2.6 2.6 0 0 0 7.4 10Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-menu"><path d="M2 5h20M2 12h13M2 19h20"/></g><g id="edo-menu-detail"><circle cx="20" cy="12" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-next"><path d="M1 11h15v2H1l4-1Z" fill="currentColor" stroke="none"/><path d="m4 9 3 3-3 3"/></g><g id="edo-next-detail"><path d="M12 5 23 12 12 19l3-7Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-close"><path d="M3 2 21 19l-2 2L3 5Z" fill="currentColor" stroke="none"/></g><g id="edo-close-detail"><path d="M21 2 3 19l2 2L21 5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></g><g id="edo-expand-detail"><path d="M12 7l5 5-5 5-5-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-play"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-play-detail"><path d="M9 6 19 12 9 18Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-pause"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-pause-detail"><path d="M7 6h3.5v12H7Zm6.5 0H17v12h-3.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-sound"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-sound-detail"><path d="M15 8q4 4 0 8l-1.3-1.5q2.6-2.5 0-5Zm3-4q8 8 0 16l-1.5-1.6q6.5-6.4 0-12.8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-muted"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-muted-detail"><path d="M15 9l1.5-1.5 2.5 3 2.5-3L23 9l-2.7 3L23 15l-1.5 1.5-2.5-3-2.5 3L15 15l2.7-3Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scan"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M12 6a6 6 0 0 0 0 12 6 6 0 0 0 0-12Zm0 1v10"/></g><g id="edo-scan-detail"><path d="M1 10h22v2H1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-voice"><path d="M2 10v4m8-11v18m8-15v12"/></g><g id="edo-voice-detail"><path d="M5 6h2v12H5zm8-1h2v14h-2zm8 5h2v4h-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-farm"><path d="M2 17q3-2 6 0t6 0 7 0M3 21q3-2 6 0t6 0 6 0M12 17v-6Q4 12 3 5q8-1 9 6Z"/></g><g id="edo-farm-detail"><path d="M12 13Q11 3 22 2q0 9-10 11Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-network"><path d="M4 6l8 6 8-7M4 18l8-6 8 7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></g><g id="edo-network-detail"><circle cx="12" cy="12" r="4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-code"><path d="m7 6-5 6 5 6M17 6l5 6-5 6"/></g><g id="edo-code-detail"><path d="M8 22 13 3l3-1-5 19Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-book"><path d="M2 7q6 0 10 4 4-4 10-4v13q-5-2-10 1-5-3-10-1ZM12 11v10"/></g><g id="edo-book-detail"><circle cx="12" cy="5" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-brush"><path d="M8 13 18 2l4 4-11 10ZM14 7l3 3"/></g><g id="edo-brush-detail"><path d="M10 17Q9 23 1 22c4-3 0-7 6-8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-copy"><path d="M5 16H2V3h13v2M7 8h14v14H7Z"/></g><g id="edo-copy-detail"><path d="M11 11h6v2h-6Zm0 4h4v2h-4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-photo"><path d="M2 4h20v16H2ZM3 18l6-7 4 4 2-2 6 6"/></g><g id="edo-photo-detail"><circle cx="16" cy="9" r="2.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-seal"><path d="M7 14l-2 8 7-3 7 3-2-8"/><circle cx="12" cy="9" r="7.5"/></g><g id="edo-seal-detail"><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-badge"><path d="M2 4h20v16H2ZM14 10h5m-5 4h3M5 16q3-5 6 0"/></g><g id="edo-badge-detail"><circle cx="8" cy="9" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-cabinet"><path d="M3 3h7v7H3Zm0 11h7v7H3Zm11 0h7v7h-7Z"/></g><g id="edo-cabinet-detail"><circle cx="17.5" cy="6.5" r="4.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-podium"><path d="M3 13h18m-15 0 2 8h8l2-8M5 10V7h2M8 12q4-4 8 0"/></g><g id="edo-podium-detail"><circle cx="12" cy="5" r="3.8" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-degree"><path d="m1 8 11-5 11 5-11 5Zm5 3v5q6 5 12 0v-5"/></g><g id="edo-degree-detail"><path d="M20 8h2v7l1 5h-4l1-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-bookmark"><path d="M4 3h12v18l-6-4-6 4ZM16 3h4v6"/></g><g id="edo-bookmark-detail"><path d="m20 7 2 2-1 2 1.5 5h-5l1.5-5-1-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-printer"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6Z"/></g><g id="edo-printer-detail"><path d="M9 16h6v2H9Z" fill="var(--cinnabar,#d53420)" stroke="none"/><circle cx="18" cy="11" r="1.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-replay"><path d="M3 8a10 10 0 1 1 0 8M3 3v5h5"/></g><g id="edo-replay-detail"><path d="M10 7 18 12 10 17Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-wind"><path d="M2 8h10a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h9a3 3 0 1 1-3 3"/></g><g id="edo-wind-detail"><path d="M15 17q3-3 8-1-3 6-8 1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-crane"><path d="M1 9 6 5l4 8 6 1 6-4-4 6-7 5-6-12Z" fill="currentColor" stroke="none"/></g><g id="edo-crane-detail"><path d="M9 14 21 2l-5 13-5 4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-join"><circle cx="8" cy="12" r="6.6"/></g><g id="edo-join-detail"><path d="M16 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16m0 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-compass"><path d="m11 6-8 15m10-15 8 15M6 15q6 3 12 0M12 3V1"/></g><g id="edo-compass-detail"><circle cx="12" cy="6" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-houses"><path d="m1 13 6-6 6 6m-2 0 6-6 6 6M3 12v8h18v-8M9 20v-5h6v5"/></g><g id="edo-houses-detail"><circle cx="12" cy="5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-up"><g stroke="none"><path fill="var(--ya-gold,#ce8f2f)" d="M4.8 16.4C.6 10 4 4.2 9.8 3.1 2.6 3.2-.8 11 3.2 16.4ZM19.2 16.4C23.4 10 20 4.2 14.2 3.1 21.4 3.2 24.8 11 20.8 16.4Z"/><path fill="currentColor" d="M0 15.8H5L7 17.4H1ZM24 17.9H18.6L17.6 19.3H23ZM1.2 19.4H6.8L7.4 20.6H3Z"/></g></g><g id="edo-up-detail"><g stroke="none"><g transform="translate(1 0.65) scale(.917)"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g></g></g></defs></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="ya-up" stroke="none"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g><g id="ya-crest"><g stroke="none"><path fill="var(--ya-gold,#ce8f2f)" d="M4.8 16.4C.6 10 4 4.2 9.8 3.1 2.6 3.2-.8 11 3.2 16.4ZM19.2 16.4C23.4 10 20 4.2 14.2 3.1 21.4 3.2 24.8 11 20.8 16.4Z"/><path fill="currentColor" d="M0 15.8H5L7 17.4H1ZM24 17.9H18.6L17.6 19.3H23ZM1.2 19.4H6.8L7.4 20.6H3Z"/></g><g stroke="none"><g transform="translate(1 0.65) scale(.917)"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g></g></g><g id="ya-out" transform="rotate(45 12 12)"><use href="#ya-up"/></g><g id="ya-right" transform="rotate(90 12 12)"><use href="#ya-up"/></g><g id="ya-in" transform="rotate(135 12 12)"><use href="#ya-up"/></g><g id="ya-down" transform="rotate(180 12 12)"><use href="#ya-up"/></g><g id="ya-left" transform="rotate(-90 12 12)"><use href="#ya-up"/></g></defs></svg>
 <div class="opening-panels" aria-hidden="true">
  <div class="screen-left"></div><div class="screen-right"></div>
  <svg class="ink-stage" viewBox="0 0 245 82" width="490" height="164" fill="none">
@@ -429,6 +434,326 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   </div>
 </dialog>
 <script>
+// The archer is a painted plate. The asymmetric yumi, string, arrow
+// and gold leaf share the plate's 1536 x 1024 coordinates until release.
+// The camera then follows the arrowhead back to the real seal in the DOM.
+const prepareYumi=(()=>{
+'use strict'
+const release=1.36,impact=1.94
+const {sin,cos,exp,PI,min,max}=Math
+const unit=t=>min(1,max(0,t))
+const smooth=t=>(t=unit(t),t*t*(3-2*t))
+// Damped return to brace height, shared by the string and the shot.
+function springAt(t){
+  const age=max(0,t-release)
+  return 1-exp(-25*age)*(cos(25*age)+sin(25*age))
+}
+let portrait
+function scene(ctx){
+  const path=(d,color,width=0)=>{
+    const p=new Path2D(d)
+    if(width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke(p)}
+    else{ctx.fillStyle=color;ctx.fill(p)}
+  }
+  const light=ctx.createRadialGradient(0,0,0,0,0,1)
+  for(const [s,c] of [[0,'#fffde1'],[.07,'#ffe09cdb'],[.27,'#ffb32775'],[.62,'#ed5b121c'],[1,'#dc300000']])light.addColorStop(s,c)
+  function halo(x,y,w,h,a=1){
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.scale(w,h)
+    ctx.globalAlpha*=a
+    ctx.fillStyle=light
+    ctx.fillRect(-1,-1,2,2)
+    ctx.restore()
+  }
+  const metal=ctx.createLinearGradient(0,-32,0,32)
+  ;['#68300b','#fac15b','#fff4af','#ad560e','#ffe190','#6f3009'].forEach((color,i)=>metal.addColorStop(i/5,color))
+  function bow(t){
+    const draw=smooth(t/1.2)
+    const spring=springAt(t)
+    const flex=draw-spring
+    const nock=407+76*(1-draw)+875*spring
+    // The longer upper limb unbends further. Keep the grip between
+    // the fingers, with the two pieces of the riser behind the fist.
+    const top=1210-345*flex,bottom=1240-248*flex
+    const arms='M1477 408 C1480 60 '+(top+55)+' -400 '+top+' -785 M1478 532 C1470 845 '+(bottom+25)+' 1110 '+bottom+' 1332'
+    path(arms,'#361404',36)
+    path(arms,'#ffeead',32)
+    path(arms,'#a86b1f',29)
+    path(arms,'#130e0c',23)
+    path(arms,'#6c200d',12)
+    ctx.setLineDash([7,5,2,5,7,67])
+    path(arms,'#ffc666',26)
+    ctx.setLineDash([])
+    const cord='M'+top+' -785L'+nock+' 397L'+bottom+' 1332'
+    path(cord,'#42130088',5)
+    path(cord,'#fff3b0',2.2)
+    halo(nock,397,47,47,.8)
+  }
+  function missile(t,k){
+    // Local origin at the point. The fletching and vanes roll in flight.
+    const spin=max(t-release,0)*17
+    halo(-80,0,315,107,.63)
+    halo(-569,0,880,24,.62)
+    ctx.fillStyle='#9f4a0b'
+    ctx.fillRect(-1335,-6,1211,12)
+    ctx.fillStyle='#ffd453'
+    ctx.fillRect(-1335,-4,1212,8)
+    ctx.fillStyle='#ffffdd'
+    ctx.fillRect(-1330,-2,1218,3)
+    ctx.save()
+    ctx.scale(1,.55+.45*Math.abs(cos(spin)))
+    for(const side of [1,-1]){
+      ctx.save();ctx.scale(1,side)
+      path('M-1313 3L-1278 32Q-1186 36-1115 4L-1150 6L-1169 14L-1161 5Z',metal)
+      path('M-1300 4L-1275 24Q-1180 25-1140 6Z','#812412')
+      for(let j=0;j<13;j++){
+        ctx.fillStyle='#fff0a7'
+        ctx.fillRect(-1269+j*8,4,2,18-j)
+      }
+      ctx.restore()
+    }
+    ctx.restore()
+    const edge=Math.cos(spin)
+    ctx.save()
+    ctx.scale(1,(.64+.36*Math.abs(edge))*(k>0?1+sin(k*PI)*.29:1))
+    path('M0 0Q-95-13-160-46L-135-13L-190-6V6L-135 13L-160 46Q-95 13 0 0',metal)
+    path('M0 0L-133-3L-160-46Q-95-13 0 0','#fff5bb')
+    path('M-11 0L-140 10L-160 46Q-81 8-11 0','#b86314')
+    path('M-5 0L-130-1L-161 0L-131 3Z','#fffde4')
+    path('M-56 0L-110-6L-139-26M-56 0L-110 6L-139 26','#793711',2.4)
+    // Chased inner bevels around the vermilion tamahagane inlay.
+    for(const side of [1,-1]){
+      ctx.save();ctx.scale(1,side)
+      path('M-16 0Q-98 14-157 44L-140 15L-146 32Q-80 7-16 0','#ffdc76')
+      path('M-23 1Q-81 6-134 23L-108 9L-98 11Q-61 4-23 1','#894513')
+      path('M-53 2Q-94 5-111 11L-140 29Q-131 16-112 9L-67 3','#fffbdc')
+      for(let i=0;i<6;i++){
+        ctx.fillStyle=i%2?'#8a4710':'#ffd370'
+        ctx.fillRect(-175+i*3,0,1,6)
+      }
+      ctx.restore()
+    }
+    path('M-116 0L-131-8L-144 0L-131 8Z','#b92b10')
+    path('M-116 0L-131-8L-144 0L-131-2Z','#ff7030')
+    ctx.restore()
+    for(let j=0;j<9;j++){
+      ctx.fillStyle=j%2?'#802112':'#ffea9a'
+      ctx.fillRect(-213+j*6,-9,6,18)
+    }
+    halo(-7,0,97,96,.96)
+    halo(0,0,244,8)
+    halo(0,0,8,94,.96)
+    halo(-1333,0,89,64,.68)
+  }
+  function nimbus(t){
+    ctx.save()
+    ctx.translate(460,310)
+    ctx.rotate(t*.07)
+    halo(0,0,799,753,.58)
+    ctx.fillStyle='#9f2c1391'
+    ctx.beginPath();ctx.arc(0,0,350,0,PI*2);ctx.fill()
+    for(const [radius,weight] of [[354,2],[369,4],[416,1]]){
+      ctx.beginPath();ctx.arc(0,0,radius,0,2*PI)
+      ctx.strokeStyle='#f9bf61';ctx.lineWidth=weight;ctx.stroke()
+    }
+    for(let i=0;i<72;i++){
+      ctx.rotate(PI/36)
+      ctx.fillStyle='#f5c783bd'
+      ctx.fillRect(375,-1,i%6===0?67:i%2===0?24:11,2)
+    }
+    ctx.restore()
+  }
+  function comet(k){
+    ctx.save()
+    ctx.globalAlpha*=sin(PI*k)
+    for(let j=0;j<3;j++){
+      ctx.beginPath()
+      for(let i=0;i<70;i++){
+        const y=(sin(i*.12-k*9+j*2.1)*58+cos(i*.07)*20)*unit(i/19)
+        ctx.lineTo(-17*i,y)
+      }
+      ctx.lineWidth=j===0?5:2
+      ctx.strokeStyle=['#ffce5b94','#ffefbea6','#ff6e285c'][j];ctx.stroke()
+    }
+    ctx.restore()
+  }
+  return {halo,bow,missile,nimbus,comet}
+}
+function run(seal,plate,hit){
+  const canvas=document.createElement('canvas')
+  canvas.setAttribute('aria-hidden','true')
+  canvas.className='yumi'
+  const ctx=canvas.getContext('2d')
+  if(!ctx)return hit()
+  const {halo,bow,missile,nimbus,comet}=scene(ctx)
+  let w,h,cy,s,ratio,frame,spent=false,stopped=false,dirty=true,origin
+  const resize=()=>{dirty=true}
+  function measure(){
+    const box=seal.getBoundingClientRect(),target=plate.getBoundingClientRect()
+    w=box.width;h=box.height
+    cy=target.top+target.height*.5-box.top
+    s=min(w/1980,h/968)
+    ratio=min(devicePixelRatio||1,2,Math.sqrt(1700000/(w*h)))
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
+    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
+    dirty=false
+  }
+  function cleanup(){
+    stopped=true
+    clearTimeout(timeout)
+    cancelAnimationFrame(frame)
+    window.removeEventListener('resize',resize)
+    canvas.remove()
+    canvas.width=canvas.height=1
+    plate.style.removeProperty('opacity')
+    plate.style.removeProperty('transform')
+  }
+  function strike(){
+    if(stopped||spent)return
+    spent=true
+    plate.style.removeProperty('opacity')
+    plate.style.removeProperty('transform')
+    hit()
+  }
+  // Never make an input guard depend on an image or a running GPU.
+  const fallback=()=>{strike();cleanup()}
+  let timeout=setTimeout(fallback,4000)
+  window.addEventListener('resize',resize)
+  seal.append(canvas)
+  function render(t){
+    if(dirty)measure()
+    const k=unit((t-release)/(impact-release))
+    const start=smooth(t/.26),arrival=smooth((k-.58)/.42)
+    const narrow=unit((1.22-w/h)*2)
+    const travel=smooth((k-.07)/.43)
+    const zoom=1+.088*smooth(t/release)
+    const scale=s*zoom
+    const angle=-(.022+.19*narrow)*(1-travel)
+    // Move with the string up to brace height, then pull ahead for
+    // the travelling close-up. Keep the nock on the cord until release.
+    const recoil=min(1,springAt(t))*875
+    const x=-18*scale-w*(.044*narrow+travel*.99)-recoil*.94*scale*cos(angle)
+    const y=h*(.46+.083*narrow)-recoil*.94*scale*sin(angle)
+    const tip=1740+76*(1-smooth(t/1.2))+recoil
+    const power=smooth((k-.6)/.4)
+    const front=x+tip*scale*cos(angle)
+    const height=y+tip*scale*sin(angle)
+    // Track through the release, overtake the shaft and then let its
+    // tip accelerate into the centre of the stationary seal.
+    const follow=smooth((k-.114)/.194)
+    const tx=front*(1-follow)+
+      w*follow*(.915-.676*smooth((k-.15)/.68)+.261*power**3)
+    const ty=height*(1-follow)+follow*(h*(.45+.08*sin(k*PI))*(1-power)+cy*power)
+    ctx.clearRect(0,0,w,h)
+    if(t<impact){
+      if(start<1||arrival>0||plate.style.opacity!=='0')plate.style.opacity=String((1-start)+arrival)
+      if(travel>0)plate.style.transform='translateX('+((1-arrival)*w*.37*travel)+'px)'
+      ctx.globalAlpha=start*(1-arrival)*.85
+      ctx.fillStyle='#0e0908';ctx.fillRect(0,0,w,h)
+      if(travel<1){
+        ctx.save()
+        ctx.globalAlpha=start*(1-travel)
+        ctx.translate(x,y)
+        ctx.rotate(angle)
+        ctx.scale(scale,scale)
+        ctx.translate(0,-397)
+        nimbus(t)
+        ctx.drawImage(portrait,0,0,1536,1024)
+        halo(601,306,29,9,.42+.36*smooth(t/1.2))
+        bow(t)
+        if(k>0)halo(417,397,275,218,1-travel)
+        ctx.restore()
+      }
+      ctx.save()
+      ctx.globalAlpha=start
+      ctx.translate(tx,ty)
+      ctx.rotate(angle+.11*sin(PI*k)-.045*power)
+      const a=scale*(1+1.06*sin(k*PI)**2*follow-.58*power)
+      ctx.scale(a,a)
+      if(k>0)comet(k)
+      missile(t,k)
+      ctx.restore()
+    }else{
+      const age=t-impact
+      const q=unit(age/.39),r=min(w,h)*(.045+.36*(1-(1-q)**3))
+      ctx.globalAlpha=(1-q)**2
+      halo(w/2,cy,r*2,r*2)
+      halo(w/2,cy,w,.026*h)
+      halo(w/2,cy,10,h)
+      ctx.strokeStyle='#fff2bb'
+      for(const radius of [r,r*1.038]){
+        ctx.beginPath();ctx.arc(w/2,cy,radius,0,2*PI);ctx.stroke()
+      }
+      ctx.fillStyle='#ffcf68'
+      for(let i=0;i<58;i++){
+        const angle=i*2.4,d=r*(.58+sin(i*113)*.49)
+        ctx.fillRect(w/2+d*cos(angle),cy+d*sin(angle),i%3+1,i%4+1)
+      }
+      return
+    }
+    // Moving specks in the foreground turn into streaks as the camera pans.
+    for(let i=1;i<(w<600?43:92);i++){
+      const a=i*73.23,depth=.4+.6*Math.abs(sin(a))
+      const px=w*((i*.618+9-t*.094*depth-k*3.4*depth)%1)
+      const py=h*((i*.371+2-depth*.075*t)%1)
+      ctx.globalAlpha=(.54+.38*sin(a+t*3))*start*(1-arrival)
+      ctx.fillStyle=i%6?'#ffe495':'#f65c2c'
+      ctx.fillRect(px,py,depth*(3+sin(PI*k)*w*.086),depth*1.6)
+    }
+    ctx.globalAlpha=1
+  }
+  let last=-Infinity
+  function paint(){
+    if(stopped)return
+    try{
+      // A busy compositor may deliver a stale frame timestamp. Anchor
+      // the sound and fallback to the moment we actually start painting.
+      const now=performance.now()
+      if(origin==null){
+        origin=now
+        clearTimeout(timeout)
+        timeout=setTimeout(fallback,(impact+.65)*1000)
+        document.dispatchEvent(new CustomEvent('fjpm-yumi',{detail:{release,impact}}))
+      }
+      const elapsed=(now-origin)/1000
+      if(elapsed>=impact)strike()
+      if(elapsed>=impact+.4)return cleanup()
+      if(now-last>=10){
+        last=now
+        render(elapsed)
+      }
+      frame=requestAnimationFrame(paint)
+    }catch{strike();cleanup()}
+  }
+  frame=requestAnimationFrame(paint)
+  return cleanup
+}
+return function prepare(){
+  if(!window.Path2D)return
+  if(!portrait||portrait.complete&&!portrait.naturalWidth){
+    portrait=new Image()
+    portrait.decoding='async'
+    portrait.src=innerWidth<=700?'art/guardian-768.webp':'art/guardian.webp'
+  }
+  const decoded=portrait.decode?portrait.decode().catch(()=>{}):Promise.resolve()
+  return (seal,hit)=>{
+    const plate=seal.querySelector('.seal-print')
+    let cancelled=false,stop,limit
+    const abort=()=>{cancelled=true;clearTimeout(limit);stop?.()}
+    const begin=()=>{
+      if(cancelled)return
+      clearTimeout(limit)
+      if(!portrait.naturalWidth)return hit()
+      try{stop=run(seal,plate,hit)}catch{hit()}
+    }
+    Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,650)})]).then(begin)
+    return abort
+  }
+}
+})()
+
+
 // Install the entrance guard before any site shortcuts become active.
 const fjpmOpening=(()=>{
 'use strict'
@@ -503,7 +828,7 @@ const inputs=['pointerdown','touchstart','touchmove','click','auxclick','wheel',
 const seal=document.getElementById('entry-seal')
 let soundEntry,releaseSeal,connectAudio
 function screen(event){
-  if(seal?.open&&!seal.classList.contains('breaking')&&seal.contains(event.target))return
+  if(seal?.open&&!seal.classList.contains('aiming')&&seal.contains(event.target))return
   // Browser navigation, refresh, assistive zoom and multitouch stay native.
   if(event.touches?.length>1||event.altKey)return
   if((event.ctrlKey||event.metaKey)&&event.key?.toLowerCase()!=='k')return
@@ -682,8 +1007,10 @@ function announce(stage){
   const clock=stage.getAnimations?.().find(a=>a.animationName==='depart')
   document.dispatchEvent(new CustomEvent('fjpm-inscribe',{detail:clock}))
 }
-function askForEntry(){
+function askForEntry(replay){
   if(!seal?.showModal)return
+  const shot=prepareYumi()
+  let stopShot,firing=false
   const listen=seal.querySelector('#enter-sound'),silent=seal.querySelector('#enter-silent')
   const message=seal.querySelector('#seal-status')
   let busy=false,done=false,timer,attempt=0
@@ -723,17 +1050,27 @@ function askForEntry(){
     done=true
     if(early)discard()
     clearTimeout(timer)
+    stopShot?.()
     if(seal.open)seal.close()
     seal.oncancel=listen.onclick=silent.onclick=null
-    seal.classList.remove('breaking')
+    seal.classList.remove('breaking','aiming','repeating')
+    seal.onkeydown=null
   }
   function release(withSound){
-    if(done||seal.classList.contains('breaking'))return
+    if(done||firing)return
+    firing=true
     clearTimeout(timer)
     if(!withSound&&busy)discard()
     message.textContent=''
+    seal.classList.add('aiming')
+    const hit=()=>breakSeal(withSound)
+    if(shot)stopShot=shot(seal,hit)
+    else hit()
+  }
+  function breakSeal(withSound){
+    if(done||seal.classList.contains('breaking'))return
     seal.classList.add('breaking')
-    if(withSound)soundEntry.breakSeal()
+    if(withSound||replay)soundEntry?.breakSeal()
     timer=setTimeout(()=>{
       clear()
       releaseSeal=null
@@ -742,7 +1079,7 @@ function askForEntry(){
     },760)
   }
   function retry(){
-    if(done||!busy||seal.classList.contains('breaking'))return
+    if(done||!busy||firing)return
     clearTimeout(timer)
     discard()
     busy=false
@@ -750,7 +1087,7 @@ function askForEntry(){
     message.textContent='Sound unavailable. Try again or enter silently.'
   }
   listen.onclick=()=>{
-    if(busy||done)return
+    if(busy||done||firing)return
     const ticket=++attempt
     busy=true
     if(document.activeElement===listen)seal.querySelector('#entry-heading').focus({preventScroll:true})
@@ -767,6 +1104,10 @@ function askForEntry(){
   try{seal.showModal()}catch{clear();return}
   clearTimeout(openingTimer)
   releaseSeal=clear
+  if(replay){
+    seal.classList.add('repeating')
+    release(false)
+  }
 }
 function watchOpening(initial=false){
   if(!root.classList.contains('opening'))return
@@ -779,10 +1120,10 @@ function watchOpening(initial=false){
   window.addEventListener('animationend',onResolve)
   openingTimer=setTimeout(finishOpening,10300)
   const stage=document.querySelector('.opening-panels')
-  const cold=initial&&stage.getAnimations&&stage.animate
-  if(cold){
+  const screened=(initial||!root.classList.contains('still'))&&stage.getAnimations&&stage.animate
+  if(screened){
     root.classList.add('priming','covered','preparing')
-    askForEntry()
+    askForEntry(!initial)
     prime(stage)
   }else{
     writing=paintMonogram(stage)
@@ -799,7 +1140,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.78f9daac92ed.css">
+<link rel="stylesheet" href="site.f335de9076ec.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -1141,15 +1482,15 @@ function paintGoldLeaf(stage){
       <button class="tool" id="site-find" aria-label="Search site (Ctrl or Command K)" title="Search site (Ctrl or Command K)"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg></button>
       <button id="index-toggle" class="tool" aria-label="Index — open site menu" aria-controls="site-index"><span>Index</span><svg class="edo-icon edo-menu" data-ink="menu" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-menu"/><use class="edo-detail" href="#edo-menu-detail"/></svg></button>
     </div>
-    <details class="index-fallback" style="display:none"><summary>Index</summary><div><a href="#hero"><svg viewBox="0 0 48 48" class="crest crest-hero" data-ink="hero" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M6 24a18 18 0 0 1 36 0Zm-4 3h44v3H2Zm6 5h32l-2 3H10Zm5 5h22l-4 3H17Zm7 5h8l-4 1Z"/></svg>Home <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#research"><svg viewBox="0 0 48 48" class="crest crest-research" data-ink="research" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 38C14 35 6 8 28 6c7-1 14 3 15 9l-4-2c2 3 2 6 1 9-2-6-5-6-5-6l1 4c-8-5-14 6-9 11 4 5 12 6 20 5-4 3-15 4-21 0C15 29 23 13 33 14c-15-4-25 23 3 27H2c13-4 10-19 17-26C10 21 15 36 1 38Z"/>
+    <details class="index-fallback" style="display:none"><summary>Index</summary><div><a href="#hero"><svg viewBox="0 0 48 48" class="crest crest-hero" data-ink="hero" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M6 24a18 18 0 0 1 36 0Zm-4 3h44v3H2Zm6 5h32l-2 3H10Zm5 5h22l-4 3H17Zm7 5h8l-4 1Z"/></svg>Home <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#research"><svg viewBox="0 0 48 48" class="crest crest-research" data-ink="research" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 38C14 35 6 8 28 6c7-1 14 3 15 9l-4-2c2 3 2 6 1 9-2-6-5-6-5-6l1 4c-8-5-14 6-9 11 4 5 12 6 20 5-4 3-15 4-21 0C15 29 23 13 33 14c-15-4-25 23 3 27H2c13-4 10-19 17-26C10 21 15 36 1 38Z"/>
     <path d="M6 36c7-2 8-11 10-15-3 9-1 14-10 15Zm9 2 2-5 4 5Zm14-10 4-5 4 5c-3 2-5 2-8 0Z"/>
-    <circle cx="44" cy="23" r="1.8"/><circle cx="38" cy="25" r="1.1"/><circle cx="12" cy="11" r="1.8"/><circle cx="6" cy="19" r="1.3"/></svg>Selected research <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#about"><svg viewBox="0 0 48 48" class="crest crest-about" data-ink="about" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 3Q24 32 46 3Q41 21 24 24Q7 21 2 3ZM17 13q7-7 14 0l-7 3ZM12 21q12 10 24 0l5 6-15 4h-4L7 27Z"/>
-    <path d="M9 28l6 2-3 10-11-3 5-3ZM39 28l-6 2 3 10 11-3-5-3ZM16 31l6 2-2 3-4-2 8 9 8-9-4 2-2-3 6-2 2 11-7 2h-6l-7-2Z"/></svg>About <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#socials"><svg viewBox="0 0 48 48" class="crest crest-socials" data-ink="socials" width="36" height="36" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6">
+    <circle cx="44" cy="23" r="1.8"/><circle cx="38" cy="25" r="1.1"/><circle cx="12" cy="11" r="1.8"/><circle cx="6" cy="19" r="1.3"/></svg>Selected research <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#about"><svg viewBox="0 0 48 48" class="crest crest-about" data-ink="about" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 3Q24 32 46 3Q41 21 24 24Q7 21 2 3ZM17 13q7-7 14 0l-7 3ZM12 21q12 10 24 0l5 6-15 4h-4L7 27Z"/>
+    <path d="M9 28l6 2-3 10-11-3 5-3ZM39 28l-6 2 3 10 11-3-5-3ZM16 31l6 2-2 3-4-2 8 9 8-9-4 2-2-3 6-2 2 11-7 2h-6l-7-2Z"/></svg>About <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#socials"><svg viewBox="0 0 48 48" class="crest crest-socials" data-ink="socials" width="36" height="36" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6">
     <circle cx="17" cy="26" r="13.6"/><circle cx="31" cy="26" r="13.6"/>
-    <path stroke-width="2" d="M16 7h16M2 43h44"/></g></svg>Profiles <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#experience"><svg viewBox="0 0 48 48" class="crest crest-experience" data-ink="experience" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M24 36Q34 27 45 29l-2 3 4-1-4 4 3 1-6 2 1 2q-7 4-17-4Z"/>
+    <path stroke-width="2" d="M16 7h16M2 43h44"/></g></svg>Profiles <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#experience"><svg viewBox="0 0 48 48" class="crest crest-experience" data-ink="experience" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M24 36Q34 27 45 29l-2 3 4-1-4 4 3 1-6 2 1 2q-7 4-17-4Z"/>
     <path fill="none" stroke="#fff5df" stroke-width="1.3" d="M26 36q8 0 15-3"/>
     <g transform="rotate(0 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(72 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(144 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(216 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(288 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g>
-    <circle cx="21" cy="21" r="3.2" fill="#be8834"/></svg>Academic career <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#skills"><svg viewBox="0 0 48 48" class="crest crest-skills" data-ink="skills" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="25" cy="22" r="15.5"/>
+    <circle cx="21" cy="21" r="3.2" fill="#be8834"/></svg>Academic career <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#skills"><svg viewBox="0 0 48 48" class="crest crest-skills" data-ink="skills" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="25" cy="22" r="15.5"/>
     <path d="M18 30Q33 17 46 1C43 14 32 26 21 35Z" fill="#191c20" stroke="#f7f3e8" stroke-width="2" stroke-linejoin="round"/>
     <path d="M20 31Q35 18 45 4Q39 18 21 34Z" fill="#a1aeb2"/>
     <path d="M21 33Q35 21 42 11Q39 17 35 20Q34 23 30 24Q29 27 25 29L22 34Z" fill="#fffce8"/>
@@ -1158,12 +1499,12 @@ function paintGoldLeaf(stage){
     <path d="m6 42 2-1 1 1-2 2Zm4-4 2-1 1 1-2 2Zm4-3 2-1 1 1-2 2Zm2-5 4-3 5 6-4 3Z" fill="#efb548"/>
     <ellipse cx="17.4" cy="32.7" rx="9.7" ry="3.1" transform="rotate(46 17.4 32.7)" stroke="#e8b650" stroke-width="1.6" fill="#15161b"/>
     <path d="M3 18Q3 12 8 12l-.5 2 2 .2q-2 4-6.5 3.8ZM30 43q3-5 8-4l-1 1.5 1.3 1Q36 45 30 43Z"/>
-    <path fill="#e6ae44" d="M37 6l1.2 4.6 4.3 1.4-4.3 1.1L37 18l-1.3-4.9-4.8-1.1 4.8-1.4Z"/></svg>Expertise <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#garden"><svg viewBox="0 0 48 48" class="crest crest-garden" data-ink="garden" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M4 26Q7 8 17 12T30 26ZM25 21Q34 11 39 20L43 26H31Z"/>
+    <path fill="#e6ae44" d="M37 6l1.2 4.6 4.3 1.4-4.3 1.1L37 18l-1.3-4.9-4.8-1.1 4.8-1.4Z"/></svg>Expertise <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#garden"><svg viewBox="0 0 48 48" class="crest crest-garden" data-ink="garden" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M4 26Q7 8 17 12T30 26ZM25 21Q34 11 39 20L43 26H31Z"/>
   <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
   <path d="M5 30Q25 38 43 30M8 36Q23 43 40 36M19 43H28M37 8q-9 0-12 8M33 4q-8 1-10 9"/>
-  </g></svg>Zen garden <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#works"><svg viewBox="0 0 48 48" class="crest crest-works" data-ink="works" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h34v38H7Zm7 2h-2v34h2ZM4 10h13v2H4Zm0 9h13v2H4Zm0 9h13v2H4Zm0 8h13v2H4ZM27 8v17h9V8Z"/>
-    <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg>Publications <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#news"><svg viewBox="0 0 48 48" class="crest crest-news" data-ink="news" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 15 10 8l12 23-12-8Zm11-8 11-2v26Zm13-2 11 2-11 24Zm13 3 9 7-9 8-12 8Z"/>
-    <path stroke="currentColor" stroke-width="2" fill="none" d="m6 20 23 22m13-22L19 42m5-21v16m-7-15 7 15 7-15"/><circle cx="24" cy="37" r="3"/></svg>News <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#achievements"><svg viewBox="0 0 48 48" class="crest crest-achievements" data-ink="achievements" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="5.6"/><g transform="rotate(0 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(22.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(45 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(67.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(90 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(112.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(135 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(157.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(180 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(202.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(225 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(247.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(270 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(292.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(315 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(337.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g></svg>Recognition <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#contact"><svg viewBox="0 0 48 48" class="crest crest-contact" data-ink="contact" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 6 23 22l-5 9Zm19 26L45 3 32 31Zm-5-7L8 21l-6 4 6-9 5 2Zm-1 1 5 8 13-2-8 9ZM35 30l2-5 10-6Z"/></svg>Contact <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></div></details>
+  </g></svg>Zen garden <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#works"><svg viewBox="0 0 48 48" class="crest crest-works" data-ink="works" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h34v38H7Zm7 2h-2v34h2ZM4 10h13v2H4Zm0 9h13v2H4Zm0 9h13v2H4Zm0 8h13v2H4ZM27 8v17h9V8Z"/>
+    <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg>Publications <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#news"><svg viewBox="0 0 48 48" class="crest crest-news" data-ink="news" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 15 10 8l12 23-12-8Zm11-8 11-2v26Zm13-2 11 2-11 24Zm13 3 9 7-9 8-12 8Z"/>
+    <path stroke="currentColor" stroke-width="2" fill="none" d="m6 20 23 22m13-22L19 42m5-21v16m-7-15 7 15 7-15"/><circle cx="24" cy="37" r="3"/></svg>News <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#achievements"><svg viewBox="0 0 48 48" class="crest crest-achievements" data-ink="achievements" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="5.6"/><g transform="rotate(0 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(22.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(45 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(67.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(90 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(112.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(135 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(157.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(180 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(202.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(225 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(247.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(270 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(292.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(315 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(337.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g></svg>Recognition <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#contact"><svg viewBox="0 0 48 48" class="crest crest-contact" data-ink="contact" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 6 23 22l-5 9Zm19 26L45 3 32 31Zm-5-7L8 21l-6 4 6-9 5 2Zm-1 1 5 8 13-2-8 9ZM35 30l2-5 10-6Z"/></svg>Contact <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></div></details>
     <div id="sound-panel" role="region" aria-label="Sound controls" hidden>
     <div class="panel-title">Sound<button aria-label="Close sound controls"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div>
     <div class="valley">
@@ -1264,7 +1605,7 @@ function paintGoldLeaf(stage){
 </g><use class="wet-ink" href="#papers-mark"/>
   </svg><svg class="edo-icon edo-book" data-ink="book" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-book"/><use class="edo-detail" href="#edo-book-detail"/></svg>Publications</a><a href="#contact"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg>Get in touch</a></div>
       <button hidden type="button" id="motion-enable"><svg class="edo-icon edo-play" data-ink="play" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-play"/><use class="edo-detail" href="#edo-play-detail"/></svg>Play full experience</button>
-      <div class="profile-links"><a target="_blank" rel="me noopener noreferrer" title="Google Scholar" aria-label="Google Scholar" href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google Scholar</title><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="ORCID" aria-label="ORCID" href="https://orcid.org/0000-0002-1493-5080"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>ORCID</title><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Scopus" aria-label="Scopus" href="https://www.scopus.com/authid/detail.uri?authorId=57212309186"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Scopus</title><path d="M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="GitHub" aria-label="GitHub" href="https://github.com/francismontalbo"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/sirjmmontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="2"/><circle cx="5.6" cy="6" r="1.9" fill="var(--network-cutout,var(--paper))"/><path fill="var(--network-cutout,var(--paper))" d="M4 9h3.2v11H4zM10 9h3v1.5C14 9 15 8.8 16.5 8.8c3 0 3.9 1.7 3.9 5V20h-3.3v-6c0-1.8-.6-2.4-1.8-2.4-1.3 0-2.1.9-2.1 2.7V20H10z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Facebook" aria-label="Facebook" href="https://www.facebook.com/docfrancismontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12A12 12 0 1 0 10 23.83v-8.36H7V12h3V9.4c0-3 1.8-4.75 4.6-4.75 1.2 0 2.45.2 2.7.24V8h-1.65c-1.3 0-1.78.72-1.78 1.76V12h3.34l-.54 3.47h-2.8v8.38A12 12 0 0 0 24 12Z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="TikTok" aria-label="TikTok" href="https://www.tiktok.com/@francisjesmarmontalbo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 0h4.1a5.65 5.65 0 0 0 5.65 5.65v4.1a9.7 9.7 0 0 1-5.65-1.8v8.67a7.38 7.38 0 1 1-6.08-7.26v4.25a3.27 3.27 0 1 0 1.98 3.01Z"/></svg></a><a class="all-links" href="#socials">All profiles <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></div>
+      <div class="profile-links"><a target="_blank" rel="me noopener noreferrer" title="Google Scholar" aria-label="Google Scholar" href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google Scholar</title><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="ORCID" aria-label="ORCID" href="https://orcid.org/0000-0002-1493-5080"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>ORCID</title><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Scopus" aria-label="Scopus" href="https://www.scopus.com/authid/detail.uri?authorId=57212309186"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Scopus</title><path d="M24 19.059l-.14-1.777c-1.426.772-2.945 1.076-4.465 1.076-3.319 0-5.96-2.782-5.96-6.475 0-3.903 2.595-6.31 5.633-6.31 1.917 0 3.39.303 4.792 1.075L24 4.895c-1.286-.608-2.337-.889-4.698-.889-4.534 0-7.97 3.53-7.97 8.017 0 5.12 4.09 7.924 7.9 7.924 1.916 0 3.506-.257 4.768-.888zm-14.954-3.46c0-2.22-1.964-3.225-3.857-4.347C3.716 10.364 2.15 9.756 2.15 8.12c0-1.215.889-2.548 2.642-2.548 1.519 0 2.57.234 3.903 1.029l.117-1.847c-1.239-.514-2.127-.748-4.137-.748C1.8 4.006.047 5.876.047 8.26c0 2.384 2.103 3.413 4.02 4.581 1.426.865 2.922 1.45 2.922 2.992 0 1.496-1.333 2.571-2.922 2.571-1.566 0-2.594-.35-3.786-1.075L0 19.176c1.215.56 2.454.818 4.16.818 2.385 0 4.885-1.473 4.885-4.395z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="GitHub" aria-label="GitHub" href="https://github.com/francismontalbo"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/sirjmmontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="2"/><circle cx="5.6" cy="6" r="1.9" fill="var(--network-cutout,var(--paper))"/><path fill="var(--network-cutout,var(--paper))" d="M4 9h3.2v11H4zM10 9h3v1.5C14 9 15 8.8 16.5 8.8c3 0 3.9 1.7 3.9 5V20h-3.3v-6c0-1.8-.6-2.4-1.8-2.4-1.3 0-2.1.9-2.1 2.7V20H10z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="Facebook" aria-label="Facebook" href="https://www.facebook.com/docfrancismontalbo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12A12 12 0 1 0 10 23.83v-8.36H7V12h3V9.4c0-3 1.8-4.75 4.6-4.75 1.2 0 2.45.2 2.7.24V8h-1.65c-1.3 0-1.78.72-1.78 1.76V12h3.34l-.54 3.47h-2.8v8.38A12 12 0 0 0 24 12Z"/></svg></a><a target="_blank" rel="me noopener noreferrer" title="TikTok" aria-label="TikTok" href="https://www.tiktok.com/@francisjesmarmontalbo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 0h4.1a5.65 5.65 0 0 0 5.65 5.65v4.1a9.7 9.7 0 0 1-5.65-1.8v8.67a7.38 7.38 0 1 1-6.08-7.26v4.25a3.27 3.27 0 1 0 1.98 3.01Z"/></svg></a><a class="all-links" href="#socials">All profiles <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></div>
     </div>
     <figure id="portrait-series" class="reel" aria-label="Explore my work" aria-roledescription="carousel">
       <div class="stage">
@@ -1327,7 +1668,7 @@ function paintGoldLeaf(stage){
         <div class="plate" data-go="contact" data-link="Contact" hidden><img data-src="art/glassboard.webp" width="1942" height="809" alt="AI-generated scene of Dr. Montalbo sketching a neural network on glass"></div>
       </div>
       <figcaption>
-        <span class="reel-label" aria-live="polite"><b>01</b> / 05 <a id="scene-link" href="#about">Profile ↓</a></span>
+        <span class="reel-label" aria-live="polite"><b>01</b> / 05 <a id="scene-link" href="#about">Profile <svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></a></span>
         <div class="reel-controls requires-js"><button title="Previous portrait" aria-label="Previous portrait" data-slide="-1"><svg class="edo-icon edo-next" data-ink="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-next"/><use class="edo-detail" href="#edo-next-detail"/></svg></button><button id="reel-play" aria-label="Play slideshow" title="Play slideshow"><svg class="edo-icon edo-play" data-ink="play" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-play"/><use class="edo-detail" href="#edo-play-detail"/></svg><svg class="edo-icon edo-pause" data-ink="pause" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-pause"/><use class="edo-detail" href="#edo-pause-detail"/></svg></button><button title="Next portrait" aria-label="Next portrait" data-slide="1"><svg class="edo-icon edo-next" data-ink="next" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-next"/><use class="edo-detail" href="#edo-next-detail"/></svg></button></div>
       </figcaption>
     </figure>
@@ -1418,13 +1759,13 @@ function paintGoldLeaf(stage){
       </div>
     </div>
     <div class="portrait-actions requires-js">
-  <button data-action="speak">Invite me to speak ↘</button>
-  <button data-action="bio">Speaker biography ↑</button>
-  <button data-action="print">Print academic profile ↓</button>
+  <button data-action="speak">Invite me to speak <svg class="ya ya-in" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-in"/></svg></button>
+  <button data-action="bio">Speaker biography <svg class="ya ya-up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-up"/></svg></button>
+  <button data-action="print">Print academic profile <svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></button>
 </div>
 <div class="bio-evidence">
-      <a href="https://topresearcherslist.com/Home/Profile/922022" target="_blank" rel="noopener noreferrer"><svg class="edo-icon edo-seal" data-ink="seal" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-seal"/><use class="edo-detail" href="#edo-seal-detail"/></svg>Stanford / Elsevier Top 2% scientists <span aria-hidden="true">↗</span></a>
-      <a href="https://scholar.google.com/citations?hl=en&amp;view_op=search_authors&amp;mauthors=batangas+state+university&amp;btnG=" target="_blank" rel="noopener noreferrer"><svg class="edo-icon edo-degree" data-ink="degree" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-degree"/><use class="edo-detail" href="#edo-degree-detail"/></svg>Batangas State University on Google Scholar <span aria-hidden="true">↗</span></a>
+      <a href="https://topresearcherslist.com/Home/Profile/922022" target="_blank" rel="noopener noreferrer"><svg class="edo-icon edo-seal" data-ink="seal" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-seal"/><use class="edo-detail" href="#edo-seal-detail"/></svg>Stanford / Elsevier Top 2% scientists <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;view_op=search_authors&amp;mauthors=batangas+state+university&amp;btnG=" target="_blank" rel="noopener noreferrer"><svg class="edo-icon edo-degree" data-ink="degree" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-degree"/><use class="edo-detail" href="#edo-degree-detail"/></svg>Batangas State University on Google Scholar <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
     </div>
   </div>
 </section>
@@ -1447,32 +1788,32 @@ function paintGoldLeaf(stage){
     <div class="profile-directory">
       <div>
         <h3><svg class="edo-icon edo-badge" data-ink="badge" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-badge"/><use class="edo-detail" href="#edo-badge-detail"/></svg>Author identifiers</h3>
-        <a href="https://orcid.org/0000-0002-1493-5080" target="_blank" rel="me noopener noreferrer">ORCID<small id="orcid-text">0000-0002-1493-5080</small></a>
-        <a href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" target="_blank" rel="me noopener noreferrer">Scopus<small>57212309186</small></a>
-        <a href="https://www.webofscience.com/wos/author/record/2163797" target="_blank" rel="me noopener noreferrer">Web of Science<small>2163797</small></a>
+        <a href="https://orcid.org/0000-0002-1493-5080" target="_blank" rel="me noopener noreferrer">ORCID<small id="orcid-text">0000-0002-1493-5080</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" target="_blank" rel="me noopener noreferrer">Scopus<small>57212309186</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.webofscience.com/wos/author/record/2163797" target="_blank" rel="me noopener noreferrer">Web of Science<small>2163797</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         <button type="button" hidden data-profile-copy="orcid-text"><svg class="edo-icon edo-copy" data-ink="copy" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-copy"/><use class="edo-detail" href="#edo-copy-detail"/></svg><span>Copy ORCID</span></button>
       </div>
       <div>
         <h3><svg class="edo-icon edo-book" data-ink="book" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-book"/><use class="edo-detail" href="#edo-book-detail"/></svg>Research &amp; publications</h3>
-        <a href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ" target="_blank" rel="me noopener noreferrer">Google Scholar</a>
-        <a href="https://www.researchgate.net/profile/Francis_Jesmar_Montalbo" target="_blank" rel="me noopener noreferrer">ResearchGate</a>
-        <a href="https://loop.frontiersin.org/people/1267355/overview" target="_blank" rel="me noopener noreferrer">Frontiers Loop</a>
+        <a href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ" target="_blank" rel="me noopener noreferrer">Google Scholar<svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.researchgate.net/profile/Francis_Jesmar_Montalbo" target="_blank" rel="me noopener noreferrer">ResearchGate<svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://loop.frontiersin.org/people/1267355/overview" target="_blank" rel="me noopener noreferrer">Frontiers Loop<svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         <a href="https://www.scienceopen.com/user/francismontalbo" target="_blank" rel="noopener noreferrer">ScienceOpen</a>
         <a href="https://www.growkudos.com/profile/francis_montalbo" target="_blank" rel="noopener noreferrer">Kudos</a>
       </div>
       <div>
         <h3><svg class="edo-icon edo-network" data-ink="network" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-network"/><use class="edo-detail" href="#edo-network-detail"/></svg>Code &amp; social networks</h3>
-        <a href="https://github.com/francismontalbo" target="_blank" rel="me noopener noreferrer">GitHub<small>Research code</small></a>
-        <a href="https://www.kaggle.com/francismon" target="_blank" rel="me noopener noreferrer">Kaggle<small>Notebooks</small></a>
-        <a href="https://www.linkedin.com/in/sirjmmontalbo/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-        <a href="https://www.facebook.com/docfrancismontalbo/" target="_blank" rel="me noopener noreferrer">Facebook<small>@docfrancismontalbo</small></a>
-        <a href="https://x.com/francismontalbo" target="_blank" rel="me noopener noreferrer">X<small>@francismontalbo</small></a>
-        <a href="https://www.tiktok.com/@francisjesmarmontalbo" target="_blank" rel="me noopener noreferrer">TikTok<small>@francisjesmarmontalbo</small></a>
+        <a href="https://github.com/francismontalbo" target="_blank" rel="me noopener noreferrer">GitHub<small>Research code</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.kaggle.com/francismon" target="_blank" rel="me noopener noreferrer">Kaggle<small>Notebooks</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.linkedin.com/in/sirjmmontalbo/" target="_blank" rel="me noopener noreferrer">LinkedIn<svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.facebook.com/docfrancismontalbo/" target="_blank" rel="me noopener noreferrer">Facebook<small>@docfrancismontalbo</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://x.com/francismontalbo" target="_blank" rel="me noopener noreferrer">X<small>@francismontalbo</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://www.tiktok.com/@francisjesmarmontalbo" target="_blank" rel="me noopener noreferrer">TikTok<small>@francisjesmarmontalbo</small><svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
-    <div class="profile-tools"><a href="collaborate/">Collaboration guide ↗</a><a href="collaborate/tl/" hreflang="tl" lang="tl">Filipino</a><a href="collaborate/ja/" hreflang="ja" lang="ja">日本語</a><div class="send">
+    <div class="profile-tools"><a href="collaborate/">Collaboration guide <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="collaborate/tl/" hreflang="tl" lang="tl">Filipino</a><a href="collaborate/ja/" hreflang="ja" lang="ja">日本語</a><div class="send">
     <button hidden type="button" data-share-page data-copied="Link copied" data-select="Select and copy the link">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>Share profile
+      <svg class="ya ya-crest" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-crest"/></svg>Share profile
     </button>
     <span role="status"></span>
     <input hidden readonly aria-label="Select and copy the link">
@@ -1557,42 +1898,42 @@ function paintGoldLeaf(stage){
           <a href="#contact" data-teaching-invite>
             <span class="expert-invite-title">Invite me to speak</span>
             <span class="expert-invite-topic">Talks and workshops</span>
-            <span class="expert-invite-arrow" aria-hidden="true">↘</span>
+            <span class="expert-invite-arrow" aria-hidden="true"><svg class="ya ya-in" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-in"/></svg></span>
           </a>
         </figcaption>
       </figure>
       <div class="expert-content">
         <div class="expert-switch" hidden aria-label="Areas of expertise">
-          <button type="button" id="switch-model" aria-controls="skill-model"><svg class="edo-icon edo-network" data-ink="network" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-network"/><use class="edo-detail" href="#edo-network-detail"/></svg>Machine learning</button>
-          <button type="button" id="switch-image" aria-controls="skill-image"><svg class="edo-icon edo-scan" data-ink="scan" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-scan"/><use class="edo-detail" href="#edo-scan-detail"/></svg>Biomedical vision</button>
-          <button type="button" id="switch-data" aria-controls="skill-data"><svg class="edo-icon edo-code" data-ink="code" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-code"/><use class="edo-detail" href="#edo-code-detail"/></svg>Software &amp; data</button>
-          <button type="button" id="switch-mentor" aria-controls="skill-mentor"><svg class="edo-icon edo-brush" data-ink="brush" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-brush"/><use class="edo-detail" href="#edo-brush-detail"/></svg>Research mentoring</button>
+          <button type="button" id="switch-model" aria-controls="skill-model"><svg class="edo-icon edo-network" data-ink="network" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-network"/><use class="edo-detail" href="#edo-network-detail"/></svg>Machine learning<svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></button>
+          <button type="button" id="switch-image" aria-controls="skill-image"><svg class="edo-icon edo-scan" data-ink="scan" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-scan"/><use class="edo-detail" href="#edo-scan-detail"/></svg>Biomedical vision<svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></button>
+          <button type="button" id="switch-data" aria-controls="skill-data"><svg class="edo-icon edo-code" data-ink="code" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-code"/><use class="edo-detail" href="#edo-code-detail"/></svg>Software &amp; data<svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></button>
+          <button type="button" id="switch-mentor" aria-controls="skill-mentor"><svg class="edo-icon edo-brush" data-ink="brush" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-brush"/><use class="edo-detail" href="#edo-brush-detail"/></svg>Research mentoring<svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></button>
         </div>
         <div class="expert-panels">
           <div id="skill-model">
             <h3>Model design and evaluation</h3>
             <p>I design experiments to test how different architectures, training strategies and model sizes affect classification. I also work with large language models and retrieval-augmented generation.</p>
             <p class="expert-example">In mosquito taxonomy, I explored how knowledge distillation could transfer information from a larger network to a more compact classifier.</p>
-            <a href="https://doi.org/10.1016/j.asoc.2022.109913">Read the taxonomy paper <span aria-hidden="true">↗</span></a>
+            <a href="https://doi.org/10.1016/j.asoc.2022.109913">Read the taxonomy paper <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
           </div>
           <div id="skill-image">
             <h3>Classification and segmentation</h3>
             <p>I use image processing, feature extraction and deep learning to study diagnostic support tasks. Classifying a scan and locating the boundary of a structure call for different outputs.</p>
             <p class="expert-example">TUMbRAIN investigates brain tumors in MRI scans. S3AR U-Net addresses a different task, outlining the glottis.</p>
-            <a href="https://github.com/francismontalbo/tumbrain">TUMbRAIN code <span aria-hidden="true">↗</span></a>
-            <a href="https://doi.org/10.1016/j.bspc.2024.106047">S3AR U-Net paper <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/francismontalbo/tumbrain">TUMbRAIN code <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+            <a href="https://doi.org/10.1016/j.bspc.2024.106047">S3AR U-Net paper <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
           </div>
           <div id="skill-data">
             <h3>Research software and data systems</h3>
             <p>I build research tools, web applications and analytics dashboards with Python, JavaScript, Django, Flask and PostgreSQL. The work includes preparing data, connecting applications to databases and deploying the software.</p>
             <p class="expert-example">For an example of my model implementation work, see the repository for MHADFormer, a hybrid transformer for brain MRI.</p>
-            <a href="https://github.com/francismontalbo/mhadformer">Explore MHADFormer <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/francismontalbo/mhadformer">Explore MHADFormer <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
           </div>
           <div id="skill-mentor">
             <h3>Scientific writing and supervision</h3>
             <p>I mentor researchers on study design, technical writing, journal selection and responses to peer review. I also give talks and lead workshops.</p>
             <p class="expert-example">I start with the question and the dataset. Which comparison would answer the question? What evidence could change the conclusion? Could another team reproduce the experiment?</p>
-            <a href="#contact" data-workshop-invite>Discuss a workshop <span aria-hidden="true">↓</span></a>
+            <a href="#contact" data-workshop-invite>Discuss a workshop <svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></a>
           </div>
         </div>
       </div>
@@ -1727,7 +2068,7 @@ function paintGoldLeaf(stage){
         <textarea rows="2" id="garden-collaboration" maxlength="480" placeholder="We want to find out whether…"></textarea>
         <div class="garden-links">
           <a data-garden-inquiry="collaboration" href="#contact">Discuss a study <svg class="edo-icon edo-letter" data-ink="letter" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-letter"/><use class="edo-detail" href="#edo-letter-detail"/></svg></a>
-          <a href="research/mhadformer/">See the MRI study ↗</a>
+          <a href="research/mhadformer/">See the MRI study <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         </div>
       </div><div id="garden-panel-consulting" data-garden-panel="consulting">
         <h4>Where will your AI tool need to work?</h4>
@@ -1736,7 +2077,7 @@ function paintGoldLeaf(stage){
         <textarea rows="2" id="garden-consulting" maxlength="480" placeholder="Our users need to…"></textarea>
         <div class="garden-links">
           <a data-garden-inquiry="consulting" href="#contact">Discuss an AI project <svg class="edo-icon edo-letter" data-ink="letter" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-letter"/><use class="edo-detail" href="#edo-letter-detail"/></svg></a>
-          <a href="research/mosquito-fusion/">See a compact classifier ↗</a>
+          <a href="research/mosquito-fusion/">See a compact classifier <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         </div>
       </div><div id="garden-panel-speaking" data-garden-panel="speaking">
         <h4>What should people be able to do the next day?</h4>
@@ -1745,7 +2086,7 @@ function paintGoldLeaf(stage){
         <textarea rows="2" id="garden-speaking" maxlength="480" placeholder="I’d like our participants to…"></textarea>
         <div class="garden-links">
           <a data-garden-inquiry="speaking" href="#contact">Plan a workshop <svg class="edo-icon edo-letter" data-ink="letter" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-letter"/><use class="edo-detail" href="#edo-letter-detail"/></svg></a>
-          <a href="research/dysarnet/">Explore a speech AI example ↗</a>
+          <a href="research/dysarnet/">Explore a speech AI example <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         </div>
       </div>
     </div>
@@ -1775,7 +2116,7 @@ function paintGoldLeaf(stage){
       <div class="letter-content">
         <div class="letter-title">
           <span>From my garden</span>
-          <button type="button" id="garden-fold" autofocus aria-label="Close invitation">×</button>
+          <button type="button" id="garden-fold" autofocus aria-label="Close invitation"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button>
         </div>
         <a class="moon-print" href="art/moon-gate.jpg" download="FJPM-Moon-Gate.jpg" aria-label="Save The Moon Gate print (JPEG, 1 MB)">
           <span class="moon-frame" data-art="art/moon-gate.webp"></span>
@@ -1808,7 +2149,7 @@ function paintGoldLeaf(stage){
     <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg><svg class="dry-ink" viewBox="0 0 114 10" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
     <path d="M2 7 4 3 1 5 10 1 8 2Q46 0 104 5L81 5 92 6Q33 4 2 9L5 7ZM57 3 112 6 80 5ZM21 8 36 6 65 6ZM0 9 9 7 5 9Z"/>
   </svg>05 / 08</span><h2 id="pub-heading">Publications<img class="quill" src="art/feather-brush.webp" width="660" height="220" aria-hidden="true" alt="Peregrine feather and a vermilion-tipped calligraphy brush" loading="lazy" decoding="async"></h2>
-      <p class="section-note">Explore 28 publications and 3 illustrated teaching notes. View <a href="#scholar-metrics">Google Scholar metrics</a> or visit <a href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" rel="noopener noreferrer" target="_blank">Scopus <span aria-hidden="true">↗</span></a>.</p>
+      <p class="section-note">Explore 28 publications and 3 illustrated teaching notes. View <a href="#scholar-metrics">Google Scholar metrics</a> or visit <a href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" rel="noopener noreferrer" target="_blank">Scopus <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>.</p>
     </div>
     <div class="pub-overview">
       <figure class="pub-history" aria-labelledby="pub-history-label">
@@ -1853,14 +2194,14 @@ function paintGoldLeaf(stage){
         <div class="pub-reading-info">
           <span id="pub-reading-count" role="status"></span>
           <h3 id="pub-reading-title">Reading list</h3>
-          <button type="button" id="pub-open-list"></button>
+          <button type="button" id="pub-open-list"><span>Browse the archive</span> <svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></button>
         </div>
         <select id="pub-jump" aria-label="Jump to a paper"></select>
       </aside>
     </div>
     <figure id="scholar-metrics">
     <figcaption>
-      <a href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ&amp;hl=en&amp;oi=ao" rel="noopener noreferrer" target="_blank">Google Scholar <span aria-hidden="true">↗</span></a>
+      <a href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ&amp;hl=en&amp;oi=ao" rel="noopener noreferrer" target="_blank">Google Scholar <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       <span>Checked <time datetime="2026-12-29">29 Dec 2026</time></span>
     </figcaption>
     <table aria-label="Google Scholar citation metrics">
@@ -1906,8 +2247,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Applied Soft Computing</p>
       <div class="paper-details"><span>Elsevier</span><span>Subscription</span>
-        <a href="https://doi.org/10.1016/j.asoc.2026.114624" rel="noopener noreferrer" target="_blank">10.1016/j.asoc.2026.114624 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?q=18136&amp;tip=sid&amp;exact=no" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.asoc.2026.114624" rel="noopener noreferrer" target="_blank">10.1016/j.asoc.2026.114624 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?q=18136&amp;tip=sid&amp;exact=no" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions" data-code>
@@ -1931,8 +2272,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Neurocomputing</p>
       <div class="paper-details"><span>Elsevier</span><span>Subscription</span>
-        <a href="https://doi.org/10.1016/j.neucom.2024.128583" rel="noopener noreferrer" target="_blank">10.1016/j.neucom.2024.128583 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=24807" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.neucom.2024.128583" rel="noopener noreferrer" target="_blank">10.1016/j.neucom.2024.128583 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=24807" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions" data-code>
@@ -1956,8 +2297,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Multimedia Tools and Applications</p>
       <div class="paper-details"><span>Springer</span><span>Subscription</span>
-        <a href="https://doi.org/10.1007/s11042-024-20053-w" rel="noopener noreferrer" target="_blank">10.1007/s11042-024-20053-w <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=25627" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1007/s11042-024-20053-w" rel="noopener noreferrer" target="_blank">10.1007/s11042-024-20053-w <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=25627" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -1981,8 +2322,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">ALP De Ocampo, FJP Montalbo</p>
       <p class="paper-venue">Smart Agricultural Technology</p>
       <div class="paper-details"><span>Elsevier</span><span>Open access</span>
-        <a href="https://doi.org/10.1016/j.atech.2024.100466" rel="noopener noreferrer" target="_blank">10.1016/j.atech.2024.100466 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21101111783" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.atech.2024.100466" rel="noopener noreferrer" target="_blank">10.1016/j.atech.2024.100466 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21101111783" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2006,8 +2347,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">RD Maalihan, JCV Aggari, AS Alon, RB Latayan, FJP Montalbo, AD Javier</p>
       <p class="paper-venue">Journal of Process Mechanical Engineering</p>
       <div class="paper-details"><span>SAGE</span><span>Check access</span>
-        <a href="https://doi.org/10.1177/09544089241247454" rel="noopener noreferrer" target="_blank">10.1177/09544089241247454 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=20408" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1177/09544089241247454" rel="noopener noreferrer" target="_blank">10.1177/09544089241247454 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=20408" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2031,8 +2372,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Biomedical Signal Processing and Control</p>
       <div class="paper-details"><span>Elsevier</span><span>Check access</span>
-        <a href="https://doi.org/10.1016/j.bspc.2024.106047" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2024.106047 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.bspc.2024.106047" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2024.106047 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2056,7 +2397,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, LP Palad, RL Castillo, KI Marasigan, ALP De Ocampo</p>
       <p class="paper-venue">2024 IEEE 12th Conference on Systems, Process &amp; Control (ICSPC) · Malacca, Malaysia</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ICSPC63060.2024.10862188" rel="noopener noreferrer" target="_blank">10.1109/ICSPC63060.2024.10862188 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ICSPC63060.2024.10862188" rel="noopener noreferrer" target="_blank">10.1109/ICSPC63060.2024.10862188 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2081,7 +2422,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">ALP De Ocampo, AS Alon, FJP Montalbo, JR Macalisang, JCV Aggari</p>
       <p class="paper-venue">2024 7th International Conference on Informatics and Computational Sciences (ICICoS) · Semarang, Indonesia</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ICICoS62600.2024.10636920" rel="noopener noreferrer" target="_blank">10.1109/ICICoS62600.2024.10636920 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ICICoS62600.2024.10636920" rel="noopener noreferrer" target="_blank">10.1109/ICICoS62600.2024.10636920 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2106,8 +2447,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">Kingsley Eghonghon Ukhurebor, Uyiosa Osagie Aigbe, Joseph Onyeka Emegha, Lucky Evbuomwan, Bamikole Olaleye Akinsehinde, Olusoji Anthony Ayeleso, Rout George Kerry, Benedict Okundaye, Atala Bihari Jena, Francis Jesmar P Montalbo, Grace Jokthan, Aizebeoje Balogun Vincent, Ahmed El Nemr</p>
       <p class="paper-venue">Environmental Applications of Magnetic Sorbents</p>
       <div class="paper-details"><span>IOP Publishing</span><span>Check access</span>
-        <a href="https://doi.org/10.1088/978-0-7503-5909-2ch8" rel="noopener noreferrer" target="_blank">10.1088/978-0-7503-5909-2ch8 <span aria-hidden="true">↗</span></a>
-        <a href="https://iopscience.iop.org/book/edit/978-0-7503-5909-2" rel="noopener noreferrer" target="_blank">Book <span aria-hidden="true">↗</span></a> 
+        <a href="https://doi.org/10.1088/978-0-7503-5909-2ch8" rel="noopener noreferrer" target="_blank">10.1088/978-0-7503-5909-2ch8 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://iopscience.iop.org/book/edit/978-0-7503-5909-2" rel="noopener noreferrer" target="_blank">Book <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a> 
       </div>
     </div>
     <div class="paper-actions">
@@ -2131,8 +2472,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">MethodsX</p>
       <div class="paper-details"><span>Elsevier</span><span>Open access</span>
-        <a href="https://doi.org/10.1016/j.mex.2023.102072" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2023.102072 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.mex.2023.102072" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2023.102072 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2156,7 +2497,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Proceedings of the 2023 8th International Conference on Biomedical Imaging, Signal Processing</p>
       <div class="paper-details"><span>ACM</span><span>Subscription</span>
-        <a href="https://doi.org/10.1145/3634875.3634878" rel="noopener noreferrer" target="_blank">10.1145/3634875.3634878 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1145/3634875.3634878" rel="noopener noreferrer" target="_blank">10.1145/3634875.3634878 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2181,8 +2522,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">Kingsley Eghonghon Ukhurebor, Uyiosa Osagie Aigbe, Robert Birundu Onyancha, Kenneth Kennedy Adama, Osikemekha Anthony Anani, Joseph Onyeka Emegha, Benedict Okundaye, Rout George Kerry, Atala Bihari Jena, Francis Jesmar P Montalbo, Olusoji Anthony Ayeleso, Grace Jokthan, Aizebeoje Balogun Vincent</p>
       <p class="paper-venue">Adsorption Applications for Environmental Sustainability</p>
       <div class="paper-details"><span>IOP Publishing</span><span>Check access</span>
-        <a href="https://doi.org/10.1088/978-0-7503-5598-8ch15" rel="noopener noreferrer" target="_blank">10.1088/978-0-7503-5598-8ch15 <span aria-hidden="true">↗</span></a>
-        <a href="https://iopscience.iop.org/book/edit/978-0-7503-5598-8.pdf" rel="noopener noreferrer" target="_blank">Book <span aria-hidden="true">↗</span></a> 
+        <a href="https://doi.org/10.1088/978-0-7503-5598-8ch15" rel="noopener noreferrer" target="_blank">10.1088/978-0-7503-5598-8ch15 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+        <a href="https://iopscience.iop.org/book/edit/978-0-7503-5598-8.pdf" rel="noopener noreferrer" target="_blank">Book <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a> 
       </div>
     </div>
     <div class="paper-actions">
@@ -2206,8 +2547,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Applied Soft Computing</p>
       <div class="paper-details"><span>Elsevier</span><span>Subscription</span>
-        <a href="https://doi.org/10.1016/j.asoc.2022.109913" rel="noopener noreferrer" target="_blank">10.1016/j.asoc.2022.109913 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?q=18136&amp;tip=sid&amp;exact=no" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.asoc.2022.109913" rel="noopener noreferrer" target="_blank">10.1016/j.asoc.2022.109913 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?q=18136&amp;tip=sid&amp;exact=no" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2231,8 +2572,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">MethodsX</p>
       <div class="paper-details"><span>Elsevier</span><span>Open access</span>
-        <a href="https://doi.org/10.1016/j.mex.2022.101925" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2022.101925 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.mex.2022.101925" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2022.101925 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2256,8 +2597,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Biomedical Signal Processing and Control</p>
       <div class="paper-details"><span>Elsevier</span><span>Check access</span>
-        <a href="https://doi.org/10.1016/j.bspc.2022.103683" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2022.103683 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.bspc.2022.103683" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2022.103683 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2281,8 +2622,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">R. G. Kerry, FJP Montalbo, R. Das, S. Patra, G. P. Mahaptra, G. K. Maurya, V. Nayak, A. B. Jena, K. E. Ukhurebor, R. C. Jena, S. Gouda, S. Majhi, J. R. Rout</p>
       <p class="paper-venue">Environmental Science and Pollution Research</p>
       <div class="paper-details"><span>Springer</span><span>Check access</span>
-        <a href="https://doi.org/10.1007/s11356-022-23242-y" rel="noopener noreferrer" target="_blank">10.1007/s11356-022-23242-y <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=23918" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1007/s11356-022-23242-y" rel="noopener noreferrer" target="_blank">10.1007/s11356-022-23242-y <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=23918" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2306,8 +2647,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Machine Vision and Applications</p>
       <div class="paper-details"><span>Springer</span><span>Check access</span>
-        <a href="https://doi.org/10.1007/s00138-022-01277-y" rel="noopener noreferrer" target="_blank">10.1007/s00138-022-01277-y <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=12984" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1007/s00138-022-01277-y" rel="noopener noreferrer" target="_blank">10.1007/s00138-022-01277-y <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=12984" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2331,8 +2672,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Multimedia Tools and Applications</p>
       <div class="paper-details"><span>Springer</span><span>Subscription</span>
-        <a href="https://doi.org/10.1007/s11042-022-12484-0" rel="noopener noreferrer" target="_blank">10.1007/s11042-022-12484-0 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=25627" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1007/s11042-022-12484-0" rel="noopener noreferrer" target="_blank">10.1007/s11042-022-12484-0 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=25627" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2356,8 +2697,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">Biomedical Signal Processing and Control</p>
       <div class="paper-details"><span>Elsevier</span><span>Check access</span>
-        <a href="https://doi.org/10.1016/j.bspc.2021.102583" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2021.102583 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.bspc.2021.102583" rel="noopener noreferrer" target="_blank">10.1016/j.bspc.2021.102583 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=4700152237" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2381,7 +2722,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, A. S. Alon</p>
       <p class="paper-venue">KSII Transactions on Internet &amp; Information Systems (TIIS)</p>
       <div class="paper-details"><span>KSII</span><span>Check access</span>
-        <a href="https://doi.org/10.3837/tiis.2021.01.009" rel="noopener noreferrer" target="_blank">10.3837/tiis.2021.01.009 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.3837/tiis.2021.01.009" rel="noopener noreferrer" target="_blank">10.3837/tiis.2021.01.009 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2406,8 +2747,8 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">MethodsX</p>
       <div class="paper-details"><span>Elsevier</span><span>Open access</span>
-        <a href="https://doi.org/10.1016/j.mex.2021.101408" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2021.101408 <span aria-hidden="true">↗</span></a>
-         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1016/j.mex.2021.101408" rel="noopener noreferrer" target="_blank">10.1016/j.mex.2021.101408 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
+         <a href="https://www.scimagojr.com/journalsearch.php?tip=sid&amp;q=21100317906" rel="noopener noreferrer" target="_blank">SCImago <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </div>
     </div>
     <div class="paper-actions">
@@ -2431,7 +2772,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo</p>
       <p class="paper-venue">KSII Transactions on Internet &amp; Information Systems (TIIS)</p>
       <div class="paper-details"><span>KSII</span><span>Check access</span>
-        <a href="https://doi.org/10.3837/tiis.2020.12.011" rel="noopener noreferrer" target="_blank">10.3837/tiis.2020.12.011 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.3837/tiis.2020.12.011" rel="noopener noreferrer" target="_blank">10.3837/tiis.2020.12.011 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2456,7 +2797,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, A. A. Hernandez</p>
       <p class="paper-venue">International Journal of Advances in Intelligent Informatics (IJAIN)</p>
       <div class="paper-details"><span>IJAIN</span><span>Check access</span>
-        <a href="https://doi.org/10.26555/ijain.v6i2.495" rel="noopener noreferrer" target="_blank">10.26555/ijain.v6i2.495 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.26555/ijain.v6i2.495" rel="noopener noreferrer" target="_blank">10.26555/ijain.v6i2.495 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2481,7 +2822,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">Francis Jesmar Montalbo, Erwin Enriquez</p>
       <p class="paper-venue">2020 International Symposium on Educational Technology (ISET) · Bangkok, Thailand</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ISET49818.2020.00011" rel="noopener noreferrer" target="_blank">10.1109/ISET49818.2020.00011 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ISET49818.2020.00011" rel="noopener noreferrer" target="_blank">10.1109/ISET49818.2020.00011 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2506,7 +2847,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, A. A. Hernandez</p>
       <p class="paper-venue">2020 16th IEEE International Colloquium on Signal Processing &amp; Its Applications (CSPA) · Langkawi, Malaysia</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/CSPA48992.2020.9068683" rel="noopener noreferrer" target="_blank">10.1109/CSPA48992.2020.9068683 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/CSPA48992.2020.9068683" rel="noopener noreferrer" target="_blank">10.1109/CSPA48992.2020.9068683 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2531,7 +2872,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, A. A. Hernandez</p>
       <p class="paper-venue">2019 IEEE 9th International Conference on System Engineering and Technology (ICSET) · Shah Alam, Malaysia</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ICSEngT.2019.8906433" rel="noopener noreferrer" target="_blank">10.1109/ICSEngT.2019.8906433 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ICSEngT.2019.8906433" rel="noopener noreferrer" target="_blank">10.1109/ICSEngT.2019.8906433 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2556,7 +2897,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, DPY Barfeh</p>
       <p class="paper-venue">2019 International Conference on Computational Intelligence and Knowledge Economy (ICCIKE) · Dubai, United Arab Emirates</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ICCIKE47802.2019.9004359" rel="noopener noreferrer" target="_blank">10.1109/ICCIKE47802.2019.9004359 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ICCIKE47802.2019.9004359" rel="noopener noreferrer" target="_blank">10.1109/ICCIKE47802.2019.9004359 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2581,7 +2922,7 @@ function paintGoldLeaf(stage){
       <p class="paper-by">FJP Montalbo, E. D. Festijo</p>
       <p class="paper-venue">2019 IEEE 9th International Conference on System Engineering and Technology (ICSET) · Shah Alam, Malaysia</p>
       <div class="paper-details"><span>IEEE</span><span>Subscription</span>
-        <a href="https://doi.org/10.1109/ICSEngT.2019.8906310" rel="noopener noreferrer" target="_blank">10.1109/ICSEngT.2019.8906310 <span aria-hidden="true">↗</span></a>
+        <a href="https://doi.org/10.1109/ICSEngT.2019.8906310" rel="noopener noreferrer" target="_blank">10.1109/ICSEngT.2019.8906310 <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
          
       </div>
     </div>
@@ -2639,9 +2980,9 @@ function paintGoldLeaf(stage){
     <div class="paper-actions"><a class="quick-read" href="research/smart-lighting/" data-quick="smart-lighting" aria-labelledby="pub-read-30 pub-title-30"><svg class="press-icon press-fan" data-ink="fan" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><use href="#print-mark-fan"/></svg><span id="pub-read-30">Quick read</span></a><button type="button" data-pub-save title="Save to reading list" aria-pressed="false" aria-label="Save When classroom lights follow the timetable" class="pub-live"><svg class="press-icon press-save" data-ink="save" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><use href="#print-mark-save"/></svg></button></div>
   </article></div>
     <div id="pub-empty" hidden><p></p><button type="button">Show all entries</button></div>
-    <div id="pub-paging" hidden><button id="pub-more" type="button">Load more</button><button id="pub-show" type="button">Show all</button></div>
+    <div id="pub-paging" hidden><button id="pub-more" type="button"><span>Load more</span> <svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></button><button id="pub-show" type="button">Show all</button></div>
     <dialog id="pub-citation" aria-labelledby="pub-cite-label">
-      <div class="pub-dialog-head"><h3 id="pub-cite-label">Cite this work</h3><button type="button" id="pub-close" aria-label="Close dialog" autofocus>×</button></div>
+      <div class="pub-dialog-head"><h3 id="pub-cite-label">Cite this work</h3><button type="button" id="pub-close" aria-label="Close dialog" autofocus><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div>
       <div id="pub-formats" role="group" aria-label="Citation format">
         <button type="button" data-format="IEEE">IEEE</button><button type="button" data-format="APA">APA</button><button type="button" data-format="MLA">MLA</button><button type="button" data-format="BibTeX">BibTeX</button>
       </div>
@@ -2657,7 +2998,7 @@ function paintGoldLeaf(stage){
     <div class="panel-title">
       <strong id="reader-name"><svg class="press-icon press-fan" data-ink="fan" aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24"><use href="#print-mark-fan"/></svg> Quick read</strong>
       <span id="reader-counter"></span>
-      <button type="button" aria-label="Close quick reader" data-dismiss autofocus>×</button>
+      <button type="button" aria-label="Close quick reader" data-dismiss autofocus><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button>
     </div>
     <div id="reader-leaf" tabindex="0" role="region" aria-label="Reading overview"></div>
     <div id="reader-tools"></div>
@@ -2773,7 +3114,7 @@ function paintGoldLeaf(stage){
       <h3 id="top1000-title">World Top <em>5%</em> Scholar</h3>
       <p>Computer Science and Information Technology</p>
       <p class="index-date">Records through 31 December 2025</p>
-      <div class="end-links"><a class="end-link" href="art/top1kscholar.pdf" target="_blank" rel="noopener noreferrer">Certificate (PDF) <span aria-hidden="true">↗</span></a><a class="end-link" href="https://scholarlyindex.com/scholar/SI-48aeebd82f74ff8a#certificate" target="_blank" rel="noopener noreferrer">Scholarly Index profile <span aria-hidden="true">↗</span></a></div>
+      <div class="end-links"><a class="end-link" href="art/top1kscholar.pdf" target="_blank" rel="noopener noreferrer">Certificate (PDF) <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a class="end-link" href="https://scholarlyindex.com/scholar/SI-48aeebd82f74ff8a#certificate" target="_blank" rel="noopener noreferrer">Scholarly Index profile <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></div>
     </div>
     <div class="rankings">
       <h4>World Top 1000 Scholar</h4>
@@ -2784,8 +3125,8 @@ function paintGoldLeaf(stage){
     <figure class="impact-record scholar-record">
       <figcaption>
         <span class="end-meta">All years · <time datetime="2026-12-29">29 Dec 2026</time></span>
-        <p><a class="end-link" href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a></p>
-        <a class="end-link" href="#scholar-metrics">Compare periods <span aria-hidden="true">↑</span></a>
+        <p><a class="end-link" href="https://scholar.google.com/citations?user=PV8dJDkAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Google Scholar <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></p>
+        <a class="end-link" href="#scholar-metrics">Compare periods <svg class="ya ya-up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-up"/></svg></a>
       </figcaption>
       <dl><div><dt>Citations</dt><dd>903</dd></div><div><dt>h-index</dt><dd>17</dd></div><div><dt>i10-index</dt><dd>24</dd></div></dl>
     </figure>
@@ -2793,7 +3134,7 @@ function paintGoldLeaf(stage){
       <figcaption>
         <span class="end-meta">Scopus archive · 25 Mar 2026</span>
         <p>Batangas State University</p>
-        <a class="end-link" href="https://www.facebook.com/photo?fbid=1389710493174025&amp;set=pcb.1389717616506646" target="_blank" rel="noopener noreferrer">Faculty report <span aria-hidden="true">↗</span></a>
+        <a class="end-link" href="https://www.facebook.com/photo?fbid=1389710493174025&amp;set=pcb.1389717616506646" target="_blank" rel="noopener noreferrer">Faculty report <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       </figcaption>
       <dl>
         <div><dt>Citations</dt><dd>550</dd></div>
@@ -2806,8 +3147,8 @@ function paintGoldLeaf(stage){
       <div>
         <h3><svg class="edo-icon edo-seal" data-ink="seal" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-seal"/><use class="edo-detail" href="#edo-seal-detail"/></svg>Distinctions &amp; memberships</h3>
         <ul>
-          <li><a class="end-link" href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/8" target="_blank" rel="noopener noreferrer">Top 2% of cited scientists <span aria-hidden="true">↗</span></a><small>Stanford–Elsevier</small></li>
-          <li><a class="end-link" href="https://www.icbsp.org/icbsp2023.html" target="_blank" rel="noopener noreferrer">Best Presenter <span aria-hidden="true">↗</span></a><small>ICBSP 2023</small></li>
+          <li><a class="end-link" href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw/8" target="_blank" rel="noopener noreferrer">Top 2% of cited scientists <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><small>Stanford–Elsevier</small></li>
+          <li><a class="end-link" href="https://www.icbsp.org/icbsp2023.html" target="_blank" rel="noopener noreferrer">Best Presenter <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><small>ICBSP 2023</small></li>
           <li>IEEE<small>Senior Member</small></li>
           <li>National Research Council of the Philippines<small>Member</small></li>
         </ul>
@@ -2824,7 +3165,7 @@ function paintGoldLeaf(stage){
       </div>
     </div>
     <div class="end-links credentials-links">
-      <a class="end-link" href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" target="_blank" rel="noopener noreferrer">Scopus profile <span aria-hidden="true">↗</span></a>
+      <a class="end-link" href="https://www.scopus.com/authid/detail.uri?authorId=57212309186" target="_blank" rel="noopener noreferrer">Scopus profile <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
       <a href="#news" class="end-link"><svg class="edo-icon edo-fan" data-ink="fan" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-fan"/><use class="edo-detail" href="#edo-fan-detail"/></svg>News</a>
       <a href="#contact" class="end-link"><svg class="edo-icon edo-podium" data-ink="podium" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-podium"/><use class="edo-detail" href="#edo-podium-detail"/></svg>Invite me to speak</a>
     </div>
@@ -2843,7 +3184,7 @@ function paintGoldLeaf(stage){
     <div class="contact-grid">
       <div class="direct-contact">
         <p>What would you like to build or study together?</p>
-        <a class="guide-link" href="collaborate/">Plan a collaboration ↗</a>
+        <a class="guide-link" href="collaborate/">Plan a collaboration <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
         
         <div class="mail-line">
           <div><span class="end-meta">Professional</span>
@@ -2916,7 +3257,7 @@ function paintGoldLeaf(stage){
     <span>© 2026 Francis Jesmar P. Montalbo</span>
     <button hidden id="unseal" type="button" aria-label="Open the scroll" aria-haspopup="dialog" aria-controls="letter">
     <span class="keepsake"><img width="340" height="160" src="art/makimono.svg" loading="lazy" alt=""></span>
-    <span class="unwrap">Open the scroll <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+    <span class="unwrap">Open the scroll <svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></span>
   </button>
     <div class="end-nav" id="treasure">
       <a href="#hero" title="Back to top" aria-label="Back to top"><svg class="edo-icon edo-up" data-ink="up" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-up"/><use class="edo-detail" href="#edo-up-detail"/></svg>Top</a>
@@ -2966,7 +3307,7 @@ function paintGoldLeaf(stage){
 </div>
 <canvas class="gold-burst" id="arrival" aria-hidden="true"></canvas>
 <dialog id="letter" aria-labelledby="gratitude" aria-describedby="thanks">
-  <button id="skip-flight" type="button">Skip flight <span aria-hidden="true">»</span></button>
+  <button id="skip-flight" type="button">Skip flight <svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></button>
   <div class="letter-frame">
     <div class="hanging-scroll">
       <div class="spindle" aria-hidden="true"></div>
@@ -2991,7 +3332,7 @@ function paintGoldLeaf(stage){
           <p id="invitation"></p>
           <div class="sign-off"><span class="gold-signature" aria-hidden="true"></span><span>Dr. Francis Jesmar P. Montalbo</span></div>
           <div class="letter-actions">
-            <button id="collaborate" type="button">Start a conversation <span aria-hidden="true">↗</span></button>
+            <button id="collaborate" type="button">Start a conversation <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></button>
             <button id="share-journey" type="button">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="M8 10.5 15 6.5M8 13.5 15 17.5"/></svg>
               Share site
@@ -3014,15 +3355,15 @@ function paintGoldLeaf(stage){
   </div>
   <canvas class="gold-burst" id="awakening" aria-hidden="true"></canvas>
 </dialog>
-<dialog id="site-index" class="sheet" aria-labelledby="index-title"><div class="panel-title"><h2 id="index-title">Index</h2><button data-dismiss aria-label="Close menu"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div><nav aria-label="All sections"><a href="#hero"><svg viewBox="0 0 48 48" class="crest crest-hero" data-ink="hero" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M6 24a18 18 0 0 1 36 0Zm-4 3h44v3H2Zm6 5h32l-2 3H10Zm5 5h22l-4 3H17Zm7 5h8l-4 1Z"/></svg>Home <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#research"><svg viewBox="0 0 48 48" class="crest crest-research" data-ink="research" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 38C14 35 6 8 28 6c7-1 14 3 15 9l-4-2c2 3 2 6 1 9-2-6-5-6-5-6l1 4c-8-5-14 6-9 11 4 5 12 6 20 5-4 3-15 4-21 0C15 29 23 13 33 14c-15-4-25 23 3 27H2c13-4 10-19 17-26C10 21 15 36 1 38Z"/>
+<dialog id="site-index" class="sheet" aria-labelledby="index-title"><div class="panel-title"><h2 id="index-title">Index</h2><button data-dismiss aria-label="Close menu"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div><nav aria-label="All sections"><a href="#hero"><svg viewBox="0 0 48 48" class="crest crest-hero" data-ink="hero" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M6 24a18 18 0 0 1 36 0Zm-4 3h44v3H2Zm6 5h32l-2 3H10Zm5 5h22l-4 3H17Zm7 5h8l-4 1Z"/></svg>Home <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#research"><svg viewBox="0 0 48 48" class="crest crest-research" data-ink="research" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 38C14 35 6 8 28 6c7-1 14 3 15 9l-4-2c2 3 2 6 1 9-2-6-5-6-5-6l1 4c-8-5-14 6-9 11 4 5 12 6 20 5-4 3-15 4-21 0C15 29 23 13 33 14c-15-4-25 23 3 27H2c13-4 10-19 17-26C10 21 15 36 1 38Z"/>
     <path d="M6 36c7-2 8-11 10-15-3 9-1 14-10 15Zm9 2 2-5 4 5Zm14-10 4-5 4 5c-3 2-5 2-8 0Z"/>
-    <circle cx="44" cy="23" r="1.8"/><circle cx="38" cy="25" r="1.1"/><circle cx="12" cy="11" r="1.8"/><circle cx="6" cy="19" r="1.3"/></svg>Selected research <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#about"><svg viewBox="0 0 48 48" class="crest crest-about" data-ink="about" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 3Q24 32 46 3Q41 21 24 24Q7 21 2 3ZM17 13q7-7 14 0l-7 3ZM12 21q12 10 24 0l5 6-15 4h-4L7 27Z"/>
-    <path d="M9 28l6 2-3 10-11-3 5-3ZM39 28l-6 2 3 10 11-3-5-3ZM16 31l6 2-2 3-4-2 8 9 8-9-4 2-2-3 6-2 2 11-7 2h-6l-7-2Z"/></svg>About <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#socials"><svg viewBox="0 0 48 48" class="crest crest-socials" data-ink="socials" width="36" height="36" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6">
+    <circle cx="44" cy="23" r="1.8"/><circle cx="38" cy="25" r="1.1"/><circle cx="12" cy="11" r="1.8"/><circle cx="6" cy="19" r="1.3"/></svg>Selected research <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#about"><svg viewBox="0 0 48 48" class="crest crest-about" data-ink="about" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 3Q24 32 46 3Q41 21 24 24Q7 21 2 3ZM17 13q7-7 14 0l-7 3ZM12 21q12 10 24 0l5 6-15 4h-4L7 27Z"/>
+    <path d="M9 28l6 2-3 10-11-3 5-3ZM39 28l-6 2 3 10 11-3-5-3ZM16 31l6 2-2 3-4-2 8 9 8-9-4 2-2-3 6-2 2 11-7 2h-6l-7-2Z"/></svg>About <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#socials"><svg viewBox="0 0 48 48" class="crest crest-socials" data-ink="socials" width="36" height="36" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.6">
     <circle cx="17" cy="26" r="13.6"/><circle cx="31" cy="26" r="13.6"/>
-    <path stroke-width="2" d="M16 7h16M2 43h44"/></g></svg>Profiles <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#experience"><svg viewBox="0 0 48 48" class="crest crest-experience" data-ink="experience" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M24 36Q34 27 45 29l-2 3 4-1-4 4 3 1-6 2 1 2q-7 4-17-4Z"/>
+    <path stroke-width="2" d="M16 7h16M2 43h44"/></g></svg>Profiles <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#experience"><svg viewBox="0 0 48 48" class="crest crest-experience" data-ink="experience" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M24 36Q34 27 45 29l-2 3 4-1-4 4 3 1-6 2 1 2q-7 4-17-4Z"/>
     <path fill="none" stroke="#fff5df" stroke-width="1.3" d="M26 36q8 0 15-3"/>
     <g transform="rotate(0 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(72 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(144 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(216 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g><g transform="rotate(288 21 21)"><path d="M21 19C15 17 11 6 17 2l4 4 4-4c6 4 2 15-4 17Z"/></g>
-    <circle cx="21" cy="21" r="3.2" fill="#be8834"/></svg>Academic career <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#skills"><svg viewBox="0 0 48 48" class="crest crest-skills" data-ink="skills" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="25" cy="22" r="15.5"/>
+    <circle cx="21" cy="21" r="3.2" fill="#be8834"/></svg>Academic career <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#skills"><svg viewBox="0 0 48 48" class="crest crest-skills" data-ink="skills" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="25" cy="22" r="15.5"/>
     <path d="M18 30Q33 17 46 1C43 14 32 26 21 35Z" fill="#191c20" stroke="#f7f3e8" stroke-width="2" stroke-linejoin="round"/>
     <path d="M20 31Q35 18 45 4Q39 18 21 34Z" fill="#a1aeb2"/>
     <path d="M21 33Q35 21 42 11Q39 17 35 20Q34 23 30 24Q29 27 25 29L22 34Z" fill="#fffce8"/>
@@ -3031,14 +3372,14 @@ function paintGoldLeaf(stage){
     <path d="m6 42 2-1 1 1-2 2Zm4-4 2-1 1 1-2 2Zm4-3 2-1 1 1-2 2Zm2-5 4-3 5 6-4 3Z" fill="#efb548"/>
     <ellipse cx="17.4" cy="32.7" rx="9.7" ry="3.1" transform="rotate(46 17.4 32.7)" stroke="#e8b650" stroke-width="1.6" fill="#15161b"/>
     <path d="M3 18Q3 12 8 12l-.5 2 2 .2q-2 4-6.5 3.8ZM30 43q3-5 8-4l-1 1.5 1.3 1Q36 45 30 43Z"/>
-    <path fill="#e6ae44" d="M37 6l1.2 4.6 4.3 1.4-4.3 1.1L37 18l-1.3-4.9-4.8-1.1 4.8-1.4Z"/></svg>Expertise <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#garden"><svg viewBox="0 0 48 48" class="crest crest-garden" data-ink="garden" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M4 26Q7 8 17 12T30 26ZM25 21Q34 11 39 20L43 26H31Z"/>
+    <path fill="#e6ae44" d="M37 6l1.2 4.6 4.3 1.4-4.3 1.1L37 18l-1.3-4.9-4.8-1.1 4.8-1.4Z"/></svg>Expertise <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#garden"><svg viewBox="0 0 48 48" class="crest crest-garden" data-ink="garden" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M4 26Q7 8 17 12T30 26ZM25 21Q34 11 39 20L43 26H31Z"/>
   <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
   <path d="M5 30Q25 38 43 30M8 36Q23 43 40 36M19 43H28M37 8q-9 0-12 8M33 4q-8 1-10 9"/>
-  </g></svg>Zen garden <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#works"><svg viewBox="0 0 48 48" class="crest crest-works" data-ink="works" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h34v38H7Zm7 2h-2v34h2ZM4 10h13v2H4Zm0 9h13v2H4Zm0 9h13v2H4Zm0 8h13v2H4ZM27 8v17h9V8Z"/>
-    <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg>Publications <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#news"><svg viewBox="0 0 48 48" class="crest crest-news" data-ink="news" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 15 10 8l12 23-12-8Zm11-8 11-2v26Zm13-2 11 2-11 24Zm13 3 9 7-9 8-12 8Z"/>
-    <path stroke="currentColor" stroke-width="2" fill="none" d="m6 20 23 22m13-22L19 42m5-21v16m-7-15 7 15 7-15"/><circle cx="24" cy="37" r="3"/></svg>News <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#achievements"><svg viewBox="0 0 48 48" class="crest crest-achievements" data-ink="achievements" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="5.6"/><g transform="rotate(0 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(22.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(45 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(67.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(90 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(112.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(135 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(157.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(180 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(202.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(225 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(247.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(270 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(292.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(315 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(337.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g></svg>Recognition <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a><a href="#contact"><svg viewBox="0 0 48 48" class="crest crest-contact" data-ink="contact" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 6 23 22l-5 9Zm19 26L45 3 32 31Zm-5-7L8 21l-6 4 6-9 5 2Zm-1 1 5 8 13-2-8 9ZM35 30l2-5 10-6Z"/></svg>Contact <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M5 19 19 5m-13 0h13v13"/></svg></a></nav>
+  </g></svg>Zen garden <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#works"><svg viewBox="0 0 48 48" class="crest crest-works" data-ink="works" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 4h34v38H7Zm7 2h-2v34h2ZM4 10h13v2H4Zm0 9h13v2H4Zm0 9h13v2H4Zm0 8h13v2H4ZM27 8v17h9V8Z"/>
+    <path d="M30 10h3v9h-3Zm0 10h3v3h-3ZM8 44h33v2H8Z"/></svg>Publications <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#news"><svg viewBox="0 0 48 48" class="crest crest-news" data-ink="news" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M1 15 10 8l12 23-12-8Zm11-8 11-2v26Zm13-2 11 2-11 24Zm13 3 9 7-9 8-12 8Z"/>
+    <path stroke="currentColor" stroke-width="2" fill="none" d="m6 20 23 22m13-22L19 42m5-21v16m-7-15 7 15 7-15"/><circle cx="24" cy="37" r="3"/></svg>News <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#achievements"><svg viewBox="0 0 48 48" class="crest crest-achievements" data-ink="achievements" width="36" height="36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="5.6"/><g transform="rotate(0 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(22.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(45 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(67.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(90 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(112.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(135 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(157.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(180 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(202.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(225 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(247.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(270 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(292.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(315 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g><g transform="rotate(337.5 24 24)"><path d="M24 17C22 15 18-1 24 2C30-1 26 15 24 17"/></g></svg>Recognition <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a><a href="#contact"><svg viewBox="0 0 48 48" class="crest crest-contact" data-ink="contact" width="36" height="36" fill="currentColor" aria-hidden="true"><path d="M2 6 23 22l-5 9Zm19 26L45 3 32 31Zm-5-7L8 21l-6 4 6-9 5 2Zm-1 1 5 8 13-2-8 9ZM35 30l2-5 10-6Z"/></svg>Contact <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></nav>
 <div class="index-extras"><button data-action="saved" aria-label="Saved reading list" title="Saved reading list"><svg class="edo-icon edo-bookmark" data-ink="bookmark" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-bookmark"/><use class="edo-detail" href="#edo-bookmark-detail"/></svg>Saved</button><button data-action="search"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg>Search</button><button data-action="print" aria-label="Print profile" title="Print profile"><svg class="edo-icon edo-printer" data-ink="printer" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-printer"/><use class="edo-detail" href="#edo-printer-detail"/></svg>Print</button><button data-action="opening"><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg><span>Replay opening</span></button><button data-action="motion" aria-pressed="false"><svg class="edo-icon edo-wind" data-ink="wind" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-wind"/><use class="edo-detail" href="#edo-wind-detail"/></svg><span>Reduce motion</span></button><button id="tips-toggle" type="button" aria-pressed="true"><svg class="edo-icon edo-fan" data-ink="fan" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-fan"/><use class="edo-detail" href="#edo-fan-detail"/></svg><span>Hints on</span></button></div></dialog>
-<dialog id="finder" class="sheet" aria-label="Search the site"><div class="panel-title"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg><input type="search" id="find" placeholder="Search research, people, topics…" aria-label="Search site" autocomplete="off" autofocus><button data-dismiss aria-label="Close search"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div><div class="find-results"></div><div class="find-help">↑ ↓ Navigate &nbsp; ↵ Open &nbsp; Esc Close</div></dialog>
+<dialog id="finder" class="sheet" aria-label="Search the site"><div class="panel-title"><svg class="edo-icon edo-search" data-ink="search" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-search"/><use class="edo-detail" href="#edo-search-detail"/></svg><input type="search" id="find" placeholder="Search research, people, topics…" aria-label="Search site" autocomplete="off" autofocus><button data-dismiss aria-label="Close search"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div><div class="find-results"></div><div class="find-help"><span role="img" aria-label="Up and down arrows"><svg class="ya ya-up" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-up"/></svg><svg class="ya ya-down" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-down"/></svg></span> Navigate &nbsp; <kbd>Enter</kbd> Open &nbsp; <kbd>Esc</kbd> Close</div></dialog>
 <dialog id="image-credits" class="sheet" aria-labelledby="credits-title">
   <div class="panel-title"><h2 id="credits-title">Image credits</h2><button data-dismiss aria-label="Close image credits"><svg class="edo-icon edo-close" data-ink="close" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-close"/><use class="edo-detail" href="#edo-close-detail"/></svg></button></div>
   <p>The photographs in About and News come from my archive. The portraits, falcon paintings, ink landscapes, garden scenes, feather brush and book illustration were created with AI. The nine woodblock illustrations follow a rice plant from seedling to harvest. Their yakusha-e portraits imagine me in Edo-period roles and were made with AI. The etched glass in Research illustrates a concept and contains no patient data.</p>
@@ -3064,17 +3405,17 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=cdcb1ef2d531"></script>
+<script defer src="soundscape.js?v=5950a17110b5"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
-<script defer src="library.js?v=091b964ca771" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=ed921031bf56" data-reader-style="reader.css?v=474681c209b7"></script>
+<script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
 <script defer src="closing.js?v=fdb947e0efbf"></script>
 <script defer src="garden.js?v=e3de61c7394c" data-scene="garden-scene.js?v=8f66bf4f21ef"></script>
-<script defer src="site.js?v=bf4f431a27ab" data-guide="kabuto.js?v=89fadcb60788" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
+<script defer src="site.js?v=8452750450ad" data-guide="kabuto.js?v=89fadcb60788" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
 <script defer src="katana.js?v=3b59fd362ca5"></script>
 <script defer src="inkwash.js?v=aafe9454ec15"></script>
 <script defer src="icon-ink.js?v=05ef53644045"></script>
-<script defer src="assistant.js?v=6838b0edc7d7" data-connector="gemini.js?v=7809b437a469"></script>
+<script defer src="assistant.js?v=cbc33a961c48" data-connector="gemini.js?v=7809b437a469"></script>
 <script defer src="gold.js?v=d4f41794fc6f"></script>
 <script defer src="passage.js?v=7eaaa9ae553d"></script>
 <script defer src="finale.js?v=74ca29eac4e8"></script>

@@ -264,6 +264,61 @@ function impact(when,level,rate=1){
   track(src,'effects',[amp])
   src.start(when,0)
 }
+// One finite waveform on the audio clock. The shot ends at contact so the
+// stamp keeps its own attack, even if the animation misses a frame.
+function yumiShot({detail}){
+  if(native||!active()||!levels.effects)return
+  const {release,impact}=detail||{}
+  if(!(release>0&&impact>release&&impact<=5))return
+  const start=ctx.currentTime,hz=16000,n=Math.round(release*hz)
+  const buffer=ctx.createBuffer(1,Math.round(impact*hz),hz)
+  const out=buffer.getChannelData(0),turn=2*Math.PI/hz
+  // Uneven stick-slip impulses in the bending wood excite a damped
+  // resonance. The clicks draw closer together under load.
+  let speed=0,wood=0,grain=0,phase=0
+  for(let i=0;i<n;i++){
+    const u=i/n
+    phase+=(16+79*u*u)/hz
+    if(phase>=1){phase--;speed+=rand(.02,.051)}
+    const w=turn*(312+167*u)
+    speed=.987*speed-w*w*wood
+    wood+=speed
+    grain+=.23*(rand(-1,1)-grain)
+    out[i]=(wood*(.44+.37*grain)+.03*grain)*4*u*(1-u)
+  }
+  // The string sheds tension rapidly. A pair of moving filter edges
+  // sweeps the turbulent air past the listener, high to low.
+  let high=0,low=0,reed=0,velocity=0
+  for(let i=n;i<out.length;i++){
+    const t=(i-n)/hz,u=(i-n)/(out.length-n)
+    const phi=2*Math.PI*(121*t+2.9*(1-Math.exp(-40*t)))
+    const snap=t>.32?0:(1-Math.exp(-1700*t))*Math.exp(-15*t)*
+      (.46*Math.sin(phi)+.26*Math.sin(2.08*phi)+.13*Math.sin(5.13*phi))
+    const pass=1/(1+Math.exp(16*(u-.48)))
+    const air=rand(-1,1)
+    high+=(.23+.46*pass)*(air-high)
+    low+=(.036+.16*pass)*(air-low)
+    const w=turn*(880+1140*pass)
+    velocity=.965*velocity-w*w*reed+.019*air
+    reed+=velocity
+    const rush=(high-low+.57*reed)*(6.88*u*u*(1-u)*(1-u)+.28*Math.exp(-92*t))
+    out[i]=(snap+rush)*Math.min(1,t*2200,(out.length-1-i)/(hz*.012))
+  }
+  const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
+  src.buffer=buffer
+  const pan=ctx.createStereoPanner?.()
+  if(pan){
+    pan.pan.value=-.48
+    pan.pan.setValueAtTime(-.48,start+release)
+    pan.pan.linearRampToValueAtTime(.68,start+impact)
+    src.connect(pan)
+    pan.connect(amp)
+    nodes.push(pan)
+  }else src.connect(amp)
+  track(src,'effects',nodes)
+  const now=ctx.currentTime
+  src.start(now,now-start)
+}
 function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=null,soft=0,damp=0,rise=.003}={}){
   const group=bird?'ambience':'effects'
   if(!levels[group]||!active())return
@@ -562,6 +617,7 @@ function stopArrival(){
   voice.src.stop(ctx.currentTime+.045)
 }
 function bindScenes(){
+  document.addEventListener('fjpm-yumi',yumiShot)
   document.addEventListener('garden-audio',gardenSound)
   const observe=(el,attr,fn)=>{
     if(el&&window.MutationObserver)new MutationObserver(fn).observe(el,{attributes:true,attributeFilter:[attr],subtree:el===nav})

@@ -92,7 +92,7 @@
   function readingList(){
     savedButton.querySelector('sup').textContent = saved.size
     $('#pub-reading-count').textContent = saved.size + ' saved'
-    openList.textContent = saved.size ? 'View reading list ↓' : 'Browse the archive ↓'
+    openList.querySelector('span').textContent = saved.size ? 'View reading list' : 'Browse the archive'
     const picks = saved.size ? entries.filter(e=>saved.has(e.key)) :
       entries.filter(e=>/^(MHADFormer|TUMbRAIN|DySARNet)\b/.test(e.p.title))
     const prompt = saved.size ? 'Jump to a saved item' : 'Explore selected papers'
@@ -190,7 +190,7 @@
       ? 'Your reading list is empty. Select the bookmark beside an item to save it on this device.'
       : 'Try a different search or clear the filters.'
     paging.hidden = matches.length<=limit
-    $('#pub-more').textContent = 'Load ' + Math.min(chunk,Math.max(matches.length-limit,0)) + ' more ↓'
+    $('#pub-more span').textContent = 'Load ' + Math.min(chunk,Math.max(matches.length-limit,0)) + ' more'
     $('#pub-show').hidden = matches.length<=limit+chunk
     $('#pub-show').textContent = 'Show all ' + matches.length
     chartNote()

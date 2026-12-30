@@ -257,3 +257,28 @@ body>.mast .panel-title button:hover{color:var(--red)}
     body>.mast+#main::before,body>.mast+#main::after{content:none}
   }
 }
+
+/* Yajiri link marks set in the line of type, on either paper or lacquer. */
+.ya{
+  display:inline-block;vertical-align:-.24em;flex:none;width:1.16em;height:1.16em;
+  pointer-events:none;--flight:translate(1.5px,-1.5px)
+}
+.ya-up,.ya-crest{--flight:translateY(-2px)}
+.ya-down{--flight:translateY(2px)}
+.ya-left{--flight:translateX(-2px)}
+.ya-right{--flight:translateX(2px)}
+.ya-in{--flight:translate(1.5px,1.5px)}
+.send .ya-crest{width:22px;height:22px}
+.site-end .edo-up{width:27px;height:27px;--gesture:translateY(-1.1px)}
+:is(.site-end,.solid,#socials,#contact,#pub-more,#reader-open,.expert-invite-arrow,.pub-reading){
+  --ya-gold:#f3c360;--ya-red:#ff765b
+}
+:is(.action,#pub-more,#reader-open):hover{--ya-red:#ffdaa4}
+@media screen and (hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not(.still) .ya{transition:transform .26s cubic-bezier(.22,.72,.21,1)}
+  html:not(.still) :is(a,button):is(:hover,:focus-visible) .ya{transform:var(--flight)}
+}
+@media (forced-colors:active){
+  :is(.edo-up,.ya){--ya-red:currentColor;--ya-gold:currentColor}
+}
+@media print{.ya{display:none}}

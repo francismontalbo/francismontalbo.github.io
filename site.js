@@ -294,7 +294,7 @@ function syncPortrait(){
   $('.reel-label b').textContent='0'+(current+1)
   const link=$('#scene-link')
   link.href='#'+plate.dataset.go
-  link.textContent=plate.dataset.link+' ↓'
+  link.firstChild.nodeValue=plate.dataset.link+' '
 }
 function toggleShow(on){
   clearInterval(timer)

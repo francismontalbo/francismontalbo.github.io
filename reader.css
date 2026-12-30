@@ -62,7 +62,8 @@ body:has(#work-reader[open]) :is(#all-publications,.steed,#hero,#site-nav) *{
   display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;
   background:transparent;border:1px solid #b8ab95
 }
-#reader-prev,#reader-next{font-size:23px;line-height:1}
+#reader-prev,#reader-next{font-size:20px;line-height:1}
+#reader-open .ya{margin-left:4px}
 #reader-tools button:disabled{opacity:.45;cursor:default}
 #reader-tools button[aria-pressed=true]{color:var(--accent)}
 #reader-tools button[aria-pressed=true] svg{fill:currentColor}

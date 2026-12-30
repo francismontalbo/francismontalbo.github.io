@@ -111,7 +111,9 @@
   ]
   function action(row,label,run){
     const btn=document.createElement('button')
-    btn.textContent=label+' ↗';btn.onclick=()=>{show(false);run()}
+    btn.textContent=label+' '
+    btn.insertAdjacentHTML('beforeend','<svg class="ya ya-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg>')
+    btn.onclick=()=>{show(false);run()}
     row.append(btn)
   }
   const networks=Array.from(document.querySelectorAll('.profile-links a[title="Facebook"],.profile-links a[title="TikTok"]'),link=>{
