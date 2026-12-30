@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 420">
+ <defs>
+  <linearGradient id="gold" x2=".16" y2="1">
+   <stop stop-color="#fff6be"/><stop offset=".19" stop-color="#bd7220"/><stop offset=".32" stop-color="#ffce72"/>
+   <stop offset=".46" stop-color="#fff4ae"/><stop offset=".65" stop-color="#e39133"/><stop offset=".86" stop-color="#783915"/><stop offset="1" stop-color="#f8c85e"/>
+  </linearGradient>
+  <linearGradient id="steel" x1="0" x2="1" y2=".32">
+   <stop stop-color="#526578"/><stop offset=".15" stop-color="#cad9de"/><stop offset=".27" stop-color="#fafffa"/>
+   <stop offset=".39" stop-color="#8395a5"/><stop offset=".51" stop-color="#344661"/><stop offset=".61" stop-color="#99bcc7"/>
+   <stop offset=".72" stop-color="#fffbe6"/><stop offset=".85" stop-color="#7d94ab"/><stop offset="1" stop-color="#f0fcff"/>
+  </linearGradient>
+  <linearGradient id="lacquer" x2="0" y2="1">
+   <stop stop-color="#08090c"/><stop offset=".3" stop-color="#343744"/><stop offset=".5" stop-color="#15151e"/><stop offset="1" stop-color="#060505"/>
+  </linearGradient>
+  <radialGradient id="flash">
+   <stop stop-color="#fff"/><stop offset=".14" stop-color="#ffedbb" stop-opacity=".88"/>
+   <stop offset=".51" stop-color="#fcbd60" stop-opacity=".31"/><stop offset="1" stop-color="#ff7c32" stop-opacity="0"/>
+  </radialGradient>
+  <g id="knot">
+   <path fill="#170b0d" d="M-1-20 30 17 29 20H15L-1 1ZM0 20 30-17V-20H15L0 0Z"/>
+   <path fill="#992c21" d="M0-18 10-19 30 11 24 18ZM0 18 8 19 29-12 25-18Z"/>
+   <path fill="#e66740" d="M1-18 22 11 3-18ZM3 18 25-13 9 13Z"/>
+   <path fill="#ffdf9e" d="M6 0 15-7 24 0 15 7Z"/>
+   <path fill="#b98349" d="M6 0 15-7 24 0 15-4Z"/>
+  </g>
+  <g id="petal">
+   <path fill="#f2a7ad" d="M0 1C-9-5-13-16-4-22L0-18 3-23C15-21 9-7 0 1Z"/>
+   <path fill="#fff3de" d="M0 1C5-7 7-15 3-23 14-21 9-7 0 1Z"/>
+   <path fill="#b14453" d="M0 1-4-12 0-5 3-13Z"/>
+  </g>
+ </defs>
+ <g transform="translate(500 210) rotate(-16) translate(-500 6)">
+  <!-- Dry brush traces along the cut. No raster filters or moving texture. -->
+  <path fill="#be2514" d="M14 12Q393 27 1002-15Q562 43 14 12M351 36 715 18 383 37ZM501-28 895-46 620-28Z"/>
+  <path fill="#e6a959" d="M-19 35 227 25 94 33ZM343-31 540-27 452-31ZM477 41 846 11 700 30ZM521 46 742 31 626 41Z"/>
+  <path fill="#fff0c5" d="M52 30 258 24 134 30ZM355 28 735 14 492 28ZM609-24 901-39 766-29Z"/>
+  <!-- The edge rises through the point. The shinogi and the wave of the
+       hamon follow the same curvature as the sharpened bevel. -->
+  <path fill="url(#steel)" stroke="#2d313a" stroke-width="3" stroke-linejoin="round"
+    d="M311-18Q674-6 986-45Q966-12 903-3Q611 28 311 17Z"/>
+  <path fill="#1a293b" d="M325-16Q671-5 980-43L904-25Q625 1 325-7Z" opacity=".82"/>
+  <path stroke="#c7e1e7" stroke-width="1.8" fill="none" d="M333-13Q641-5 889-30M331-8Q602 0 904-25L982-44"/>
+  <path fill="#e4f2ed" opacity=".86" d="M325 9Q341-3 360 7T392 6T429 5T460 7T497 8T532 5T565 4T597 5T634 2T665 0T702-1T733-3T768-4T806-7T841-11T875-12Q889-22 905-14L905-4Q620 28 325 17Z"/>
+  <path fill="#a3b8c0" d="M903-25 984-44Q960-12 903-4Q911-14 903-25Z"/>
+  <path fill="#effaff" d="M903-25 980-43 912-24 904-4Z"/>
+  <path fill="#fff" d="M320 15Q637 24 901-6Q960-14 985-45Q968-12 902-2Q620 30 320 18Z"/>
+  <!-- Crimson silk binding over the pale diamond-shaped openings. -->
+  <path fill="url(#lacquer)" stroke="#ac7737" stroke-width="2" d="M17-20Q131-18 276-21V21Q139 18 17 20Z"/>
+  <use xlink:href="#knot" x="34"/><use xlink:href="#knot" x="62"/><use xlink:href="#knot" x="90"/><use xlink:href="#knot" x="118"/>
+  <use xlink:href="#knot" x="146"/><use xlink:href="#knot" x="174"/><use xlink:href="#knot" x="202"/><use xlink:href="#knot" x="230"/>
+  <path fill="url(#gold)" stroke="#472311" stroke-width="2" d="M35-21H19Q9-21 9-13V14Q9 21 19 21H35ZM258-22H282V22H258ZM306-21H340L345-16V17L339 21H306Z"/>
+  <path fill="#442315" d="M28-20h4v40h-4Zm233 0h4v40h-4Zm13 0h3v40h-3Zm39 0h3v40h-3Zm7 1h2v37h-2Z"/>
+  <!-- A lobed gilt tsuba seen in shallow perspective, with pierced vents. -->
+  <path fill="url(#gold)" stroke="#442313" stroke-width="2.4" d="M277-52Q291-68 304-53L307-36Q317-26 309-14V14Q317 26 307 36L304 53Q291 68 277 52L274 35Q264 24 273 13V-14Q264-25 274-36Z"/>
+  <path fill="#1d1311" d="M282-50Q289-59 296-50Q304-31 298-18Q305 0 298 18Q304 33 296 50Q289 59 282 50Q274 32 281 18Q274 0 281-18Q274-31 282-50Z"/>
+  <path fill="url(#gold)" d="M289-47 296-32 289-20 282-32ZM289 47 296 32 289 20 282 32ZM289-11 296 0 289 11 282 0Z"/>
+  <path stroke="#fff5bf" stroke-width="2" fill="none" d="M306-35Q314-25 306-16M306 35Q314 25 306 16M341-17V14M14-13V11"/>
+  <use xlink:href="#petal" transform="translate(193 -35) rotate(-54) scale(1.05)"/>
+  <use xlink:href="#petal" transform="translate(432 55) rotate(102) scale(.83)"/>
+  <use xlink:href="#petal" transform="translate(687 -48) rotate(48) scale(.68)"/>
+  <ellipse fill="url(#flash)" cx="774" cy="-3" rx="143" ry="47"/>
+  <path fill="#fff9d9" d="M669 4 767-6 760-20 772-10 782-53 780-9 805-24 783-5 907-13 783 0 797 15 779 5 771 44 771 4 750 18 765 0Z"/>
+  <path fill="#ffd481" d="M637 24 675 17 649 23ZM844-50 861-60 854-51ZM802 22 824 33 809 29ZM717-30 728-35 722-30Z"/>
+ </g>
+</svg>

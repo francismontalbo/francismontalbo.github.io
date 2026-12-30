@@ -1,0 +1,215 @@
+/* Loaded on approach to the archive. The sheet inherits the site's rods,
+   selvedge and shadows. Only this inner leaf scrolls on narrow displays. */
+#work-reader{
+  --accent:#a92818;--rule:#b8ab95;--night:#201d1b;
+  width:min(1100px,98vw);max-width:98vw;max-height:93vh;max-height:93dvh;
+  --unroll-time:.66s;--selvedge:7px
+}
+#work-reader[open]{display:flex;flex-direction:column;overflow:hidden}
+#work-reader::backdrop{background:#110f0cec}
+/* Keep the reader's own reveal, focus and playback independent. Background
+   CSS timelines resume in place as soon as the dialog closes. */
+body:has(#work-reader[open]) :is(#all-publications,.steed,#hero,#site-nav) *{
+  animation-play-state:paused!important
+}
+#work-reader .panel-title{padding:6px 13px 6px 22px;flex:none;gap:14px;border-color:var(--rule)}
+#work-reader .panel-title button{font:300 30px/1 Arial;width:44px;height:44px}
+#reader-name{display:flex;align-items:center;gap:10px;font-size:23px}
+#reader-name svg{width:30px;height:30px;fill:none}
+#reader-counter,.reader-type,.reader-kicker,.reader-act h4,.reader-sources{
+  font:500 12px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase
+}
+#reader-counter{margin-left:auto;color:var(--accent);font-variant-numeric:tabular-nums}
+#reader-leaf{min-height:0;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+#reader-leaf:focus-visible{outline-offset:-3px}
+.reader-spread{display:grid;grid-template-columns:48% minmax(0,1fr)}
+.reader-cover{
+  min-width:0;color:#fffaf0;position:relative;
+  background:url(art/cut-weave.webp) 0 0/70px,url(art/cut-shade.webp) center/cover,#1c1917
+}
+.reader-print{position:relative;overflow:hidden;contain:paint;background:#c9ac7b;border-bottom:2px solid #c39346}
+.reader-print img{display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:3/2}
+.reader-caption{padding:clamp(17px,2.05vw,26px);overflow-wrap:anywhere}
+.reader-type{color:#f4c989;margin-bottom:12px}
+#reader-title{font-weight:570;line-height:1.13;font-size:clamp(20px,2vw,25px);letter-spacing:-.044em;text-wrap:pretty}
+.reader-by,.reader-venue{line-height:1.46;font-size:14px;letter-spacing:-.01em}
+.reader-by{margin-top:16px;color:#eee1c9}
+.reader-venue{margin-top:5px;font-style:italic;color:#e8cead}
+.reader-story{min-width:0;padding:clamp(16px,2.2vw,30px) clamp(18px,2.8vw,38px);align-self:center}
+.reader-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:2px solid;padding-top:10px}
+.reader-kicker span,.reader-act h4 span{color:var(--accent)}
+.reader-kicker small{font-size:11px;white-space:nowrap}
+.reader-act{display:grid;grid-template-columns:clamp(64px,7vw,86px) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);align-items:start;padding-block:19px}
+.reader-act+.reader-act{border-top:1px solid var(--rule)}
+.reader-act h4{margin:0 0 6px;font-size:11px;letter-spacing:.085em}
+.reader-act h4 span{margin-right:.4em}
+.reader-act p{line-height:1.48;font-size:clamp(15.5px,1.25vw,17px);overflow-wrap:anywhere;text-wrap:pretty}
+.reader-act[data-act="approach"] p{font-weight:560;letter-spacing:-.034em;line-height:1.22;font-size:clamp(20px,1.9vw,25px)}
+.reader-mask{
+  display:block;aspect-ratio:1;background:#221d18 url(art/playbill.webp) left/300% 100% no-repeat;
+  outline:1px solid #c9a15ab3;outline-offset:-4px
+}
+.reader-mask[data-actor="kabuki"]{background-position:0% 50%;--entrance:.18s}
+.reader-mask[data-actor="hannya"]{background-position:50% 50%;--entrance:.28s}
+.reader-mask[data-actor="geisha"]{background-position:100% 50%;--entrance:.38s}
+.reader-sources{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--accent);letter-spacing:0}
+.reader-sources a{display:inline-flex;align-items:center;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+#reader-tools{
+  flex:none;display:flex;position:relative;align-items:center;gap:6px;padding:11px 20px;
+  border-top:1px solid var(--rule);background:#faf4e5
+}
+#reader-tools button,#reader-open{
+  display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;
+  background:transparent;border:1px solid #b8ab95
+}
+#reader-prev,#reader-next{font-size:23px;line-height:1}
+#reader-tools button:disabled{opacity:.45;cursor:default}
+#reader-tools button[aria-pressed=true]{color:var(--accent)}
+#reader-tools button[aria-pressed=true] svg{fill:currentColor}
+#reader-tools #reader-open{margin:0 auto 0 5px;padding:0 17px;font-size:15px;font-weight:620;color:white;background:var(--night);border-color:var(--night)}
+#reader-tools :is(#reader-open,button):enabled:hover,#reader-tools #reader-open:hover{
+  background:var(--accent);color:white;border-color:var(--accent);--press-accent:#fff
+}
+#reader-feedback:not(:empty),#reader-url{
+  position:absolute;bottom:100%;right:0;max-width:100%;background:var(--night);color:#fff;
+  padding:7px 13px;font-size:13px;font-weight:550;overflow-wrap:anywhere
+}
+#reader-feedback{pointer-events:none}
+#reader-url{width:100%;font-size:16px;border:1px solid var(--rule)}
+/* Two halves of a printed stage curtain pull apart within the plate.
+   Each act is readable even when a texture is late or timing is disabled. */
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  html:not(.still) #work-reader[open] .reader-print:before,
+  html:not(.still) #work-reader[open] .reader-print:after{
+    content:"";position:absolute;inset:0 50% 0 0;z-index:1;--direction:-1;pointer-events:none;
+    background:linear-gradient(90deg,#130d09aa,transparent 35%,#05040091 95%) 0 0/22% 100%,
+      repeating-linear-gradient(90deg,#242018 0 16.66%,#ac4424 16.66% 33.33%,#314431 33.33% 50%);
+    border-bottom:3px solid #c89e58;box-shadow:0 0 8px #21150970;
+    visibility:hidden;animation:draw-curtain .75s .14s cubic-bezier(.67,.04,.16,.97) backwards
+  }
+  html:not(.still) #work-reader[open] .reader-print:after{inset:0 0 0 50%;--direction:1}
+  html:not(.still) #work-reader[open] .reader-mask{animation:meet-actor .56s var(--entrance) var(--ease) backwards}
+}
+@keyframes draw-curtain{
+  from{visibility:visible;transform:none}
+  to{visibility:visible;transform:translateX(calc(110% * var(--direction)))}
+}
+@keyframes meet-actor{from{opacity:0;transform:translateY(5px) rotate(-2deg)}}
+@media(max-width:755px){
+  /* The opaque mobile backdrop covers these layers completely. Keep
+     their geometry for focus return and leave the citation dialog alone.
+     WebKit otherwise repaints the sakura mask through every canvas frame. */
+  #work-reader::backdrop{background:#201e1b}
+  body:has(#work-reader[open]){background:#201e1b}
+  body:has(#work-reader[open])::before,
+  body:has(#work-reader[open])::after,
+  #works:has(+ #work-reader[open])>.wrap>:not(dialog){visibility:hidden}
+  #work-reader{--spool:16px;--selvedge:4px;--finial:11px;max-height:97vh;max-height:97dvh}
+  #work-reader .panel-title{padding:1px 5px 1px 13px;gap:6px}
+  #reader-name{font-size:19px;gap:6px}
+  #reader-name svg{width:25px;height:25px}
+  #reader-counter{font-size:11px}
+  .reader-spread{display:block}
+  .reader-cover{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}
+  .reader-print{margin-left:11px;border:1px solid #c39346}
+  .reader-caption{padding:13px}
+  .reader-type{font-size:10px;margin-bottom:5px}
+  #reader-title{font-size:16px;line-height:1.2;letter-spacing:-.026em}
+  .reader-by,.reader-venue{font-size:12px}
+  .reader-by{margin-top:9px}
+  .reader-venue{margin-top:4px}
+  .reader-story{padding:14px}
+  .reader-kicker{font-size:11px;border:0;padding-top:0}
+  .reader-act{grid-template-columns:clamp(48px,14vw,78px) minmax(0,1fr);gap:11px;padding-block:14px}
+  .reader-act h4{margin-bottom:3px;line-height:1.3}
+  .reader-act p{font-size:15px;line-height:1.41}
+  .reader-act[data-act="approach"] p{font-size:19px}
+  #reader-tools{gap:3px;padding:6px 7px}
+  #reader-tools button{min-width:40px}
+  #reader-tools #reader-open{font-size:14px;min-width:0;margin-left:0;padding-inline:9px;white-space:nowrap}
+}
+@media(max-width:520px) and (min-height:451px){
+  .reader-cover{display:block}
+  .reader-print{margin:0;border:none;border-bottom:2px solid #c39346}
+  .reader-caption{padding:13px 16px}
+  .reader-enlarge{display:none}
+}
+/* Portrait layout. Reserve the 3:2 print and its gold rule with padding,
+   then place the print back in that space. The weave retains its original
+   origin and scale but its paint area starts below the moving canvas. */
+@media screen and (max-width:520px) and (min-height:451px) and (forced-colors:none){
+  #work-reader:not(.reader-wide) .reader-cover{
+    --plate-height:calc(66.666667% + 2px);
+    padding-top:var(--plate-height);background-clip:content-box,content-box,border-box
+  }
+  #work-reader:not(.reader-wide) .reader-print{margin-top:calc(-1 * var(--plate-height))}
+  /* Keep the same full-sheet gradients and grain above and below the
+     opaque print. Their coordinates stay fixed when the page changes.
+     A scrolling reader falls back to the continuous sheet. */
+  #work-reader.paper-window:not(.reader-wide){
+    background:var(--roll),var(--trim);background-origin:border-box
+  }
+  #work-reader.paper-window:not(.reader-wide)::before,
+  #work-reader.paper-window:not(.reader-wide)::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    padding:var(--spool) calc(var(--finial) + var(--selvedge));
+    background:var(--paper-light) center/var(--paper-width) var(--paper-height) no-repeat,
+      var(--paper-edge) center/var(--paper-width) var(--paper-height) no-repeat,var(--paper-base);
+    background-origin:border-box;background-clip:content-box
+  }
+  #work-reader.paper-window:not(.reader-wide)::before{clip-path:inset(0 0 calc(100% - var(--plate-top)) 0)}
+  #work-reader.paper-window:not(.reader-wide)::after{padding-top:var(--plate-bottom)}
+}
+@media(max-width:365px){
+  #work-reader{--finial:7px;--selvedge:3px}
+  #reader-tools{padding:4px;gap:2px;justify-content:space-around}
+  #reader-tools button{min-width:37px;padding:0}
+  #reader-tools #reader-open{margin:0;padding:0 6px}
+  .reader-story{padding:11px}
+  .reader-act{gap:8px}
+}
+@media(max-height:450px){
+  #work-reader .panel-title{padding-block:0}
+  #reader-tools{padding-block:1px}
+}
+@media(forced-colors:active){
+  .reader-act{display:block}
+  .reader-mask{display:none}
+  #reader-tools button,#reader-tools #reader-open{border:1px solid ButtonText}
+}
+@media print{#work-reader{display:none!important}}
+
+.reader-print .print-motion{
+  display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;
+  pointer-events:none;transform:translateZ(0);transition:opacity .22s ease-out
+}
+.reader-print.is-animating .print-motion{opacity:1}
+/* Preserve the accessible print and layout during loading. After the
+   crossfade only the opaque canvas needs to paint in this rectangle. */
+.reader-print.is-animating img{opacity:0;transition:opacity 0s .23s}
+.reader-print:before,.reader-print:after{pointer-events:none}
+
+/* Only expand within the current sheet. All its controls remain reachable. */
+#work-reader.reader-wide .reader-spread,
+#work-reader.reader-wide .reader-cover{display:block}
+#work-reader.reader-wide .reader-print{
+  margin:0 auto;max-width:min(100%,97vh);max-width:min(100%,97dvh)
+}
+.reader-print button{
+  position:relative;z-index:1;background:none;color:#fff;padding:4px;
+  width:44px;height:44px;touch-action:manipulation
+}
+.reader-print button:focus-visible{outline:2px solid white;outline-offset:-3px;background:#29180f}
+.reader-print button:hover circle:first-child{fill:#932b18;fill-opacity:1}
+.reader-print button svg{display:block;width:100%;height:100%}
+.reader-print .reader-enlarge{position:absolute;right:2px;top:2px}
+.reader-wide .reader-expand,#work-reader:not(.reader-wide) .reader-collapse{display:none}
+@media(forced-colors:active){.reader-print button{background:Canvas;border:1px solid ButtonText}}
+
+/* A single, temporary snapshot of the already stationary mobile paper.
+   Its grain follows the document until the active print leaves view. */
+@media screen{
+  body.print-stock{background-image:none}
+  body.print-stock::before,body.print-stock::after{visibility:hidden;animation-play-state:paused!important}
+  .paper-stock{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+}

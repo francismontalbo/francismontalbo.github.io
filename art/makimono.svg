@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160">
+ <defs>
+  <linearGradient id="leaf" x2="0" y2="1">
+   <stop stop-color="#442105"/><stop offset=".1" stop-color="#f4cd75"/><stop offset=".23" stop-color="#fff3b7"/><stop offset=".47" stop-color="#d79335"/><stop offset=".71" stop-color="#774515"/><stop offset=".91" stop-color="#d99843"/><stop offset="1" stop-color="#663006"/>
+  </linearGradient>
+  <linearGradient id="silk" x2="0" y2="1">
+   <stop stop-color="#34120c"/><stop offset=".18" stop-color="#952c19"/><stop offset=".36" stop-color="#db5d2d"/><stop offset=".64" stop-color="#852217"/><stop offset=".91" stop-color="#36110b"/><stop offset="1" stop-color="#641b11"/>
+  </linearGradient>
+  <linearGradient id="ivory" x2="0" y2="1">
+   <stop stop-color="#965221"/><stop offset=".13" stop-color="#efba66"/><stop offset=".27" stop-color="#fff4c8"/><stop offset=".58" stop-color="#ebc778"/><stop offset=".86" stop-color="#98612a"/><stop offset=".99" stop-color="#ecc47b"/>
+  </linearGradient>
+  <pattern id="wave" width="24" height="12" patternUnits="userSpaceOnUse">
+   <path fill="none" stroke="#ffe3a2" stroke-width="1.5" d="M0 12a12 12 0 0 1 24 0m-20 0a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0"/>
+  </pattern>
+  <g id="end">
+   <rect x="9" y="52" width="53" height="33" rx="6" fill="url(#leaf)"/>
+   <rect x="16" y="51" width="24" height="35" rx="5" fill="#22140e"/>
+   <path d="M16 60H40M16 77H40" stroke="#844f2a" stroke-width="2"/>
+   <rect x="26" y="51" width="3" height="35" fill="url(#leaf)"/>
+   <rect x="45" y="31" width="24" height="75" rx="6" fill="url(#leaf)"/>
+   <path fill="url(#silk)" d="M51 31H60V106H51Z"/>
+   <rect x="69" y="31" width="45" height="75" fill="url(#silk)"/>
+   <rect x="69" y="31" width="43" height="75" fill="url(#wave)" opacity=".77"/>
+   <rect x="72" y="31" width="4" height="75" fill="url(#leaf)"/>
+   <rect x="106" y="31" width="7" height="75" fill="url(#leaf)"/>
+  </g>
+  <radialGradient id="ruby" cx=".45" cy=".3" r=".74">
+    <stop stop-color="#ff5732"/><stop offset=".6" stop-color="#b62113"/><stop offset="1" stop-color="#531304"/>
+  </radialGradient>
+ </defs>
+ <g transform="rotate(-7 170 75)">
+  <rect x="54" y="31" width="224" height="75" fill="url(#ivory)"/>
+  <use href="#end"/><use href="#end" transform="translate(340) scale(-1 1)"/>
+  <path fill="none" stroke="#863e19" stroke-width="2" opacity=".66" d="M119 31V106M221 31V106M113 90H227"/>
+  <path fill="none" stroke="#9f2011" stroke-width="7" d="M157 30l15 76M184 30l-16 76M168 31l-2 75M174 31l8 75"/>
+  <path fill="none" stroke="#ee5732" stroke-width="2" d="M159 30l15 76M185 30l-15 76M167 31l-2 75"/>
+  <path fill="none" stroke="#c5220e" stroke-width="6" d="M168 70C127 12 94 91 165 73C208 26 232 85 176 76Q197 116 233 116M169 76C172 102 154 126 138 131"/>
+  <path fill="url(#silk)" d="M135 127l5 8-29 16 4-6-12 3 6-8ZM229 110l-3 11 35 4-4-5 8-1Z"/>
+  <path fill="url(#leaf)" d="M132 125l8-5 8 12-10 6ZM226 109l9 1-2 14-9-2Z"/>
+  <circle cx="170" cy="70" r="27" fill="#48180a"/><circle cx="170" cy="68" r="27" fill="url(#leaf)"/>
+  <circle cx="170" cy="68" r="23" fill="url(#ruby)"/>
+  <path fill="#ffe2a2" d="M152 72l8-12 4 9 9-17 4 8 13-6-12 19-4-8-9 16-5-11Z"/>
+ </g>
+</svg>

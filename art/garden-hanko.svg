@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img">
+<title>FJPM</title>
+<g fill="#a42512" fill-rule="evenodd">
+<path d="M5 3L32 2 43 3 74 2 78 6 77 26 78 64 76 77 43 78 31 77 4 78 2 74 3 39 2 21 3 6ZM8 8L7 35 8 72 62 73 72 72 73 23 72 7 46 8Z"/>
+<path d="M11 11H37V17L19 18V21H34V27L19 28 18 37 11 38Z"/>
+<path d="M42 11L69 10 68 17H64L63 34 59 38 44 37 41 33 41 24 48 23 49 31 55 30 56 18 42 18Z"/>
+<path d="M11 41L33 42 37 45 36 56 34 59 19 60 18 69 11 69ZM19 47V54L29 53V48Z"/>
+<path d="M41 41H49L55 50 61 41H69L68 68H62V52L55 62 48 53 47 69H41Z"/>
+</g>
+<path d="M2 13L7 14M17 37L20 35M61 5L64 1M55 76H62M67 36L62 34M1 70L6 68M16 46H10" fill="none" stroke="#f9e9c7" stroke-width="1.2"/>
+</svg>

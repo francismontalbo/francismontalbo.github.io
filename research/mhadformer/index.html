@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How MHADFormer reads brain MRI for Alzheimer’s research | Francis Montalbo</title>
+<link rel="canonical" href="https://francismontalbo.github.io/research/mhadformer/">
+<meta name="description" content="See how MHADFormer combines local details with wider patterns in brain MRI. Explore the 1.11-million-parameter model, the study and its code.">
+<meta name="author" content="Dr. Francis Jesmar P. Montalbo">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@francismontalbo">
+<meta name="twitter:site" content="@francismontalbo">
+<meta name="twitter:title" content="How MHADFormer reads brain MRI for Alzheimer’s research | Francis Montalbo">
+<meta name="twitter:description" content="See how MHADFormer combines local details with wider patterns in brain MRI. Explore the 1.11-million-parameter model, the study and its code.">
+<meta name="twitter:image" content="https://francismontalbo.github.io/art/share/mhadformer.jpg">
+<meta name="twitter:image:alt" content="A physician compares brain images beside a wooden ring scanner. How MHADFormer reads brain MRI for Alzheimer’s research.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://francismontalbo.github.io/research/mhadformer/">
+<meta property="og:title" content="How MHADFormer reads brain MRI for Alzheimer’s research | Francis Montalbo">
+<meta property="og:site_name" content="Dr. Francis Jesmar P. Montalbo">
+<meta property="og:description" content="See how MHADFormer combines local details with wider patterns in brain MRI. Explore the 1.11-million-parameter model, the study and its code.">
+<meta property="og:locale" content="en_PH">
+<meta property="article:author" content="https://francismontalbo.github.io/">
+<meta property="article:section" content="Alzheimer’s disease">
+<meta property="og:image" content="https://francismontalbo.github.io/art/share/mhadformer.jpg">
+<meta property="og:image:secure_url" content="https://francismontalbo.github.io/art/share/mhadformer.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A physician compares brain images beside a wooden ring scanner. How MHADFormer reads brain MRI for Alzheimer’s research.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://francismontalbo.github.io/research/mhadformer/#overview","url":"https://francismontalbo.github.io/research/mhadformer/","name":"How MHADFormer reads brain MRI for Alzheimer’s research","description":"See how MHADFormer combines local details with wider patterns in brain MRI. Explore the 1.11-million-parameter model, the study and its code.","inLanguage":"en","isPartOf":{"@id":"https://francismontalbo.github.io/#website"},"publisher":{"@type":"Person","@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo","name":"Dr. Francis Jesmar P. Montalbo","url":"https://francismontalbo.github.io/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dr. Francis Jesmar P. Montalbo","item":"https://francismontalbo.github.io/"},{"@type":"ListItem","position":2,"name":"How MHADFormer reads brain MRI for Alzheimer’s research","item":"https://francismontalbo.github.io/research/mhadformer/"}]},"primaryImageOfPage":{"@type":"ImageObject","url":"https://francismontalbo.github.io/art/papers/mhadformer.webp","width":600,"height":400,"caption":"A physician compares brain images beside a wooden ring scanner."},"mainEntity":{"@type":"Article","@id":"https://francismontalbo.github.io/research/mhadformer/#illustration","mainEntityOfPage":{"@id":"https://francismontalbo.github.io/research/mhadformer/#overview"},"url":"https://francismontalbo.github.io/research/mhadformer/","name":"How MHADFormer reads brain MRI for Alzheimer’s research","headline":"How MHADFormer reads brain MRI for Alzheimer’s research","description":"See how MHADFormer combines local details with wider patterns in brain MRI. Explore the 1.11-million-parameter model, the study and its code.","author":{"@type":"Person","@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo","name":"Dr. Francis Jesmar P. Montalbo","url":"https://francismontalbo.github.io/"},"image":["https://francismontalbo.github.io/art/papers/mhadformer.webp","https://francismontalbo.github.io/art/share/mhadformer.jpg"],"inLanguage":"en","articleSection":"Alzheimer’s disease","citation":{"@type":"ScholarlyArticle","name":"MHADFormer: A Cost-Efficient Multiscale Hybrid Transformer Mixer Model for Automating Alzheimer’s Disease Diagnosis from MRI Scans","datePublished":"2026","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2026.114624","url":"https://doi.org/10.1016/j.asoc.2026.114624","identifier":"10.1016/j.asoc.2026.114624","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/mhadformer","url":"https://github.com/francismontalbo/mhadformer"}},"articleBody":"Can a small model see both fine detail and wider patterns in a brain MRI? MHADFormer combines local image features with attention across distant regions. A mixer brings those views together to classify scans from the OASIS and ADNI datasets. The model used 1.11 million parameters and 0.27 billion floating-point operations. The paper also tests a harder distinction between stable and progressive mild cognitive impairment."}}</script>
+<meta name="theme-color" content="#f6f3e9">
+<link rel="icon" href="../../seal.svg" type="image/svg+xml">
+<link rel="preload" href="../../vendor/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../folio.css?v=416069b363a5">
+<script defer src="../../share-page.js?v=e7eb5165c586"></script>
+<noscript><style>#audio-toggle{display:none}</style></noscript>
+<script defer src="../../soundscape.js?v=afbb4b44d9e5"></script>
+<script defer src="../../folio-motion.js?v=7d2f8dfc044f"></script>
+</head><body>
+<a href="#main" class="skip">Skip to overview</a>
+<header class="mast">
+  <a href="../../" class="identity" rel="author"><img src="../../art/fjpm.svg" width="245" height="82" alt="FJPM"><span>Dr. Francis Jesmar P. Montalbo</span></a>
+  <nav aria-label="Site"><a href="../../#works">Publications</a><button class="tool" id="audio-toggle" aria-expanded="false" aria-controls="sound-panel" title="Sound controls" aria-label="Sound controls"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><div class="send">
+    <button hidden type="button" data-share-page data-copied="Link copied" data-select="Select and copy the link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 12v9h16v-9"/></svg>Share
+    </button>
+    <span role="status"></span>
+    <input hidden readonly aria-label="Select and copy the link">
+  </div></nav>
+  <div id="sound-panel" role="region" aria-label="Sound controls" hidden>
+    <div class="panel-title">Sound<button aria-label="Close sound controls">×</button></div>
+    <div class="valley">
+      <button id="landscape-toggle" aria-pressed="false">
+        <span><strong>Pine valley</strong><span id="valley-sounds">Wind, water and birds</span></span>
+        <span class="valley-switch" aria-hidden="true"><span>Off</span><span>On</span></span>
+      </button>
+      <div class="sound-status" role="status" data-loading="Tuning in…" data-error="Sound is unavailable. Please try again."></div>
+      <div class="sound-level">
+    <label for="ambience-level">Ambience</label>
+    <input type="range" id="ambience-level" value="30" min="0" max="100" step="1">
+    <span aria-hidden="true">30%</span>
+  </div>
+      <div class="sound-level">
+    <label for="effects-level">Effects</label>
+    <input type="range" id="effects-level" value="35" min="0" max="100" step="1">
+    <span aria-hidden="true">35%</span>
+  </div>
+      
+    </div>
+    
+  </div>
+</header>
+<main id="main"><article id="all-publications" data-overview>
+    <div class="intro"><div class="lead">
+      <div class="kicker">Research overview <i></i> Alzheimer’s disease</div>
+      <h1>How MHADFormer reads brain MRI for Alzheimer’s research</h1>
+      <a class="byline" href="../../#about">Dr. Francis Jesmar P. Montalbo</a>
+      <p class="question">Can a small model see both fine detail and wider patterns in a brain MRI?</p>
+      <div class="actions"><a class="action solid" href="https://doi.org/10.1016/j.asoc.2026.114624">Read the paper <span aria-hidden="true">↗</span></a>
+        <a class="action " href="https://github.com/francismontalbo/mhadformer">View code <span aria-hidden="true">↗</span></a>
+        <a class="action" href="#method">How it works ↓</a>
+      </div>
+    </div>
+    <figure class="paper">
+      <div class="print" data-print="mhadformer"><img src="../../art/papers/mhadformer.webp" width="600" height="400" fetchpriority="high" alt="A physician compares brain images beside a wooden ring scanner."></div>
+      <figcaption>AI-generated Edo-style illustration <button type="button" data-motion hidden></button></figcaption>
+    </figure></div>
+    <div class="reading" id="method"><div>
+      <section><h2>The approach</h2><p>MHADFormer combines local image features with attention across distant regions. A mixer brings those views together to classify scans from the OASIS and ADNI datasets.</p></section>
+      <section><h2>What the study shows</h2><p>The model used 1.11 million parameters and 0.27 billion floating-point operations. The paper also tests a harder distinction between stable and progressive mild cognitive impairment.</p></section>
+    </div>
+    <aside>
+      <div class="kicker">Original publication · 2026</div>
+      <h2><a href="https://doi.org/10.1016/j.asoc.2026.114624">MHADFormer: A Cost-Efficient Multiscale Hybrid Transformer Mixer Model for Automating Alzheimer’s Disease Diagnosis from MRI Scans ↗</a></h2>
+      <p>FJP Montalbo</p>
+      <p><cite>Applied Soft Computing</cite></p>
+      <a class="doi" href="https://doi.org/10.1016/j.asoc.2026.114624">DOI 10.1016/j.asoc.2026.114624</a>
+      
+      <a class="source" href="https://www.sciencedirect.com/science/article/abs/pii/S1568494626000724">Study details ↗</a>
+      <a class="source" href="../../?read=mhadformer#works">Open Quick Read ↗</a>
+    </aside></div>
+  </article>
+  <div class="after">
+    <a href="../tumbrain/" class="next"><img src="../../art/papers/tumbrain-300.webp" loading="lazy" width="300" height="200" alt="">
+      <div><div class="kicker">Read next</div><strong>How TUMbRAIN tells brain tumor types apart on MRI ↗</strong></div></a>
+    <a class="invite" href="../../collaborate/"><div class="kicker">Work with me</div><strong>Plan a study, software project or workshop ↗</strong></a>
+  </div></main>
+<footer><a href="../../#about">Dr. Francis Jesmar P. Montalbo</a><a href="../../#contact">Get in touch ↗</a></footer>
+</body></html>

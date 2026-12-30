@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 16">
+  <!-- Gold thread over dark silk. Each row starts half a shell farther on. -->
+  <defs>
+    <linearGradient id="brocade">
+      <stop stop-color="#160f0c"/><stop offset=".14" stop-color="#774728"/>
+      <stop offset=".35" stop-color="#44271b"/><stop offset=".75" stop-color="#30180e"/>
+      <stop offset=".92" stop-color="#693921"/><stop offset="1" stop-color="#221208"/>
+    </linearGradient>
+    <path id="fan" fill="url(#brocade)" stroke="#ebb974" stroke-width=".5" d="M-6 0a6 6 0 0 1 12 0m-10 0a4 4 0 0 1 8 0m-6 0a2 2 0 0 1 4 0"/>
+  </defs>
+  <rect width="10" height="16" fill="url(#brocade)"/>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink" opacity=".69">
+    <use xlink:href="#fan" x="5"/><use xlink:href="#fan" y="4"/><use xlink:href="#fan" x="10" y="4"/>
+    <use xlink:href="#fan" x="5" y="8"/><use xlink:href="#fan" y="12"/><use xlink:href="#fan" x="10" y="12"/>
+    <use xlink:href="#fan" x="5" y="16"/><use xlink:href="#fan" y="20"/><use xlink:href="#fan" x="10" y="20"/>
+  </g>
+  <path stroke="#e5ab50" stroke-width=".7" d="M.8 0v16M9.2 0v16"/>
+</svg>

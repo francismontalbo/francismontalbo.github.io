@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <!-- Width follows the sheet. Both turned ends keep their dimensions. -->
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#4b270e"/><stop offset=".09" stop-color="#c48228"/>
+      <stop offset=".2" stop-color="#fff2ba"/><stop offset=".28" stop-color="#f5be53"/>
+      <stop offset=".5" stop-color="#9a5415"/><stop offset=".71" stop-color="#492406"/>
+      <stop offset=".84" stop-color="#be8437"/><stop offset=".9" stop-color="#f6c46c"/>
+      <stop offset="1" stop-color="#492106"/>
+    </linearGradient>
+    <linearGradient id="urushi" x2="0" y2="1">
+      <stop stop-color="#221c14"/><stop offset=".2" stop-color="#694331"/>
+      <stop offset=".26" stop-color="#b38b68"/><stop offset=".34" stop-color="#52261a"/>
+      <stop offset=".54" stop-color="#2a120c"/><stop offset=".78" stop-color="#100c09"/>
+      <stop offset=".93" stop-color="#523223"/><stop offset="1" stop-color="#170c07"/>
+    </linearGradient>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#4c3118"/><stop offset=".045" stop-color="#977451"/>
+      <stop offset=".13" stop-color="#e2c796"/><stop offset=".29" stop-color="#ffefc2"/>
+      <stop offset=".42" stop-color="#f4dfb6"/><stop offset=".61" stop-color="#d1b581"/>
+      <stop offset=".81" stop-color="#8a5c32"/><stop offset=".94" stop-color="#53351e"/>
+      <stop offset=".975" stop-color="#9c7643"/><stop offset="1" stop-color="#271508"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#2c120a" stop-opacity=".48"/><stop offset=".07" stop-color="#af7132" stop-opacity=".12"/>
+      <stop offset=".37" stop-color="#fff7ec" stop-opacity=".3"/><stop offset=".77" stop-color="#fff1d6" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#42220b" stop-opacity=".49"/>
+    </linearGradient>
+    <pattern id="threads" patternUnits="userSpaceOnUse" width="73" height="11">
+      <path stroke="#6d4520" stroke-opacity=".21" stroke-width=".55" d="M0 4h13m11 .1h38M7 9.5l9-.3m19-8h17m-7 8h22"/>
+      <path stroke="#fff" stroke-opacity=".29" stroke-width=".7" d="M0 6.6h31m12 .2h13m5-5.2h12M15 2l14 1"/>
+    </pattern>
+    <mask id="body" x="0" y="0" width="100%" height="100%" maskUnits="userSpaceOnUse">
+      <rect width="100%" height="100%" fill="white"/>
+      <rect width="16" height="100%"/><rect x="100%" transform="translate(-16)" width="16" height="100%"/>
+    </mask>
+    <g id="end">
+      <svg width="42" height="100%" viewBox="0 0 42 28" preserveAspectRatio="none">
+        <rect x=".25" y="4" width="21" height="20" rx="3" fill="url(#urushi)"/>
+        <rect x="1.5" y="3.8" width="3.1" height="20.4" rx="1" fill="url(#brass)"/>
+        <rect x="6" y="4" width=".75" height="20" fill="url(#brass)"/>
+        <rect x="10" y="3.5" width="2.3" height="21" rx=".75" fill="url(#brass)"/>
+        <rect x="13" y="2" width="2" height="24" rx=".8" fill="url(#brass)"/>
+        <rect x="15" y=".3" width="9" height="27.4" rx="1" fill="url(#urushi)"/>
+        <rect x="15.8" width="2.3" height="28" rx=".8" fill="url(#brass)"/>
+        <path fill="none" stroke="url(#brass)" stroke-width="1" d="M20 1v26M23 1v26M26 1v26"/>
+        <path fill="none" stroke="#502311" stroke-width="1" d="M24 .5v27"/>
+        <path fill="none" stroke="#fff" opacity=".52" stroke-width=".8" d="M1 9h3M6 9h3.5M14 8h10"/>
+      </svg>
+    </g>
+  </defs>
+  <g mask="url(#body)">
+    <rect width="100%" height="100%" fill="url(#paper)"/>
+    <rect width="100%" height="100%" fill="url(#threads)"/>
+    <rect width="100%" height="100%" fill="url(#shade)"/>
+  </g>
+  <use xlink:href="#end"/>
+  <use xlink:href="#end" transform="scale(-1 1)" x="-100%"/>
+</svg>

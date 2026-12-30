@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 480">
+  <!-- A cherry bough behind the washi. The shadow is softened once, as
+       part of this static drawing. Only its container moves in the page. -->
+  <defs>
+    <path id="petal" d="M0-3C-11-8-23-32-8-39L0-32 7-40C22-35 15-13 0-3Z"/>
+    <g id="flower">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <circle r="8"/>
+    </g>
+    <path id="leaf" fill-rule="evenodd" d="M-1 1L-3-12Q-22-14-23-35L-20-32-23-49-18-46-18-62-14-59-11-75-8-71 1-99 7-75 10-79 13-63 17-65 17-53 21-57 19-42 23-45Q24-19 2-12L1 1ZM-3-15 0-81 2-19Z"/>
+    <g id="sprig">
+      <path d="M-2 0Q-6-27 2-49L3-45 1-17Q13-39 34-36Q9-30 1 1ZM-4-12Q-22-30-35-28Q-18-27-2-6Z"/>
+      <use href="#flower" transform="translate(3 -54) rotate(18) scale(.83)"/>
+      <use href="#flower" transform="translate(43 -32) rotate(-8) scale(.69 .57)"/>
+      <use href="#flower" transform="translate(-42 -28) rotate(37) scale(.79 .69)"/>
+    </g>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.3"/></filter>
+  </defs>
+  <g fill="#482225" filter="url(#soft)">
+    <path d="M-15 55Q30 95 81 96L102 105 140 107Q180 134 252 122L266 126 349 102Q306 124 261 131L236 129Q171 142 135 117L91 115 68 108Q33 111-15 83Z"/>
+    <path d="M77 102Q112 81 131 41L142 33Q127 83 85 106M186 127Q234 95 277 104Q225 104 199 130M232 128Q244 168 298 191Q239 173 226 129"/>
+    <path d="M-18 71Q35 100 59 170L68 176 77 210 138 267Q158 308 203 349Q152 316 131 270L71 223 67 218 56 183Q22 103-20 108Z"/>
+    <path d="M68 212Q71 237 53 277L49 301 0 361Q38 305 45 292L47 274 61 230 60 200M104 244Q149 251 197 231Q161 256 110 251"/>
+    <use href="#leaf" transform="translate(74 102) rotate(-25) scale(1.24)"/>
+    <use href="#sprig" transform="translate(111 78) rotate(51) scale(.89)"/>
+    <use href="#leaf" transform="translate(123 112) rotate(154) scale(.91)"/>
+    <use href="#leaf" transform="translate(196 127) rotate(43)"/>
+    <use href="#sprig" transform="translate(233 142) rotate(147) scale(.94)"/>
+    <use href="#leaf" transform="translate(270 125) rotate(116) scale(.84)"/>
+    <use href="#sprig" transform="translate(326 110) rotate(61) scale(.8)"/>
+    <use href="#leaf" transform="translate(49 152) rotate(-129) scale(.76)"/>
+    <use href="#sprig" transform="translate(68 203) rotate(145) scale(1.04)"/>
+    <use href="#leaf" transform="translate(49 282) rotate(-58) scale(1.08)"/>
+    <use href="#leaf" transform="translate(51 281) rotate(156) scale(1.2)"/>
+    <use href="#sprig" transform="translate(56 271) rotate(197) scale(.83)"/>
+    <use href="#leaf" transform="translate(148 294) rotate(83)"/>
+    <use href="#sprig" transform="translate(179 327) rotate(151) scale(1.07)"/>
+    <use href="#petal" transform="translate(103 417) rotate(-21) scale(.77)"/>
+    <use href="#petal" transform="translate(263 266) rotate(43) scale(.58)"/>
+  </g>
+</svg>
