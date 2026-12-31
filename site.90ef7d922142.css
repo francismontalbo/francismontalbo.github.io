@@ -4486,7 +4486,7 @@ html:not(.still) .atlas-open .at-needle{transition:transform .89s cubic-bezier(.
 .at-caption{border-top:1px solid var(--fine);padding:10px 16px;min-height:44px;letter-spacing:.025em;text-transform:none;font-size:12px;color:var(--cream);position:relative;background:#102625}
 .at-caption>span:first-child:before{content:"";display:inline-block;background:#cc4224;width:8px;height:8px;transform:rotate(45deg);border:1px solid #efc17b;margin-right:10px}
 .at-caption [data-zoom-label]{color:var(--gold);white-space:nowrap}
-.at-rail{padding:22px;display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--fine);background:linear-gradient(152deg,#03131299,#162b29a1)}
+.at-rail{padding:22px;display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--fine);background:#0d2222}
 .at-numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--fine)}
 .at-numbers>div+div{border-left:1px solid var(--fine);padding-left:20px}
 .at-numbers strong{margin-bottom:4px;font-size:clamp(24px,2.65vw,34px)}
@@ -4495,7 +4495,7 @@ html:not(.still) .atlas-open .at-needle{transition:transform .89s cubic-bezier(.
 .at-rank span{color:var(--muted);font-size:10px;letter-spacing:.02em}
 .at-countries{max-height:185px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#997340 transparent}
 .at-countries button{width:100%;display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center;position:relative;min-height:54px;color:var(--cream);text-align:left;font-size:13px;padding:6px 4px 9px}
-.at-countries button:after{content:"";position:absolute;bottom:3px;inset-inline:0;height:2px;background:linear-gradient(to right,var(--gold) var(--share),var(--fine) var(--share))}
+.at-countries button:after{content:"";position:absolute;bottom:3px;left:0;height:2px;width:var(--share);background:var(--gold)}
 .at-countries b{font:500 12px/24px var(--mono);background:#213532;border:1px solid var(--fine);color:var(--gold);text-align:center}
 .at-countries button[aria-pressed=true] b{background:#a93420;color:var(--cream)}
 .at-countries button:hover{background:#ebc07b13}
@@ -4508,17 +4508,18 @@ html:not(.still) .atlas-open .at-needle{transition:transform .89s cubic-bezier(.
 .at-bars button{position:relative;flex:1;min-width:27px;height:55px;display:grid;align-items:end;background:#f5d69509;border-bottom:1px solid var(--fine)}
 .at-bars button:after{content:attr(data-tick);position:absolute;top:calc(100% + 3px);left:0;right:0;font:400 10px/14px var(--mono);color:var(--muted)}
 .at-bars button[aria-pressed=true]:after{color:#ff926c}
-.at-bars button:before{content:"";width:min(24px,74%);height:var(--height);margin:auto auto 0;background:linear-gradient(#f6d99a,#926d37)}
+.at-bars button:before{content:"";width:min(24px,74%);height:var(--height);margin:auto auto 0;background:#d4b476;border-top:1px solid #ffe3ad}
 .at-bars button:is(:hover,[aria-pressed=true]):before{background:#ed7045}
 .at-bars button[data-empty]:before{height:1px;background:#b99e6b}
 .at-bars button:disabled{background:repeating-linear-gradient(135deg,transparent 0 3px,#ffffff16 3px 4px)}
 .at-bars button:disabled:before{display:none}
+.at-bars button[data-empty]:before{border:0}
 .at-source{align-items:baseline;padding-top:16px;flex-wrap:wrap;gap:8px}
 .at-source summary{font-size:12px;text-decoration:underline;text-underline-offset:4px;color:var(--gold);cursor:pointer;padding-block:5px}
 .at-source details[open]{flex-basis:100%}
 .at-source p{font:400 13px/1.55 Inter,sans-serif;color:var(--muted);max-width:90ch;margin-top:9px}
 .at-source a{color:var(--gold);text-decoration:underline}
-html:not(.still) .at-ease .at-earth{transition:transform .59s var(--ease)}
+html:not(.still) .at-ease .at-sheet{transition:transform .59s var(--ease)}
 html:not(.still) .at-ease :is(.at-pins i,.at-place){transition:top .59s var(--ease),left .59s var(--ease)}
 html:not(.still) .at-pins .at-current:after{animation:at-ripple 2.8s ease-out infinite}
 html:not(.still) #visitor-atlas[open]{animation:at-rise .39s var(--ease)}
@@ -4572,6 +4573,25 @@ html:not(.still) #visitor-atlas[open]{animation:at-rise .39s var(--ease)}
   .at-numbers>div{gap:6px;letter-spacing:.01em}
   .at-period button{padding-inline:10px}
 }
+/* While the atlas is open, preserve the page's scroll geometry but take
+   the full-bleed textures and moving portrait out of the paint pass. */
+html.atlas-view body>:not(#visitor-atlas){visibility:hidden!important}
+html.atlas-view body::before,html.atlas-view body::after{display:none!important}
+html.atlas-view body{background:#091615}
+html.atlas-view #visitor-atlas{box-shadow:none;background:#c8a366}
+html.atlas-view #visitor-atlas::backdrop{display:none}
+html.atlas-view .at-cover{background:#112624}
+.at-chart{contain:paint}
+.at-sheet{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:#143030;contain:strict}
+.at-sheet canvas{display:none;width:100%;height:100%}
+.at-sheet.at-ready canvas{display:block}
+.at-sheet.at-ready .at-earth{display:none}
+/* The engraved rings and highlights are rendered in the plate itself. */
+.at-sheet.at-ready+.at-pins i,.at-sheet.at-ready~.at-place{box-shadow:none}
+.at-sheet.at-ready+.at-pins i{outline:1px solid #532408}
+.at-sheet.at-ready+.at-pins i.at-current{outline:2px solid #6a341a}
+.at-sheet.at-ready+.at-pins i.at-current:after{border-color:#ffe8a8}
+.at-sheet.at-ready~.at-place{background:#0a201e}
 
 /* air.css */
 body:has(>.air){isolation:isolate}

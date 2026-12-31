@@ -28,7 +28,7 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.1a820b7bd09d.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.90ef7d922142.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -436,7 +436,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.1a820b7bd09d.css"></noscript>
+<noscript><link rel="stylesheet" href="site.90ef7d922142.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -1962,7 +1962,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.1a820b7bd09d.css">
+<link rel="stylesheet" href="site.90ef7d922142.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -4231,7 +4231,10 @@ function paintGoldLeaf(stage){
       <section class="at-scene" aria-label="World map">
         <div class="at-viewport" tabindex="0" aria-label="Map. Use plus or minus to zoom, arrow keys to pan and Home to reset." role="group">
           <div class="at-chart" role="group" aria-label="Visitor locations by country">
-            <img class="at-earth" data-map="art/atlas-world.svg?v=1" alt="" draggable="false" width="960" height="516">
+            <div class="at-sheet" aria-hidden="true">
+              <img class="at-earth" data-map="art/atlas-world.svg?v=2" alt="" draggable="false" width="960" height="516">
+              <canvas class="at-sea" data-tide="./art/atlas-tide.svg?v=1" width="1" height="1"></canvas>
+            </div>
             <div class="at-pins" aria-hidden="true"></div>
             <span class="at-place" hidden></span>
           </div>
@@ -4266,7 +4269,7 @@ function paintGoldLeaf(stage){
       <span data-updated role="status"></span>
       <details><summary>About these numbers</summary>
         <p>The total covers all pages, starting at the gate. When storage is available, this browser saves the last visit time and count to group page views less than 30 minutes apart. Counts are approximate and can include repeat visitors.</p>
-        <p>Visitor Badge receives the site address and a network address, and publishes aggregate statistics such as countries and browsers. Country estimates can reflect VPNs and mobile networks. A pin represents a country or territory, never a person's location. Percentages use the selected period’s visits. Visits without a country remain in the totals. Missing reports are excluded. The map refreshes separately from the counter, so the latest visits can take time to appear.</p>
+        <p>Visitor Badge receives the site address and a network address, and publishes aggregate statistics such as countries and browsers. Country estimates can reflect VPNs and mobile networks. A pin represents a country or territory, never a person's location. Gold arcs connect the Philippines to the countries in the selected report. They do not trace anyone’s journey. Percentages use the selected period’s visits. Visits without a country remain in the totals. Missing reports are excluded. The map refreshes separately from the counter, so the latest visits can take time to appear.</p>
         <p><a href="https://visitorbadge.io/status?path=https%3A%2F%2Ffrancismontalbo.github.io%2F" target="_blank" rel="noreferrer">Visitor Badge report</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth geography</a></p>
       </details>
     </div>
@@ -4456,5 +4459,5 @@ function paintGoldLeaf(stage){
 <script defer src="hints.js?v=c359396f23e2"></script>
 <script defer src="air.js?v=903e2faadd36"></script>
 <script defer src="hanabi.js?v=011670394648"></script>
-<script defer src="atlas.js?v=59d6c3016263"></script>
+<script defer src="atlas.js?v=77cbcb144afc" data-voyage="./atlas-voyage.js?v=ac6fbd5404e5"></script>
 </body></html>

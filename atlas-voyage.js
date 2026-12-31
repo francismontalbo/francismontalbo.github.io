@@ -1,0 +1,403 @@
+// The coastlines, routes, ship and their parent camera use plate coordinates.
+// Cache the engraving, route geometry and water texture when the report changes.
+const W=960,H=516,TAU=2*Math.PI
+const {sin,cos,abs,min,max,atan2,hypot}=Math
+const clamp=(v,a=0,b=1)=>max(a,min(b,v))
+const round=n=>Math.round(100*n)/100
+
+// Elevate a route above the sheet with a quadratic arc. Short intra-Asian
+// connections also need a bend, including due north and south of home.
+export function routesFor(home,regions){
+  const [a,b]=home
+  return regions.filter(r=>r.code!=='PH').map(({code,u,v})=>{
+    const x=round(u*W),y=round(v*H),dx=x-a,dy=y-b
+    const length=hypot(dx,dy)
+    const bend=min(216,.36*length+8)
+    const cx=clamp((a+x)/2+dy*.22,15,W-15)
+    const cy=max(-min(b,y)*.36,(b+y)/2-bend*.98*abs(dx)/max(length,1))
+    const point=t=>{
+      const k=1-t
+      return [k*k*a+2*t*k*cx+t*t*x,k*k*b+2*t*k*cy+t*t*y]
+    }
+    return {code,length,cx,cy,x,y,point}
+  })
+}
+
+
+// The hull turns in depth at both ends of a clear channel below the Cape.
+// Positive Z is towards the viewer. Calculate the tangent from the same
+// parametric course that places the waterline, including during a turn.
+export function passage(time){
+  const t=time*.272-.135
+  const x=493+88*sin(t)
+  const west=clamp((480-x)/75)
+  const y=447-4.6*cos(t)-43*west*west
+  const yaw=atan2(4.6*sin(t)+86*west*88/75*cos(t),.18*88*cos(t))
+  return {x,y,yaw}
+}
+
+const brass='#f1c276',ivory='#fff2c2',ink='#1c1511',red='#b63415'
+function ship(c){
+  c.lineJoin='round';c.lineCap='round'
+  function shape(pts,fill,stroke,width=.8){
+    c.beginPath()
+    c.moveTo(...pts[0])
+    for(let i=1;i<pts.length;i++)c.lineTo(...pts[i])
+    if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+    if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+  }
+  function line(a,b,col=brass,width=.8){
+    c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=width;c.stroke()
+  }
+  function oval(x,y,rx,ry,color){
+    c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fillStyle=color;c.fill()
+  }
+  // Stations are length, beam and height of the sheer at the rail.
+  const stations=[[-43,5,16],[-32,10,12],[-15,12,10],[11,11,10],[30,8,13],[46,.15,19]]
+  const vertical=c.createLinearGradient(0,-59,0,-13)
+  ;['#f2bd67','#fff9dd','#f8da94','#b77937'].forEach((v,i)=>vertical.addColorStop(i/3,v))
+  function water(t,dx,dz,front){
+    if(!front){
+      oval(0,1,14+25*abs(dx),3+6*abs(dz),'#03191cc9')
+      // An intermittent broken reflection. Wave phase is continuous
+      // between the hull, reflected sail, and the two wake arms.
+      for(let i=0;i<12;i++){
+        const wave=sin(i*2-t*3)
+        const span=(23-i*1.56)*(.5+.5*abs(dx))
+        const x=wave*4-2*dx,y=4+i*1.65+wave*.5
+        line([x-span,y],[x+span,y],i%3?'#e5ae594c':'#fbdc875a',.45+.4*(1+wave))
+      }
+    }
+    for(const side of [-1,1]){
+      if((side*dx>0)!==front)continue
+      for(let k=0;k<18;k++){
+        const life=(t*.39+k/18)%1,a=22-104*life
+        const beam=side*(7+13*life+sin(k*5+t*2))
+        const x=a*dx-beam*dz,y=.168*(a*dz+beam*dx)+.7*sin(life*28-t*3)
+        const span=(1-life)*(3+2*cos(k*3))
+        c.globalAlpha=(1-life)*.86
+        line([x,y],[x-span*dx-1,y-span*dz*.18],k%3?ivory:'#8ccebd',.9)
+      }
+    }
+    c.globalAlpha=1
+  }
+  return time=>{
+    const {x,y,yaw}=passage(time),dx=cos(yaw),dz=sin(yaw)
+    const pitch=.036*sin(time*2.35)+.013*sin(time*3.58)
+    const heel=.066*sin(time*1.86+.5)+.045*sin(yaw*2)
+    const lift=1.22*sin(time*2.35-1.25)+.49*sin(time*4.1)
+    const cp=cos(pitch),sp=sin(pitch),cr=cos(heel),sr=sin(heel)
+    const point=(a,h=0,b=0)=>{
+      const depth=b*cr+h*sr,height=h*cr-b*sr
+      const len=a*cp-height*sp,z=dz*len+dx*depth
+      const k=435/(435-z)
+      return [k*(dx*len-dz*depth),lift+k*(z*.18-(a*sp+height*cp)*.984)]
+    }
+    c.save()
+    c.translate(x,y)
+    c.lineCap='round';c.lineJoin='round'
+    water(time,dx,dz,false)
+    const near=dx>=0?1:-1
+    const ribs=stations.map(([a,b,h])=>{
+      const side=s=>[point(a,h,b*s),point(a*.94,h*.67,b*s),point(a*.84,h*.22,b*s*.9),point(a*.78,0,b*s*.74)]
+      return [side(near),side(-near)]
+    })
+    // Deck, transom and lapstrake planking. The closest rail occludes
+    // the farther deck as the helmsman turns through the viewer's axis.
+    const deck=ribs.map(r=>r[0][0]).concat(ribs.map(r=>r[1][0]).reverse())
+    shape(deck,'#794426',brass,1.4)
+    const face=(a,b,tone)=>{
+      shape([a[0],b[0],b[1],a[1]],tone,brass,.92)
+      shape([a[1],b[1],b[2],a[2]],'#291a17','#cb8b44',.75)
+      shape([a[2],b[2],b[3],a[3]],'#a74822','#ffcd78',.64)
+    }
+    if(dz<0)face(...ribs[0],'#97371a')
+    for(let i=1;i<ribs.length;i++){
+      const k=dz<0?ribs.length-i:i
+      face(ribs[k-1][0],ribs[k][0],k%2?'#763419':'#914222')
+    }
+    line(point(-34,13,near*9),point(-39,20,near*10),brass,1.6)
+    line(point(-39,20,near*10),point(-20,17,near*11),ivory,1.4)
+    for(let a=-30;a<=26;a+=6){
+      const b=near*(11.7-.003*a*a)
+      const [x1,y1]=point(a,7.7+.003*a*a,b)
+      oval(x1,y1,.77,.7,ivory)
+    }
+    line(point(31,14),point(49,23),brass,1.6)
+    const mast=point(-3,62)
+    line(point(-3,10),mast,ink,2.8);line(point(-3,10),mast,brass,1.34)
+    line(mast,point(47,22),ivory,.72);line(mast,point(-38,19),brass,.78)
+    // Ten sewn panels share a curved, wind-loaded surface. The vermilion
+    // sun is evaluated on the same surface, even when seen edge-on.
+    const trim=.55+.12*sin(.95*time)
+    const ca=cos(trim),sa=sin(trim),wind=1+.18*sin(2.3*time)+.08*sin(4.3*time)
+    const cloth=(s,v)=>{
+      const u=s*21.7
+      const belly=(7.4+2.8*(1-s*s))*sin(Math.PI*v)*wind
+      return point(-2+u*ca+belly*sa,55-v*(38-2.2*s*s)+s*.8,u*sa-belly*ca)
+    }
+    line(cloth(-1.16,0),cloth(1.16,0),'#754318',2.9)
+    line(cloth(-1.16,0),cloth(1.16,0),ivory,1.25)
+    for(const side of [-1,1])line(cloth(side,0),point(side*31,12,near*9),brass,.73)
+    let edge
+    const view=cos(trim+yaw)
+    for(let i=0;i<=10;i++){
+      const s=(view<0?-1:1)*(i/5-1)
+      const next=[]
+      for(let j=0;j<=5;j++)next.push(cloth(s,j/5))
+      if(i){
+        const quad=edge.concat(next.slice().reverse())
+        shape(quad,vertical,'#945221',.58)
+        c.globalAlpha=.04+.24*(.5+.5*sin(yaw*2+i*.54+time*.6))
+        shape(quad,i%2?ink:'#fff9df')
+        c.globalAlpha=1
+      }
+      edge=next
+    }
+    const sun=[]
+    for(let i=0;i<18;i++)sun.push(cloth(.36*cos(i*TAU/18),.5+.207*sin(i*TAU/18)))
+    shape(sun,red,'#952811',.45)
+    for(const v of [.08,.91])line(cloth(-1,v),cloth(1,v),'#91421e',.62)
+    // Narrow crest pennant. Its free end lags behind the gust.
+    const flag=[]
+    for(let i=0;i<=9;i++){
+      const u=i/9
+      flag.push(point(-3-u*21,62+2.1*u*sin(time*5-u*6),2*u*cos(time*4-u*3)))
+    }
+    shape(flag.concat(flag.map(([a,b],i)=>[a,b+4-.12*i]).reverse()),'#d03a1e','#f2b95f',.65)
+    water(time,dx,dz,true)
+    // Draw the last flecks of reflected light at the moving bow.
+    for(let i=0;i<6;i++){
+      const age=(time*1.27+i/6)%1
+      const p=point(34-age*9,2+age*(1-age)*9,near*(3+age*7))
+      oval(...p,.5+age,.42,ivory)
+    }
+    c.restore()
+  }
+}
+
+// Water, the engraved land and gold sparks are composited in a single pass.
+// This avoids repainting the SVG, patterned paper and shadows on each tick
+// on software-composited WebViews. No external map tiles or 3D runtime.
+function bitmap(w,h){
+  const sheet=document.createElement('canvas')
+  sheet.width=w;sheet.height=h
+  return sheet.getContext('2d')
+}
+function glint(){
+  const p=bitmap(48,48),g=p.createRadialGradient(24,24,0,24,24,24)
+  g.addColorStop(0,'#fffef3')
+  g.addColorStop(.13,'#fff5bc')
+  g.addColorStop(.2,'#ffbd47cc')
+  g.addColorStop(.43,'#fdae33a0')
+  g.addColorStop(1,'#ef971500')
+  p.fillStyle=g;p.fillRect(0,0,48,48)
+  return p.canvas
+}
+function waterPattern(width,height,tile){
+  const span=Math.round(width/22)
+  const layer=bitmap(width+span,height)
+  const wash=layer.createRadialGradient(width*.54,height*.32,0,width*.54,height*.32,width*.65)
+  wash.addColorStop(0,'#224744');wash.addColorStop(.65,'#122e31');wash.addColorStop(1,'#07191e')
+  layer.fillStyle=wash
+  layer.fillRect(0,0,width+span,height)
+  const motif=bitmap(span,Math.round(span/2))
+  motif.drawImage(tile,0,0,span,motif.canvas.height)
+  layer.globalAlpha=.22
+  layer.fillStyle=layer.createPattern(motif.canvas,'repeat')
+  layer.fillRect(0,0,width+span,height)
+  return {image:layer.canvas,span}
+}
+function chartModel(canvas,land,tile,home){
+  const c=canvas.getContext('2d',{alpha:false})
+  if(!c)return
+  const vessel=ship(c),spark=glint()
+  const [hx,hy]=home
+  let sea,ink,px,arcs=[],hasHome,hasVisits
+  const ripples=[[61,187],[308,303],[96,308],[520,80],[634,379],[842,241],[368,144],[726,277],[219,427],[91,76],[542,399],[827,427],[449,322],[929,209],[328,389],[147,255]]
+  function engrave(width,regions,active,zoom=1){
+    // Use the displayed pixel density and a bounded cache for high-DPI
+    // phones. Never expand a backing store to five times viewport size.
+    const native=width*min(devicePixelRatio||1,2.25)
+    const detail=zoom>1?min(native*2,1120):0
+    const w=clamp(Math.round(max(native,detail)),570,1540),h=Math.round(w*H/W)
+    if(!ink||w!==canvas.width){
+      canvas.width=w;canvas.height=h
+      sea=waterPattern(w,h,tile)
+      ink=bitmap(w,h)
+    }
+    px=clamp(W/width,.85,2)/Math.sqrt(zoom)
+    ink.setTransform(1,0,0,1,0,0)
+    ink.clearRect(0,0,w,h)
+    ink.drawImage(land,0,0,w,h)
+    ink.scale(w/W,h/H)
+    hasHome=regions.some(r=>r.code==='PH')
+    hasVisits=regions.length>0
+    arcs=routesFor(home,regions).sort((a,b)=>Number(b.code===active)-Number(a.code===active))
+    const paths=new Path2D()
+    for(const r of arcs){
+      r.line=new Path2D()
+      r.line.moveTo(hx,hy);r.line.quadraticCurveTo(r.cx,r.cy,r.x,r.y)
+      paths.addPath(r.line)
+    }
+    if(arcs.length){
+      ink.globalAlpha=clamp(4/Math.sqrt(arcs.length),.27,1)
+      ink.lineWidth=2.9*px;ink.strokeStyle='#603310b8';ink.stroke(paths)
+      ink.lineWidth=1.27*px;ink.strokeStyle='#ffe18d';ink.stroke(paths)
+      ink.globalAlpha=1
+      if(arcs[0].code===active){
+        ink.lineWidth=1.74*px;ink.strokeStyle='#fffad3';ink.stroke(arcs[0].line)
+      }
+    }
+    if(hasVisits){
+      ink.lineWidth=px
+      ink.strokeStyle='#f9d790e0'
+      ink.beginPath();ink.arc(hx,hy,22*px,0,TAU);ink.stroke()
+      ink.setLineDash([1.3*px,3*px])
+      ink.beginPath();ink.arc(hx,hy,25*px,0,TAU);ink.stroke()
+      ink.setLineDash([])
+      if(!hasHome){
+        ink.save();ink.translate(hx,hy);ink.rotate(.7854)
+        ink.lineWidth=2*px;ink.strokeStyle='#63310f';ink.fillStyle='#ffe3a3'
+        ink.fillRect(-4*px,-4*px,8*px,8*px);ink.strokeRect(-4*px,-4*px,8*px,8*px)
+        ink.restore()
+      }
+    }
+  }
+  function waves(t){
+    // Two phases of wind ripple pass under the coast. Gold on the leading
+    // crest and a soft trough behind it keep the print legible at rest.
+    const offset=t*.105%1
+    c.drawImage(sea.image,(offset-1)*sea.span,0)
+    c.save()
+    c.scale(canvas.width/W,canvas.height/H)
+    c.strokeStyle='#f7dda6';c.lineWidth=1.19*px;c.lineCap='round'
+    for(let i=0;i<ripples.length;i++){
+      const pair=ripples[i],u=(t/(4.9+i%5*.37)+i*.61803)%1
+      const x=pair[0]+u*47-19,y=pair[1]+3.5*sin(u*TAU+i),length=sin(u*Math.PI)*24
+      c.globalAlpha=.58*sin(u*Math.PI)**2
+      c.beginPath()
+      c.moveTo(x-length,y);c.quadraticCurveTo(x-1,y-4,x+length*.42,y+.4)
+      c.moveTo(x+1,y+4);c.quadraticCurveTo(x+length*.5,y+1,x+length,y+4)
+      c.stroke()
+    }
+    c.restore()
+    c.drawImage(ink.canvas,0,0)
+  }
+  function beacon(t){
+    if(!hasVisits)return
+    const a=t*1.2-.86
+    const x=hx+22*px*cos(a),y=hy+22*px*sin(a)
+    c.beginPath()
+    c.arc(hx,hy,22*px,a-1.3,a)
+    c.strokeStyle='#fff4ba';c.lineWidth=1.6*px;c.stroke()
+    c.drawImage(spark,x-10*px,y-10*px,20*px,20*px)
+    // All connections remain engraved. On busy days move at most ten
+    // lights and let them take turns travelling the less active routes.
+    const lanes=min(arcs.length,10)
+    for(let i=0;i<lanes;i++){
+      const time=t/(3.55+.23*(i%5))+.382*i
+      const count=Math.ceil((arcs.length-i)/lanes)
+      const r=arcs[i+lanes*(Math.floor(time)%count)]
+      const u=time%1
+      const [x,y]=r.point(u)
+      const distance=min(.25,58/max(1,r.length))
+      const fade=clamp(8*min(u,1-u))
+      let start=[x,y]
+      for(let j=1;j<=5;j++){
+        const next=r.point(max(0,u-distance*j/5))
+        c.globalAlpha=fade*(1-j*.16)
+        c.beginPath();c.moveTo(...start);c.lineTo(...next)
+        c.lineWidth=(3.9-j*.61)*px;c.strokeStyle='#ffce52';c.stroke()
+        start=next
+      }
+      c.globalAlpha=fade
+      c.drawImage(spark,x-13*px,y-13*px,26*px,26*px)
+      c.globalAlpha=1
+    }
+  }
+  function draw(time){
+    c.setTransform(1,0,0,1,0,0)
+    waves(time)
+    c.scale(canvas.width/W,canvas.height/H)
+    vessel(time)
+    beacon(time)
+  }
+  return {engrave,draw}
+}
+export async function mount(dialog,sheet,home){
+  const chart=sheet.parentElement,canvas=sheet.querySelector('canvas'),land=sheet.querySelector('img')
+  const tile=new Image()
+  tile.src=canvas.dataset.tide
+  await Promise.all([tile.decode(),land.decode()])
+  let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0,zoom=1
+  function tick(now){
+    id=requestAnimationFrame(tick)
+    // Limit redundant renders on high refresh monitors. Account for time
+    // rather than frames, discarding pauses from hidden browser tabs.
+    if(now-last<10)return
+    elapsed+=min(.08,(now-last)/1000)
+    last=now
+    model.draw(elapsed)
+  }
+  function redraw(){
+    if(!groups||!dialog.open)return
+    width=chart.clientWidth
+    if(!width)return
+    model.engrave(width,groups,active,zoom)
+    model.draw(elapsed)
+    sheet.classList.add('at-ready')
+  }
+  function sync(){
+    const run=dialog.open&&seen&&!document.hidden&&!document.documentElement.classList.contains('still')
+    if(playing===run)return
+    playing=run
+    cancelAnimationFrame(id)
+    if(run){last=performance.now();id=requestAnimationFrame(tick)}
+  }
+  // Firefox can report a zero intersection for a visible modal opened
+  // far down a page. Only the dialog scrolls, so check its own clip on
+  // scroll and resize. The animation loop never needs a layout read.
+  function visibility(){
+    const frame=dialog.getBoundingClientRect(),map=chart.getBoundingClientRect()
+    seen=map.bottom>frame.top&&map.top<frame.bottom&&map.width>0
+    sync()
+  }
+  const changed=new MutationObserver(sync)
+  function measure(){
+    if(width!==chart.clientWidth)redraw()
+    visibility()
+  }
+  const resize=window.ResizeObserver?new ResizeObserver(measure):null
+  function show(regions,code,scale){
+    if(!groups){
+      model=chartModel(canvas,land,tile,home)
+      if(!model)return
+      document.addEventListener('visibilitychange',sync)
+      window.addEventListener('resize',measure)
+      changed.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
+      dialog.addEventListener('scroll',visibility,{passive:true})
+      resize?.observe(chart);resize?.observe(dialog)
+    }
+    groups=regions;active=code;zoom=scale
+    redraw()
+    visibility()
+  }
+  function stop(){
+    document.removeEventListener('visibilitychange',sync)
+    window.removeEventListener('resize',measure)
+    changed.disconnect()
+    dialog.removeEventListener('scroll',visibility)
+    resize?.disconnect()
+    cancelAnimationFrame(id)
+    playing=false;seen=true;groups=model=null;width=0;zoom=1
+    sheet.classList.remove('at-ready')
+    canvas.width=canvas.height=1
+  }
+  function focus(code,scale){
+    if(active===code&&zoom===scale)return
+    active=code;zoom=scale
+    redraw()
+  }
+  return {show,stop,focus}
+}

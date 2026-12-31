@@ -80,6 +80,15 @@
   afterGate()
 
   const area=get('.at-viewport'),chart=get('.at-chart'),earth=get('.at-earth')
+  const sheet=get('.at-sheet'),voyageFile=document.currentScript.dataset.voyage
+  let voyage,loading
+  function embark(){
+    if(voyage||loading)return
+    loading=import(voyageFile).then(async({mount})=>{
+      voyage=await mount(dialog,sheet,ports.PH)
+      if(dialog.open)voyage.show(regions,selected,z)
+    }).catch(error=>{loading=null;console.warn('Atlas motion unavailable',error)})
+  }
   const pins=get('.at-pins'),place=get('.at-place'),rows=get('.at-countries')
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
   const make=(tag,content='')=>{
@@ -94,7 +103,8 @@
     x=clamp(dx,-limit,limit);y=clamp(dy,-limit,limit)
     chart.classList.toggle('at-ease',animate)
     area.classList.toggle('at-panned',z>1)
-    earth.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'
+    voyage?.focus(selected,z)
+    sheet.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'
     place.hidden=true
     for(const r of regions){
       const u=.5+(r.u-.5)*z+x,v=.5+(r.v-.5)*z+y
@@ -206,6 +216,7 @@
     if(mapped<hits)rows.append(make('p',fmt(hits-mapped)+' without a listed country'))
     if(!hits)rows.append(make('p','No visits reported in this period.'))
     reset()
+    voyage?.show(regions,selected,z)
     const bars=get('.at-bars')
     bars.replaceChildren()
     const peak=Math.max(1,...days.map(d=>d.hits))
@@ -241,14 +252,22 @@
     if(!earth.hasAttribute('src'))earth.src=earth.dataset.map
     reportDay=''
     period=7
+    dialog.showModal()
+    document.documentElement.classList.add('atlas-view')
     render()
     sourceTime(navigator.onLine===false)
-    dialog.showModal()
+    embark()
     get('.at-bars').scrollLeft=get('.at-bars').scrollWidth
     dialog.scrollTop=0
     refresh()
   })
   get('.at-exit').onclick=()=>dialog.close()
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
-  dialog.addEventListener('close',()=>{drag=null;opener?.focus({preventScroll:true})})
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return
+    document.documentElement.classList.remove('atlas-view')
+    voyage?.stop()
+    drag=null
+    opener?.focus({preventScroll:true})
+  })
 })()
