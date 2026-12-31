@@ -26,6 +26,7 @@
     if(!counter||!positive(total))return
     counter.querySelector('strong').textContent=total.toLocaleString('en-US')
     counter.hidden=false
+    if(window.CustomEvent)window.dispatchEvent(new CustomEvent('atlas-count',{detail:total}))
   }
   function visit(){
     if(document.hidden||document.prerendering||navigator.onLine===false)return

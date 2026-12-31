@@ -1,0 +1,62 @@
+name: Visitor atlas
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/visitor-atlas.yml
+      - .github/atlas-*.cjs
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: visitor-atlas
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.repository == 'francismontalbo/francismontalbo.github.io' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      snapshot: ${{ steps.collect.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - name: Read public Visitor Badge reports
+        id: collect
+        run: |
+          npm install --ignore-scripts --no-fund --no-audit --no-save playwright-core@1.66.1
+          node .github/atlas-report.cjs "$RUNNER_TEMP/report.json"
+          echo "snapshot=$(base64 -w0 "$RUNNER_TEMP/report.json")" >> "$GITHUB_OUTPUT"
+  archive:
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: atlas-data
+          path: archive
+      - name: Merge daily counts and publish only the validated report
+        env:
+          REPORT: ${{ needs.report.outputs.snapshot }}
+        run: |
+          printf %s "$REPORT" | base64 --decode > "$RUNNER_TEMP/report.json"
+          node .github/atlas-history.cjs "$RUNNER_TEMP/report.json" archive/visits.json
+          cd archive
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- visits.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh country totals for visitor atlas'
+            git push origin HEAD:refs/heads/atlas-data
+          fi
