@@ -3,7 +3,7 @@
 ;(()=>{
   const url=document.querySelector('link[rel="canonical"]')?.href
   if(!url)return
-  const title=document.title
+  const title=document.querySelector('meta[property="og:title"]')?.content||document.title
   const text=document.querySelector('meta[name="description"]')?.content
   for(const button of document.querySelectorAll('[data-share-page]')){
     const result=button.parentElement.querySelector('[role="status"]')

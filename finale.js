@@ -242,7 +242,9 @@ $('#share-journey').onclick=async()=>{
   result.textContent=''
   if(navigator.share){
     try{
-      await navigator.share({title:document.title,text:'Explore Dr. Francis Jesmar P. Montalbo’s illustrated AI studies, research code and opportunities to collaborate.',url:address})
+      const title=$('meta[property="og:title"]')?.content||document.title
+      const text=$('meta[name="description"]')?.content
+      await navigator.share({title,text,url:address})
       return
     }catch(e){if(e.name==='AbortError')return}
   }
