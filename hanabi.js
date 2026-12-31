@@ -93,6 +93,102 @@
     else horizon.addEventListener('load',mount,{once:true})
     return sky
   }
+  // The travelling arrow is a separate, narrow high-resolution surface.
+  // Bake the binding and individual feather barbs once per launch. Only the
+  // projection of each vane, the steel facets and the reflection change.
+  function makeArrow(canvas){
+    const texture=(w,h,draw)=>{
+      const tile=document.createElement('canvas')
+      tile.width=w*2;tile.height=h*2
+      const c=tile.getContext('2d')
+      c.scale(2,2)
+      draw(c)
+      return tile
+    }
+    const finish=(c,x1,y1,x2,y2,stops)=>{
+      const g=c.createLinearGradient(x1,y1,x2,y2)
+      stops.forEach((color,i)=>g.addColorStop(i/(stops.length-1),color))
+      return g
+    }
+    const gilt=['#271716','#975325','#fff4b5','#ffd681','#b16a22','#5b2710','#f5c668']
+    const reed=texture(14,304,c=>{
+      c.translate(7,0)
+      c.fillStyle=finish(c,-3,0,3,0,['#351908','#bd7b32','#ffe7a0','#c48132','#653014','#431d0e','#e7a34d'])
+      c.fillRect(-3,45,6,255)
+      // Bamboo nodes, gilt collars and diagonal vermilion silk binding.
+      const band=finish(c,-4,0,4,0,gilt)
+      const silk=finish(c,-4,0,4,0,['#2e0c0d','#80150e','#ff6940','#bc2312','#560f0a','#2c1011'])
+      for(const y of [114,174]){
+        c.fillStyle='#572911';c.fillRect(-3.4,y,6.8,2)
+        c.fillStyle=band;c.fillRect(-3.6,y,7.2,.9)
+      }
+      for(const [y,h] of [[48,26],[201,11],[280,14]]){
+        c.fillStyle='#21161b';c.fillRect(-4,y,8,h)
+        c.fillStyle=silk;c.fillRect(-4,y+4,8,h-6)
+        c.strokeStyle='#2b06167a';c.lineWidth=.82;c.beginPath()
+        for(let k=5;k<h-2;k+=2){c.moveTo(-4,y+k-1.8);c.lineTo(4,y+k+.8)}
+        c.stroke()
+        c.fillStyle=band
+        for(const i of [0,3,h-2])c.fillRect(-4.7,y+i,9.4,1.65)
+      }
+      c.fillStyle=band
+      c.fill(new Path2D('M-3 293H3L4 304H1.6L0 299L-1.6 304H-4Z'))
+    })
+    const plume=texture(24,72,c=>{
+      const shape=new Path2D('M0 0Q5 13 14 18Q21 22 19 36L20 57L22 64Q9 62 0 72Z')
+      c.clip(shape)
+      c.fillStyle=finish(c,0,0,20,0,['#98643d','#3f2d27','#241b1c','#100f15'])
+      c.fillRect(0,0,24,72)
+      for(let i=0;i<87;i++){
+        const y=i*.98,j=Math.sin(i*43)**2
+        c.beginPath();c.moveTo(0,y);c.quadraticCurveTo(13,y-8,26,y-23-j*4)
+        const barred=i<32||i>44&&i<52||i>63&&i<69
+        c.strokeStyle=barred?(j>.72?'#e3bb80':'#fff0cc'):j>.7?'#87634d':'#33272a'
+        c.lineWidth=.53+j*.62
+        c.stroke()
+      }
+      c.strokeStyle='#ffdf8f';c.lineWidth=1.8;c.stroke(shape)
+    })
+    const c=canvas.getContext('2d')
+    canvas.width=120;canvas.height=632
+    c.scale(2,2);c.translate(30,4)
+    const cold=finish(c,0,0,0,49,['#fff1c9','#6b727a','#332b29','#ffdd92','#81532d','#30232a'])
+    const hot=finish(c,0,0,0,49,['#fffefb','#ffc969','#fff4c3','#ad692a','#fbdc88','#633918'])
+    const leaf=new Path2D('M0 0Q-12 20 -13 34L-4 48H4L13 34Q12 20 0 0Z')
+    return roll=>{
+      c.clearRect(-30,-4,60,316)
+      const spin=Math.cos(roll)
+      // Three fletchings revolve around the reed. Split the depth order at
+      // the shaft so an edge-on feather disappears behind the binding.
+      const vane=front=>{
+        for(let i=0;i<3;i++){
+          const a=roll+i*turn/3
+          if((Math.sin(a)>0)!==front)continue
+          const dx=Math.cos(a)
+          c.save()
+          c.translate(2.8*dx,210)
+          c.scale(dx,1)
+          c.drawImage(plume,0,0,24,72)
+          c.restore()
+        }
+      }
+      vane(false)
+      c.drawImage(reed,-7,0,14,304)
+      vane(true)
+      c.save()
+      c.scale(.34+.66*Math.abs(spin),1)
+      c.fillStyle=spin>0?cold:hot;c.fill(leaf)
+      c.strokeStyle='#33170f';c.lineWidth=2;c.stroke(leaf)
+      c.strokeStyle='#ffeab0';c.lineWidth=1;c.stroke(leaf)
+      const ridge=Math.sin(roll)*4
+      c.beginPath();c.moveTo(0,1);c.lineTo(ridge,32);c.lineTo(0,48)
+      c.lineTo(4,48);c.lineTo(12,34);c.quadraticCurveTo(11,20,0,1)
+      c.fillStyle=spin>0?hot:cold;c.fill()
+      c.strokeStyle='#fff5ce';c.lineWidth=1.18;c.stroke()
+      c.restore()
+    }
+  }
+
   function show(canvas,shaft,source,power,longTrip){
     const ctx=canvas.getContext('2d')
     if(!ctx)return
@@ -156,13 +252,24 @@
       ctx.globalAlpha=clamp(alpha)
       ctx.drawImage(size<34?dust:flare,x-size/2,y-size/2,size,size)
     }
-    // Evaluate the quadratic flight at fixed intervals behind the tip so
-    // the ribbon stays continuous even when a frame is missed during scroll.
-    const dx=bx-x0,dy=by-y0
-    const bend=Math.min(w*.09,88)*(dx>0?-1:1)
-    const rise=Math.min(h*.14,122)
-    const X=t=>x0+t*(dx-bend*(1-t))
-    const Y=t=>y0+t*(dy-rise*(1-t))
+    // The camera follows a shallow climb, passes the shaft at mid-flight,
+    // then lets the arrow recede. Evaluate the nock at past instants for a
+    // continuous wake, even when the scroll jumps across the archive.
+    const paintArrow=makeArrow(shaft)
+    const dx=bx-x0,dy=by-y0,bend=dx*.10,rise=-dy*.51
+    const size=Math.min(.94,h/860,w/431)*(.81+.19*power)
+    function point(t,out){
+      const u=t*(.93+.07*t)
+      const x=x0+u*(dx-bend*(1-u)),y=y0+u*(dy-rise*(1-u))
+      const flex=.048*Math.sin(t*42)*Math.exp(-6*t)
+      const angle=Math.atan2(dx+bend*(2*u-1),-dy-rise*(2*u-1))+flex
+      const scale=size*(.22+.78*smooth(t/.48))*(1-.84*smooth((t-.59)/.43))
+      out.x=x;out.y=y;out.angle=angle;out.scale=scale
+      out.tx=x-Math.sin(angle)*304*scale
+      out.ty=y+Math.cos(angle)*304*scale
+      return out
+    }
+    const wake=Array.from({length:25},()=>({}))
     const drift=Array.from({length:96},()=>[Math.random(),Math.random()-.5,Math.random()])
     // The background, shafts and stars share a single canvas. There is
     // no swap to a separately composited view or hidden document.
@@ -195,33 +302,33 @@
           ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,py+speed*speed*z*z*29);ctx.stroke()
         }
       }
-      const u=t*(.66+.34*t)
-      const x=X(u),y=Y(u)
-      const angle=Math.atan2(dx+bend*(2*u-1),-dy-rise*(2*u-1))
-      const scale=Math.min(.68+power*.6,h/680)*(.4+.6*smooth(t*4))*(1-.4*smooth((t-.79)*5))
+      const {x,y,angle,scale,tx,ty}=point(t,wake[0])
+      const roll=.24+5.25*t
+      paintArrow(roll)
       shaft.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'rad) scale('+scale+')'
-      const tail=Math.min(u,.35+.12*power)
-      for(let j=0;j<3;j++){
-        let lastX=x,lastY=y
-        ctx.strokeStyle=['#ff7416','#ffb330','#fff3b3'][j]
-        for(let i=1;i<=36;i++){
-          const v=i/36,s=u-tail*v
-          const wave=j===2?0:(j?-1:1)*Math.sin(v*12-t*6)*Math.min(23,w*.038)*v
-          const a=X(s)+wave,b=Y(s)+wave*.3
-          ctx.globalAlpha=(1-v)*.85
-          ctx.lineWidth=1+(1-v)*(j===2?2.2:1.2)
-          ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(a,b);ctx.stroke()
-          lastX=a;lastY=b
-        }
+      const age=Math.min(.49,t)
+      for(let i=1;i<wake.length;i++)point(t-age*i/24,wake[i])
+      // Afterglow at the nock and a dispersing trail of incandescent dust.
+      // The tip gets a glint as it turns through the sunlight.
+      ctx.strokeStyle='#ffbd55'
+      ctx.lineWidth=1.15
+      for(let i=1;i<wake.length;i++){
+        ctx.globalAlpha=(1-i/25)**2*.8
+        ctx.beginPath()
+        ctx.moveTo(wake[i-1].tx,wake[i-1].ty);ctx.lineTo(wake[i].tx,wake[i].ty);ctx.stroke()
       }
       for(const [seed,spread,z] of drift){
-        const age=(seed+t*2.6)%1,s=u-age*.56
-        if(s<0)continue
-        const a=X(s)+spread*age*94,b=Y(s)+age*age*68*z
-        light(a,b,6+z*14,(1-age)*.98)
+        const f=(seed+2.05*t)%1
+        if(!age||f*.49>=age)continue
+        const k=f*24*.49/age,i=Math.min(23,Math.floor(k))
+        const p=wake[i],q=wake[i+1]
+        const a=p.tx+(q.tx-p.tx)*(k-i)+spread*(f*64+7)
+        const b=p.ty+(q.ty-p.ty)*(k-i)+f*f*79*z
+        light(a,b,5+z*12,(1-f)*(.47+.53*z))
       }
-      light(x,y,125*scale,.99)
-      light(x-Math.sin(angle)*92*scale,y+Math.cos(angle)*92*scale,86*scale,.8)
+      light(tx,ty,75*scale,.88)
+      light(x,y,scale*(42+75*Math.cos(roll)**8),.89)
+      light(x-Math.sin(angle)*48*scale,y+Math.cos(angle)*48*scale,34*scale,.65)
     }
     // Exponential loss of horizontal speed and accelerating downward drift
     // turn radial lines into drooping, independently cooling gold branches.
@@ -329,7 +436,7 @@
     const layer=document.createElement('div')
     layer.className='hanabi'
     layer.setAttribute('aria-hidden','true')
-    layer.innerHTML='<canvas></canvas><svg class="shaft" viewBox="0 0 42 84"><use href="#ya-fortune" width="42" height="84"/></svg>'
+    layer.innerHTML='<canvas></canvas><canvas class="shaft"></canvas>'
     const shaft=layer.lastElementChild
     const view=innerHeight,longTrip=start>3*view
     const scene=show(layer.querySelector('canvas'),shaft,origin,power,longTrip)

@@ -28,7 +28,7 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.b297983cfdb3.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.6ac25f8e91c5.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -345,7 +345,7 @@ html.quiet-entry .seal-collaborate{position:static;transform:none;flex-basis:100
   background:linear-gradient(to left,#fff8bc,#ffa32688 9%,transparent 65%)
 }
 .breaking .imperial-gate i+i:after{transform:scaleX(-1)}
-@keyframes gate-fire{0%,10%,100%{opacity:0}43%{opacity:1}58%{opacity:.56}}
+@keyframes gate-fire{0%,25%,100%{opacity:0}45%{opacity:.92}58%{opacity:.49}}
 @keyframes gate-yield{
   0%{transform:rotateY(0)}
   5%{transform:rotateY(calc(var(--swing)*2.6deg))}
@@ -385,19 +385,32 @@ html.covered body::before,html.covered body::after{display:none!important}
 #entry-seal.aiming .seal-face{overflow:clip}
 #entry-seal.aiming .leaflet{animation-play-state:paused!important}
 #entry-seal.breaking{pointer-events:none;animation:seal-exit 1.30s ease-in-out both}
-.breaking .seal-sky,.breaking .seal-flecks{animation:seal-ring .68s ease-out both}
-.breaking .seal-fracture{animation:seal-split .265s ease-out both}
-.breaking :is(.shard-left,.shard-right,.tie-left,.tie-right){
-  --pull:-120px;--turn:-21deg;animation:seal-cast .66s .174s cubic-bezier(.22,.62,.39,.95) both
+.breaking .seal-sky,.breaking .seal-flecks{animation:seal-ring .36s ease-out both}
+.seal-faults{opacity:0}
+.breaking .seal-faults{animation:seal-stress .096s .036s ease-out both}
+.breaking .seal-fracture{animation:seal-split .146s cubic-bezier(.2,.58,.41,1) both}
+.breaking .shard-left{animation:seal-left .69s .153s linear both}
+.breaking .shard-right{animation:seal-right .73s .192s linear both}
+.breaking :is(.tie-left,.tie-right){--pull:-340px;animation:cord-recoil .56s .22s cubic-bezier(.17,.7,.41,1) both}
+.breaking .tie-right{--pull:362px;animation-delay:.241s}
+@keyframes seal-stress{to{opacity:1}}
+@keyframes seal-split{0%{opacity:0;stroke-dashoffset:1}12%{opacity:1}100%{opacity:1;stroke-dashoffset:0}}
+@keyframes seal-left{
+  0%{transform:translate(0,0) rotate(0) scaleX(1)}
+  12%{transform:translate(-10px,1px) rotate(-4deg) scaleX(.99)}
+  35%{opacity:1;transform:translate(-55px,10px) rotate(-12deg) scaleX(.88)}
+  65%{opacity:.86;transform:translate(-106px,75px) rotate(-31deg) scaleX(.6)}
+  100%{opacity:0;transform:translate(-151px,248px) rotate(-59deg) scaleX(.18)}
 }
-.breaking :is(.tie-left,.tie-right){--pull:-315px;--turn:4deg}
-.breaking :is(.shard-right,.tie-right){--side:-1}
-@keyframes seal-split{0%{opacity:0;stroke-dashoffset:1}42%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
-@keyframes seal-cast{
-  0%{transform:scale(.982)}
-  100%{opacity:0;transform:translate(calc(var(--side,1)*var(--pull)),28px) rotate(calc(var(--side,1)*var(--turn))) scale(1.24)}
+@keyframes seal-right{
+  0%{transform:translate(0,0) rotate(0) scaleX(1)}
+  15%{transform:translate(24px,-7px) rotate(3deg) scaleX(.93)}
+  37%{opacity:1;transform:translate(83px,0) rotate(13deg) scaleX(.76)}
+  69%{opacity:.73;transform:translate(147px,61px) rotate(35deg) scaleX(.46)}
+  100%{opacity:0;transform:translate(190px,211px) rotate(61deg) scaleX(.14)}
 }
-@keyframes seal-ring{10%{opacity:1}to{opacity:0;transform:scale(1.86)}}
+@keyframes cord-recoil{0%{transform:translateX(0)}to{opacity:0;transform:translate(var(--pull),52px)}}
+@keyframes seal-ring{0%{opacity:1}to{opacity:0;transform:scale(1.06)}}
 @keyframes seal-exit{0%,63%{opacity:1}to{opacity:0}}
 /* One warm white exposure between the shattering gold and the portrait.
    Move the camera on the inner wrapper, preserving the canvas coordinates. */
@@ -423,7 +436,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.b297983cfdb3.css"></noscript>
+<noscript><link rel="stylesheet" href="site.6ac25f8e91c5.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -509,8 +522,9 @@ html.covered body::before,html.covered body::after{display:none!important}
           <linearGradient id="seal-gilt" x2=".34" y2="1">
             <stop stop-color="#edbb68"/><stop offset=".3" stop-color="#fff3bd"/><stop offset=".6" stop-color="#e8ac53"/><stop offset=".8" stop-color="#ffe1a0"/><stop offset="1" stop-color="#ad6625"/>
           </linearGradient>
-          <clipPath id="seal-l"><path d="M377 58l-9 37 8 17-16 24 8 7-5 12 15 18-11 13 6 18-13 46H260V58Z"/></clipPath>
-          <clipPath id="seal-r"><path d="M377 58l-9 37 8 17-16 24 8 7-5 12 15 18-11 13 6 18-13 46H477V58Z"/></clipPath>
+          <clipPath id="seal-rim"><path d="M307 84 Q298 85 298 94 L299 212 Q297 227 309 227 L430 226 Q442 226 442 216 L441 93 Q441 83 431 83 Z"/></clipPath>
+          <clipPath id="seal-l"><path d="M384,58L381,84L379,89L380,94L374,102L375,106L369,116L371,122L365,130L367,133L364,142L369,146L367,151L370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250H260V58Z"/></clipPath>
+          <clipPath id="seal-r"><path d="M384,58L381,84L379,89L380,94L374,102L375,106L369,116L371,122L365,130L367,133L364,142L369,146L367,151L370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250H477V58Z"/></clipPath>
           <path id="seal-script" fill-rule="evenodd" d="M314 149V99H361V110H326V119H353V131H326V149Z M374 99H426V137Q426 149 414 149H386Q374 149 374 137V121H386V135Q386 138 389 138H411Q414 138 414 135V110H374Z M314 212V161H350Q362 161 362 172V186Q362 197 350 197H326V212Z M326 172V186H350V172Z M374 212V161H386L400 183L414 161H426V212H414V181L402 199H398L386 181V212Z"/>
           <g id="seal-plate">
             <path d="M307 84 Q298 85 298 94 L299 212 Q297 227 309 227 L430 226 Q442 226 442 216 L441 93 Q441 83 431 83 Z" fill="#400900" stroke="#460d04" stroke-width="9" transform="translate(0 4)"/>
@@ -538,9 +552,29 @@ html.covered body::before,html.covered body::after{display:none!important}
         <g class="tie-left"><use href="#seal-knot"/></g>
         <g class="tie-right"><use href="#seal-knot" transform="translate(740 310) rotate(180)"/></g>
         <g transform="rotate(-5 370 155)">
-          <g class="shard-left"><g clip-path="url(#seal-l)"><use href="#seal-plate"/></g></g>
-          <g class="shard-right"><g clip-path="url(#seal-r)"><use href="#seal-plate"/></g></g>
-          <path class="seal-fracture" stroke="#fff0c7" stroke-width="3.2" pathLength="1" d="M377 58l-9 37 8 17-16 24 8 7-5 12 15 18-11 13 6 18-13 46"/>
+          <g class="shard-left"><g clip-path="url(#seal-l)">
+  <use href="#seal-plate"/>
+  <g clip-path="url(#seal-rim)">
+  <g class="seal-faults">
+    <path d="M370 155l-10 -5 -4 -6 -7 -1 -10 -10 -11 -3 -9 -10 10 9 12 3 9 9 7 1 5 6Z M350 143l-12 5 -5 -1 -9 3 9 -4 5 1Z M369 155l9 -7 7 -11 8 -2 12 -13 9 -2 13 -12 -12 13 -9 2 -11 14 -8 2 -8 12Z M375 170l10 2 7 9 8 -1 15 10 -15 -9 -9 2 -7 -9 -10 -1Z M371 159l-14 12 -2 7 -8 2 -16 19 -9 2 9 -3 15 -20 7 -2 2 -7 13 -13Z M379 192l12 12 3 9 -5 -10Z" transform="translate(.3 1)" fill="#ffa958"/>
+    <path d="M370 155l-10 -5 -4 -6 -7 -1 -10 -10 -11 -3 -9 -10 10 9 12 3 9 9 7 1 5 6Z M350 143l-12 5 -5 -1 -9 3 9 -4 5 1Z M369 155l9 -7 7 -11 8 -2 12 -13 9 -2 13 -12 -12 13 -9 2 -11 14 -8 2 -8 12Z M375 170l10 2 7 9 8 -1 15 10 -15 -9 -9 2 -7 -9 -10 -1Z M371 159l-14 12 -2 7 -8 2 -16 19 -9 2 9 -3 15 -20 7 -2 2 -7 13 -13Z M379 192l12 12 3 9 -5 -10Z" fill="#390806"/>
+    <path d="M370 143l4 5 5 3 -3 9 -7 5 -9 -8 2 -7Z" fill="#260701"/>
+  </g>
+  <path class="seal-fracture" stroke="#ffbe6a" stroke-width="4.6" pathLength="1" d="M370,155L367,151L369,146L364,142L367,133L365,130L371,122L369,116L375,106L374,102L380,94L379,89L381,84L384,58M370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250"/>
+  <path class="seal-fracture" stroke="#290602" stroke-width="3.15" pathLength="1" d="M370,155L367,151L369,146L364,142L367,133L365,130L371,122L369,116L375,106L374,102L380,94L379,89L381,84L384,58M370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250"/>
+  </g>
+</g></g><g class="shard-right"><g clip-path="url(#seal-r)">
+  <use href="#seal-plate"/>
+  <g clip-path="url(#seal-rim)">
+  <g class="seal-faults">
+    <path d="M370 155l-10 -5 -4 -6 -7 -1 -10 -10 -11 -3 -9 -10 10 9 12 3 9 9 7 1 5 6Z M350 143l-12 5 -5 -1 -9 3 9 -4 5 1Z M369 155l9 -7 7 -11 8 -2 12 -13 9 -2 13 -12 -12 13 -9 2 -11 14 -8 2 -8 12Z M375 170l10 2 7 9 8 -1 15 10 -15 -9 -9 2 -7 -9 -10 -1Z M371 159l-14 12 -2 7 -8 2 -16 19 -9 2 9 -3 15 -20 7 -2 2 -7 13 -13Z M379 192l12 12 3 9 -5 -10Z" transform="translate(.3 1)" fill="#ffa958"/>
+    <path d="M370 155l-10 -5 -4 -6 -7 -1 -10 -10 -11 -3 -9 -10 10 9 12 3 9 9 7 1 5 6Z M350 143l-12 5 -5 -1 -9 3 9 -4 5 1Z M369 155l9 -7 7 -11 8 -2 12 -13 9 -2 13 -12 -12 13 -9 2 -11 14 -8 2 -8 12Z M375 170l10 2 7 9 8 -1 15 10 -15 -9 -9 2 -7 -9 -10 -1Z M371 159l-14 12 -2 7 -8 2 -16 19 -9 2 9 -3 15 -20 7 -2 2 -7 13 -13Z M379 192l12 12 3 9 -5 -10Z" fill="#390806"/>
+    <path d="M370 143l4 5 5 3 -3 9 -7 5 -9 -8 2 -7Z" fill="#260701"/>
+  </g>
+  <path class="seal-fracture" stroke="#ffbe6a" stroke-width="4.6" pathLength="1" d="M370,155L367,151L369,146L364,142L367,133L365,130L371,122L369,116L375,106L374,102L380,94L379,89L381,84L384,58M370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250"/>
+  <path class="seal-fracture" stroke="#290602" stroke-width="3.15" pathLength="1" d="M370,155L367,151L369,146L364,142L367,133L365,130L371,122L369,116L375,106L374,102L380,94L379,89L381,84L384,58M370,155L372,159L370,162L375,170L373,173L380,184L379,192L381,194L372,207L374,210L367,222L368,225L363,233L360,250"/>
+  </g>
+</g></g>
         </g>
       </svg>
     </label>
@@ -558,113 +592,101 @@ html.covered body::before,html.covered body::after{display:none!important}
   </div>
 </dialog>
 <script>
-// One clock for the arrowhead, the split along the grain and the hinges.
-// All trajectories are sampled by elapsed time, including after a missed frame.
+// Use the shot clock rather than integrating per frame. A frame dropped on
+// impact must never leave debris hanging after the doors have opened.
 function gateSplinters(ctx,w,h,cy,age,halo=()=>{}){
   if(age<0||age>=1.15||!w||!h)return
-  const {min,max,cos,sin,exp}=Math
+  const {min,max,cos,sin,exp,abs}=Math
   const unit=t=>min(1,max(0,t))
   if(!gateSplinters.art){
     let seed=1815
     const random=()=>(seed=seed*16807%2147483647)/2147483647
-    // Irregular hairline offshoots catch the light behind the main split.
-    const grain=new Path2D()
-    for(const [x,y,dx,dy] of [[-48,-67,-2,-8],[-62,-104,2,-9],[36,-84,-1,-8],
-      [57,-51,5,-6],[104,-72,2,-10],[-95,49,2,7],[-45,117,1,10],
-      [-71,200,-2,9],[60,79,4,8],[105,37,2,7],[-100,-28,-2,-10]]){
-      grain.moveTo(x,y)
-      let a=x,b=y
-      for(let i=0;i<9;i++)grain.lineTo(a+=dx*(1-i/10)+(random()-.5)*4,b+=dy*(.5+random()))
-    }
-    gateSplinters.art={
-      grain,
-      split:new Path2D(
-        'M0 0L-17-23L-15-36L-48-67L-47-95L-62-104L-62-149L-69-162L-68-249'+
-        'M0 0L14-32L12-59L36-84L38-123L46-136L44-218L55-272'+
-        'M0 0L49-29L57-51L104-72L109-98L121-101L128-156'+
-        'M0 0L-43 21L-57 19L-95 49L-91 74L-114 95L-117 186'+
-        'M0 0L-6 41L-31 73L-26 85L-45 117L-42 154L-71 200L-73 309'+
-        'M0 0L33 34L32 48L60 79L58 155L71 179L69 194L78 213L77 268'+
-        'M0 0L68 15L85 35L105 37L137 60L141 99L161 123'+
-        'M0 0L-51-15L-57-8L-100-28L-125-53L-132-52L-146-92'),
-      chip:new Path2D('M-17 0L-7-2L4-3L17-1L8 0L12 1L-4 3Z'),
-      edge:new Path2D('M-17 0L-3 1L12 1L-4 3ZM-8-1L4-3L17-1L3-2Z'),
-      debris:Array.from({length:84},(_,i)=>{
-        const a=i*2.4,v=210+random()*940
-        return {vx:cos(a)*v,vy:sin(a)*v-136,size:.34+random()**2,
-          spin:random()*27-14,delay:i%7===0?.16:.38+random()*.054}
-      })
-    }
+    // Small slivers of exposed heartwood. Each split runs with a vertical
+    // fibre, occasionally crossing to an adjacent fibre at a weak spot.
+    const fibres=[[-6,-1,173],[-17,-1,96],[7,-1,126],[11,1,195],[-8,1,124],[-31,1,74]].map(([x,sign,length])=>{
+      const tear=new Path2D(),edge=new Path2D()
+      tear.moveTo(x,0)
+      edge.moveTo(x,0)
+      const lip=[]
+      for(let i=1;i<=19;i++){
+        const p=i/19,y=sign*length*p
+        x+=(random()-.5)*2+(i%6===1?Math.sign(x)*random()*6:0)
+        tear.lineTo(x,y)
+        edge.lineTo(x,y)
+        lip.push([x+(1-p)*(1+random()*3),y])
+      }
+      for(const point of lip.reverse())tear.lineTo(...point)
+      return {tear,edge,sign,lag:random()*.059}
+    })
+    const debris=Array.from({length:90},(_,i)=>{
+      const a=random()*6.283,v=132+random()**1.4*1010
+      const lacquer=i%3===0,wood=i%3===1
+      const large=i<24
+      const l=large?(wood?7:3)+random()**2*13:1.1+random()*2
+      const b=large?(wood?.65:1.6)+random()*2:.64
+      const chip=new Path2D(),edge=new Path2D()
+      chip.moveTo(-l,0);chip.lineTo(-l*.31,-b);chip.lineTo(l,-b*random())
+      chip.lineTo(l*.45,b*.29);chip.lineTo(-l*random(),b);chip.closePath()
+      edge.moveTo(-l,0);edge.lineTo(-l*.31,-b);edge.lineTo(l,-b*.4);edge.lineTo(-l*.29,0)
+      return {chip,edge,large,wood,lacquer,vx:cos(a)*v,vy:sin(a)*v-162,
+        spin:random()*26-13,delay:(lacquer?.012:wood?.35:.17)+random()*.079,
+        y:wood?(random()-.5)*138:0,life:.31+random()*.52}
+    })
+    gateSplinters.art={fibres,debris}
   }
-  const {grain,split,chip,edge,debris}=gateSplinters.art
+  const {fibres,debris}=gateSplinters.art
   const scale=min(w,h,990)/600
-  const burst=age-.38
   ctx.save()
   ctx.translate(w*.5,cy)
   ctx.scale(scale,scale)
-  if(age<.46){
-    ctx.lineJoin='bevel'
-    ctx.globalAlpha=unit((.46-age)/.08)
-    ctx.setLineDash([400,400])
-    const fissure=(lag,width,color)=>{
-      ctx.lineDashOffset=400-350*unit((age-.068-lag)/.23)
-      ctx.strokeStyle=color
-      ctx.lineWidth=width
-      ctx.stroke(split)
+  if(age>.166&&age<.391){
+    for(const f of fibres){
+      const t=unit((age-.166-f.lag)/.136)
+      if(!t)continue
+      ctx.save()
+      ctx.translate(0,76*f.sign)
+      ctx.scale(1,1-(1-t)**2)
+      ctx.globalAlpha=.78*unit((.391-age)/.062)
+      ctx.fillStyle='#160901'
+      ctx.fill(f.tear)
+      ctx.lineWidth=.72
+      ctx.strokeStyle=age>.305?'#ffc16c':'#ba7340'
+      ctx.stroke(f.edge)
+      ctx.restore()
     }
-    fissure(0,4.1,'#180702')
-    fissure(.022,2.6,'#bc4a0e')
-    fissure(.048,1.23,'#ffe095')
-    ctx.lineDashOffset=400-125*unit((age-.18)/.17)
-    ctx.strokeStyle='#eaa053'
-    ctx.lineWidth=.82
-    ctx.stroke(grain)
-    ctx.setLineDash([])
   }
-  ctx.globalAlpha=1
-  const flash=burst<0?.73*unit((age-.15)/.23):exp(-11*burst)
-  halo(0,0,64+flash*340,285,flash)
-  if(burst>=0){
-    halo(0,0,17,h/scale,flash)
-    halo(0,0,w/scale,49,flash)
+  // Backlight along the door joint only, no geometric shock waves.
+  const burst=age-.38,light=burst<0?.55*unit((age-.19)/.19)**2:exp(-10*burst)
+  if(light>0){
+    halo(0,0,38+light*85,280,light)
+    halo(0,0,210,165,.52*light)
   }
-  // The face rolls in and out of the lantern light. The thin exposed
-  // bevel stays visible even when the chip turns edge-on.
-  const count=w<600?56:debris.length
-  for(let i=0;i<count;i++){
-    const d=debris[i],t=age-d.delay
-    if(t<=0)continue
-    const wood=i<18
-    const drag=wood?1.8:3.1
-    const speed=exp(-drag*t),flight=(1-speed)/drag
-    const x=d.vx*flight,y=d.vy*flight+(wood?565:174)*t*t
-    ctx.globalAlpha=unit((1.15-age)*4)*unit((.44+d.size*.31-t)*5)
-    if(!ctx.globalAlpha)continue
-    if(wood){
-      const roll=sin(t*d.spin*1.8+i)
+  for(const d of debris){
+    const t=age-d.delay
+    if(t<=0||t>d.life)continue
+    const drag=d.large?1.64:3.1,speed=exp(-drag*t),flight=(1-speed)/drag
+    const x=d.vx*flight,y=d.y+d.vy*flight+(d.large?670:184)*t*t
+    ctx.globalAlpha=unit((d.life-t)*5)
+    const roll=sin(t*d.spin*1.8+d.vx)
+    if(d.large){
       ctx.save()
       ctx.translate(x,y)
-      ctx.rotate(i+t*d.spin)
-      ctx.scale(d.size,d.size*(.24+Math.abs(roll)))
-      ctx.fillStyle=roll>0?'#56200c':'#2d1209'
-      ctx.fill(chip)
-      ctx.fillStyle=roll>.3?'#f4b456':'#b76125'
-      ctx.fill(edge)
+      ctx.rotate(d.vx+t*d.spin)
+      ctx.scale(1,.13+abs(roll))
+      ctx.fillStyle=d.wood?'#3d1709':d.lacquer?'#8e1909':'#a86927'
+      ctx.fill(d.chip)
+      ctx.fillStyle=roll>.32?'#ffe5a6':d.wood?'#a66230':'#ef782b'
+      ctx.fill(d.edge)
       ctx.restore()
     }else{
-      // A short shutter streak collapses to a speck as the ember slows.
-      const trace=.018*speed*speed
-      if(trace>.002&&i%2){
-        ctx.beginPath()
-        ctx.moveTo(x-d.vx*trace,y-(d.vy+348*t)*trace)
-        ctx.lineTo(x,y)
-        ctx.lineWidth=d.size
-        ctx.strokeStyle='#ff993bb0'
-        ctx.stroke()
-      }
-      ctx.fillStyle=i%4?'#ffdc82':'#f9752d'
-      ctx.fillRect(x,y,2*d.size,1.6*d.size)
-      if(i%5===0)halo(x,y,14,14,.84)
+      const trace=.011*speed
+      ctx.beginPath()
+      ctx.moveTo(x-d.vx*trace,y-(d.vy+368*t)*trace)
+      ctx.lineTo(x,y)
+      ctx.lineWidth=.7+abs(roll)
+      ctx.strokeStyle=d.lacquer?'#f4772a':'#ffdc82'
+      ctx.stroke()
+      if(roll>.58)halo(x,y,9,9,.64)
     }
   }
   ctx.restore()
@@ -699,7 +721,7 @@ function warmImperialShot(){
   // requests, decode incrementally and release compressed data as it plays.
   const warm=()=>{
     document.removeEventListener('DOMContentLoaded',warm)
-    if(!film.hasAttribute('src'))film.src=compact?'art/imperial-compact-60.mp4':'art/imperial-60.mp4'
+    if(!film.hasAttribute('src'))film.src=compact?'art/imperial-compact-60.mp4?v=2':'art/imperial-60.mp4?v=2'
   }
   // Begin buffering after the critical document, without waiting for every
   // other resource on the page. Keep the muted picture and audio separate.
@@ -1334,16 +1356,10 @@ function run(seal,plate,hit,resumeAt,landed=false){
         missile(impact,1)
         ctx.restore()
       }
-      const q=unit(age/.39),r=min(w,h)*(.045+.36*(1-(1-q)**3))
-      if(q<1){
-        ctx.globalAlpha=(1-q)**2
-        halo(w/2,cy,r*2,r*2)
-        halo(w/2,cy,w,.026*h)
-        halo(w/2,cy,10,h)
-        ctx.strokeStyle='#fff2bb'
-        for(const radius of [r,r*1.038]){
-          ctx.beginPath();ctx.arc(w/2,cy,radius,0,2*PI);ctx.stroke()
-        }
+      // A short contact bloom leaves the bitten edge readable.
+      if(age<.16){
+        const r=min(w,h)*(.084+age*.57)
+        halo(w/2,cy,r*1.28,r,exp(-24*age))
       }
       gateSplinters(ctx,w,h,cy,age,halo)
       return
@@ -1946,7 +1962,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.b297983cfdb3.css">
+<link rel="stylesheet" href="site.6ac25f8e91c5.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -1972,7 +1988,7 @@ function paintGoldLeaf(stage){
   mark.src='art/fjpm-reverse.svg'
   let frame,ended=false,scale,w,h,extent,signature,sun,dirty=true
   const small=innerWidth<760
-  const tiles=[],rifts=[],spray=[],rings=[]
+  const tiles=[],rifts=[],spray=[]
   function layer(w,h){
     const c=document.createElement('canvas')
     c.width=w;c.height=h
@@ -2042,10 +2058,46 @@ function paintGoldLeaf(stage){
     for(const [k,c] of [[0,'#fffde6'],[.12,'#ffe289d9'],[.34,'#ffae335e'],[1,'#ed5f0000']])glow.addColorStop(k,c)
     star.fillStyle=glow;star.fillRect(0,0,96,96)
   }
+  // Lacquer fails along a main seam, then at joints already under load.
+  // Keep the fine tapered forks inside the 73-unit sun in opening.cjs.
+  function seam(time,duration,width,points){
+    const line=[points[0]]
+    for(let i=1;i<points.length;i++){
+      const [x,y]=points[i-1],[u,v]=points[i],dx=u-x,dy=v-y
+      const count=Math.ceil(hypot(dx,dy)/2.6)
+      for(let k=1;k<count;k++){
+        const offset=(rand()-.5)*.58/count
+        line.push([x+dx*k/count-dy*offset,y+dy*k/count+dx*offset])
+      }
+      line.push(points[i])
+    }
+    const edges=line.map(([x,y],i)=>{
+      const [u,v]=line[max(i-1,0)],[a,b]=line[min(i+1,line.length-1)]
+      const half=width*(.41+.24*rand())*(1-.94*i/(line.length-1))/hypot(a-u,b-v)
+      return {x,y,dx:(b-v)*half,dy:(u-a)*half}
+    })
+    rifts.push({edges,time,duration,width})
+  }
+  // A shared edge must break the same way for both neighbours. The small
+  // displacement field depends only on position, never on traversal order.
+  function roughen(cell){
+    const corners=[]
+    let [u,v]=cell[cell.length-1]
+    for(const [x,y] of cell){
+      const n=Math.ceil(hypot(x-u,y-v)/3.1)
+      for(let i=1;i<n;i++){
+        const a=u+(x-u)*i/n,b=v+(y-v)*i/n
+        corners.push([a+.51*sin(a*3.1+b),b+.42*sin(a-b*1.7)])
+      }
+      corners.push([x,y])
+      u=x;v=y
+    }
+    return corners
+  }
   // Clip each shard by the perpendicular bisectors to the other seeds.
-  // Its edges are also the hairline fractures in the still-solid gold.
+  // Denser sites near the split give way to broader pieces at the edges.
   function fracture(){
-    const sites=list(small?54:81,()=>[rand()*246-123,rand()*82-41])
+    const sites=list(small?54:81,i=>[(rand()-.5)*(i%4?245:62),rand()*82-41])
     for(const point of sites){
       const [x,y]=point
       let cell=[[-123,-42],[123,-42],[123,42],[-123,42]]
@@ -2063,6 +2115,7 @@ function paintGoldLeaf(stage){
         }
         cell=cut
       }
+      cell=roughen(cell)
       const path=new Path2D()
       cell.forEach(([u,v],i)=>i?path.lineTo(u,v):path.moveTo(u,v))
       path.closePath()
@@ -2070,49 +2123,45 @@ function paintGoldLeaf(stage){
       const xs=cell.map(p=>p[0]),ys=cell.map(p=>p[1])
       const l=Math.floor((min(...xs)+122.5)*density),t=Math.floor((min(...ys)+41)*density)
       const sw=Math.ceil((max(...xs)+122.5)*density)-l,sh=Math.ceil((max(...ys)+41)*density)-t
-      tiles.push({x,y,path,l,t,sw,sh,angle,speed:.44+rand()*.94,spin:(rand()-.5)*8,flip:rand()*7,
-        start:3150+hypot(x,y)*4.3+rand()*110})
+      const mass=clamp(Math.sqrt(sw*sh)/(density*40))
+      const speed=(.57+rand()*.66)*(1.17-.51*mass)
+      tiles.push({x,y,path,l,t,sw,sh,vx:cos(angle)*speed,vy:sin(angle)*speed,
+        spin:(rand()-.5)*(10-5*mass),flip:2+rand()*(10-6*mass),mass,
+        delay:hypot(x,y)*.00031+rand()*.009})
     }
-    // Irregular radial splits in the vermilion sun, with fine offshoots.
-    for(let i=0;i<13;i++){
-      const a=(i+rand()*.58)*circle/13,r=69+rand()*48
-      const at=(d,j)=>[d*cos(a)-j*sin(a),d*sin(a)+j*cos(a)]
-      const line=list(12,k=>at(r*k/11,k?(rand()-.5)*min(14,k*3):0))
-      const time=3230+rand()*330
-      rifts.push({line,time,weight:.45+rand()*.48})
-      for(const k of [4,7]){
-        const side=rand()<.5?1:-1
-        const branch=list(5,m=>at(r*(k+.47*m)/11,side*m*4+(rand()-.5)*5))
-        branch[0]=line[k]
-        rifts.push({line:branch,time:time+28*k,weight:.29})
-      }
-    }
+    seam(3230,428,2.3,[[0,-2],[-4,-15],[-2,-27],[-9,-36],[-11,-55],[-17,-71]])
+    seam(3310,496,2.1,[[0,-2],[2,11],[-7,24],[-9,37],[-5,46],[-10,58],[-8,72.4]])
+    seam(3430,325,1.28,[[-9,-36],[4,-40],[17,-53],[24,-68.8]])
+    seam(3500,298,1.19,[[-7,24],[-23,33],[-30,39],[-43,44],[-49,53.8]])
+    seam(3530,344,.91,[[-4,-15],[-22,-17],[-30,-24],[-48,-26],[-60,-41]])
+    seam(3615,257,.72,[[17,-53],[28,-54],[40,-61]])
+    seam(3640,358,1.09,[[2,11],[28,18],[37,25],[41,37],[63,36]])
+    seam(3760,220,.83,[[-10,58],[2,61],[12,70]])
+    seam(3790,198,.7,[[-48,-26],[-51,-19],[-64,-16]])
+    seam(3890,188,.76,[[41,37],[43,48],[49,51]])
     for(let i=0;i<(small?170:315);i++){
       const a=rand()*circle,depth=rand()
       spray.push({a,depth,speed:.26+rand()*.96,delay:rand()*.205,life:.51+rand()*.99,
         length:rand()**3*2.7+.33,spin:rand()*12,kind:i%23})
     }
-    // Broken, tapered arcs echo the opening brush circle.
-    for(let i=0;i<22;i++){
-      const path=new Path2D(),a=rand()*circle,n=.32+rand()*2.1,r=1+rand()*.108
-      path.arc(0,0,r,a,a+n)
-      rings.push({path,width:.002+rand()**3*.022,spin:(rand()-.5)*1.6})
-    }
-  }
-  function cracks(t,light){
+    // Engrave the sheet once. A narrow, displaced lip catches light only
+    // on the exposed edge of a cut, leaving a dark recess underneath.
     const v=veins
-    v.clearRect(-123,-42,246,84)
-    for(const tile of tiles){
-      if(t<tile.start)continue
-      v.globalAlpha=ease((t-tile.start)/140)
-      v.lineWidth=1.32;v.strokeStyle='#301000';v.stroke(tile.path)
-      v.lineWidth=.44+.44*light;v.strokeStyle='#fffde4';v.stroke(tile.path)
-    }
-    v.globalAlpha=1
+    v.lineJoin='bevel'
+    v.save()
+    v.translate(.23,.34)
+    v.strokeStyle='#ffedafaa';v.lineWidth=.76
+    for(const tile of tiles)v.stroke(tile.path)
+    v.restore()
+    v.strokeStyle='#3c1604b0';v.lineWidth=.55
+    for(const tile of tiles)v.stroke(tile.path)
     v.globalCompositeOperation='destination-in'
     v.drawImage(metal.canvas,-122.5,-41,245,82)
-    v.globalCompositeOperation='source-over'
-    foil.drawImage(v.canvas,-122.5,-41,245,82)
+  }
+  function cracks(t){
+    const span=122.5*ease((t-3150)/878)
+    if(!span)return
+    foil.drawImage(veins.canvas,(122.5-span)*density,0,span*2*density,82*density,-span,-41,span*2,82)
   }
   // The launch frame is deterministic. Pack the actual Voronoi fragments
   // while the pen is moving, with a transparent gutter for interpolation.
@@ -2120,7 +2169,7 @@ function paintGoldLeaf(stage){
   function cutShards(batch){
     if(!atlas){
       foil.drawImage(metal.canvas,-122.5,-41,245,82)
-      cracks(impact,1)
+      cracks(impact)
       let x=1,y=1,row=0
       const width=256*density
       for(const tile of tiles){
@@ -2144,29 +2193,40 @@ function paintGoldLeaf(stage){
     ctx.globalAlpha=clamp(a)
     ctx.drawImage(star.canvas,x-r,y-r,2*r,2*r)
   }
-  function split(t){
-    ctx.lineJoin='bevel'
-    for(const {line,time,weight} of rifts){
-      const n=out((t-time)/615)*(line.length-1)
-      if(!n)continue
-      const p=line[Math.floor(n)],q=line[Math.ceil(n)],f=n%1
-      const x=p[0]+f*(q[0]-p[0]),y=p[1]+f*(q[1]-p[1])
-      ctx.beginPath();ctx.moveTo(...line[0])
-      for(let i=1;i<=n;i++)ctx.lineTo(...line[i])
-      ctx.lineTo(x,y)
-      for(const [width,color] of [[4,'#320e0688'],[2.1,'#ff8e25bb'],[.86,'#fff9c7']]){
-        ctx.strokeStyle=color;ctx.lineWidth=weight*width;ctx.stroke()
+  function split(t,opacity=1){
+    for(const {edges,time,duration,width} of rifts){
+      if(t<=time)continue
+      const progress=clamp((t-time)/duration)
+      const n=(edges.length-1)*progress,i=Math.floor(n)
+      const p=edges[i],q=edges[Math.ceil(n)],f=n-i
+      const x=p.x+f*(q.x-p.x),y=p.y+f*(q.y-p.y)
+      const path=new Path2D()
+      for(let j=0;j<=i;j++){
+        const k=edges[j]
+        path.lineTo(k.x+k.dx,k.y+k.dy)
       }
-      if(weight>.35)glow(x,y,7,.8)
-      ctx.globalAlpha=1
+      path.lineTo(x,y)
+      for(let j=i;j>=0;j--){
+        const k=edges[j]
+        path.lineTo(k.x-k.dx,k.y-k.dy)
+      }
+      path.closePath()
+      ctx.save()
+      ctx.translate(-.19,.33)
+      ctx.globalAlpha=opacity*(.52+.34*sin(progress*PI)+.14*ease((t-3830)/380))
+      ctx.fillStyle='#ffce79';ctx.fill(path)
+      ctx.restore()
+      ctx.globalAlpha=opacity
+      ctx.fillStyle='#300b04df';ctx.fill(path)
+      if(progress<1)glow(x,y,width*3.7,opacity*.64*sin(progress*PI))
     }
+    ctx.globalAlpha=1
   }
   function harden(t){
     const hard=ease((t-2660)/475)
     const light=ease((t-3730)/450)
     if(t>3210){
-      glow(0,0,117,.24+.52*light)
-      ctx.globalAlpha=1
+      glow(0,0,91,.1+.26*light)
       split(t)
     }
     const p=foil
@@ -2178,52 +2238,42 @@ function paintGoldLeaf(stage){
     gleam.addColorStop(0,'#fffcd300');gleam.addColorStop(.52,'#fffff9f5');gleam.addColorStop(1,'#fff4b000')
     p.fillStyle=gleam;p.fillRect(-123,-42,246,84)
     p.globalCompositeOperation='source-over'
-    if(t>=3150)cracks(t,light)
+    if(t>=3150)cracks(t)
     if(hard===1&&!stage.classList.contains('tempered'))stage.classList.add('tempered')
     ctx.globalAlpha=hard
     ctx.drawImage(shadow.canvas,-128.5,-47,257,94)
     ctx.drawImage(p.canvas,-122.5,-41,245,82)
     ctx.globalAlpha=1
     if(light){
-      glow(0,0,12+light**3*47,light)
-      ctx.save()
-      ctx.scale(1,.029);glow(0,0,light*166,light);ctx.restore()
+      glow(0,0,8+light**3*30,light*.95)
     }
   }
   function shatter(t){
-    const f=out(t/1.16)
-    if(t<.22){
-      ctx.save();ctx.globalAlpha=1-ease(t/.22)
-      ctx.scale(1+f,1+f);split(impact);ctx.restore()
-    }
+    if(t<.18)split(impact,1-ease(t/.18))
     if(t<1.16)for(const tile of tiles){
-      const {x,y,angle,speed,spin,flip,u,v,l,t:top,sw,sh}=tile
-      const d=extent*f*speed,shrink=1-ease(t/1.16)*.87
-      const px=x+cos(angle)*d,py=y+sin(angle)*d+46*t*t
-      const radius=(sw+sh)*shrink/density
+      const {x,y,vx,vy,spin,flip,mass,delay,u,v,l,t:top,sw,sh}=tile
+      const age=max(0,t-delay)
+      // The central fragments let go first. Drag slows their outward
+      // velocity and rotation while gravity bends the heavier pieces down.
+      const drag=3.65-1.95*mass,travel=(1-Math.exp(-drag*age))/drag
+      const d=extent*travel*2.36,roll=travel*2.12
+      const face=cos(flip*roll)
+      const px=x+vx*d,py=y+vy*d+128*(age-travel)/drag
+      const radius=(sw+sh)/density
       if(abs(px)>w/2+radius||abs(py)>h/2+radius)continue
       ctx.save()
       ctx.translate(px,py)
-      ctx.rotate(spin*f)
-      ctx.scale(shrink*cos(flip*f),shrink)
-      ctx.globalAlpha=1-ease((t-.25)/.91)
+      ctx.rotate(spin*roll)
+      ctx.scale(face,1)
+      ctx.globalAlpha=(1-ease((t-.22)/.94))*(.67+.33*face)
       ctx.drawImage(atlas.canvas,u,v,sw,sh,l/density-122.5-x,top/density-41-y,sw/density,sh/density)
       ctx.restore()
     }
-    const blast=ease((t+.045)/.14)*(1-ease((t-.1)/.52))
-    const radius=13+out(t/1.18)*extent
-    glow(0,0,radius*1.45,blast)
-    ctx.save()
-    ctx.globalCompositeOperation='lighter'
-    glow(0,0,radius*.7,blast)
-    ctx.scale(1,.058);glow(0,0,w*.85,blast);ctx.restore()
-    if(t<.85)for(const ring of rings){
-      ctx.save()
-      ctx.globalAlpha=(1-ease(t/.85))*.84
-      ctx.scale(radius,radius);ctx.rotate(f*ring.spin)
-      ctx.strokeStyle=ring.width>.01?'#d98a22':'#fff0a8'
-      ctx.lineWidth=ring.width;ctx.stroke(ring.path)
-      ctx.restore()
+    if(t<.54){
+      const blast=1-ease((t-.032)/.508)
+      const radius=38+out(t/.52)*min(extent*.64,223)
+      glow(0,0,radius,blast)
+      glow(0,0,radius*.41,blast*.74)
     }
     for(const p of spray){
       const age=(t-p.delay)/p.life
@@ -2289,7 +2339,7 @@ function paintGoldLeaf(stage){
     stage.classList.remove('tempered')
     canvas.width=canvas.height=1
     metal=foil=veins=star=shadow=atlas=null
-    tiles.length=rifts.length=spray.length=rings.length=0
+    tiles.length=rifts.length=spray.length=0
   }
   function paint(){
     if(ended)return
@@ -2310,7 +2360,9 @@ function paintGoldLeaf(stage){
       ctx.globalAlpha=1
       if(time<impact)harden(time)
       else{
-        if(!stage.classList.contains('tempered'))harden(impact-1)
+        // A delayed decode can skip the entire hardening phase. The atlas
+        // is already cut, so never paint an intact logo behind the debris.
+        if(!stage.classList.contains('tempered'))stage.classList.add('tempered')
         shatter((time-impact)/1000)
       }
     }catch(error){stop();console.warn('Gold leaf unavailable',error)}
@@ -4124,6 +4176,17 @@ function paintGoldLeaf(stage){
   <div class="wrap">
     <a class="brand" href="#hero" aria-label="FJPM, home"><img src="art/fjpm-reverse.svg" loading="lazy" alt="FJPM" width="245" height="82"></a>
     <span>© 2026 Francis Jesmar P. Montalbo</span>
+    <details class="visits" data-visits hidden>
+      <summary>
+        <svg viewBox="0 0 36 32" aria-hidden="true" width="29" height="26" fill="currentColor">
+          <circle cx="18" cy="19" r="4" fill="#ef6842"/>
+          <path d="M1 2Q18 6 35 2L33 6Q18 9 3 6ZM5 7Q18 9 31 7L30 9H6ZM9 9H12L11 27H7ZM24 9H27L29 27H25ZM4 12H32V14H4ZM17 9H19V13H17ZM6 27H12V29H6ZM24 27H30V29H24ZM13 27L18 25L23 27L18 26ZM11 31L18 28L25 31L18 30Z"/>
+        </svg>
+        Site visits <strong></strong>
+        <svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1L5.5 5.5L10 1" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+      </summary>
+      <p>Visits across all pages, including the gate. This browser saves the last visit time and total to group views less than 30 minutes apart. The number updates on your next counted visit. <a href="https://visitorbadge.io/" rel="noreferrer">Visitor Badge</a> receives your network address and the site address. It publishes aggregate statistics such as browsers and countries.</p>
+    </details>
     <button hidden id="unseal" type="button" aria-label="Open the scroll" aria-haspopup="dialog" aria-controls="letter">
     <span class="keepsake"><img width="340" height="160" src="art/makimono.svg" loading="lazy" alt=""></span>
     <span class="unwrap">Open the scroll <svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></span>
@@ -4300,6 +4363,7 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
+<script defer src="visits.js?v=32b67676ef22"></script>
 <script defer src="soundscape.js?v=6e0681fc338b"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
@@ -4317,5 +4381,5 @@ function paintGoldLeaf(stage){
 <script defer src="share-page.js?v=51a041cd0a4e"></script>
 <script defer src="hints.js?v=c359396f23e2"></script>
 <script defer src="air.js?v=903e2faadd36"></script>
-<script defer src="hanabi.js?v=c4681d8c2e0c"></script>
+<script defer src="hanabi.js?v=011670394648"></script>
 </body></html>

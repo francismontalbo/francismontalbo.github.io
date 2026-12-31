@@ -1613,6 +1613,13 @@ html:is(.priming,.preparing) #hero:before{background-image:none}
 .site-end .brand img{width:clamp(148px,16vw,258px)}
 .end-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px}
 .site-end .wrap>span{color:#dfdfd6;letter-spacing:0}
+.visits{color:#f1ce8a;max-width:min(100%,390px)}
+.visits summary{cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:44px;list-style:none;font:500 12px/1.2 Plex,monospace;text-transform:uppercase;letter-spacing:.07em}
+.visits summary::-webkit-details-marker{display:none}
+.visits strong{font:600 17px/1 Inter,sans-serif;color:#fff5d9;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.visits[open] svg:last-child{transform:rotate(180deg)}
+.visits p{background:#17140ee8;color:#f2ecdf;padding:12px 16px;font:400 13px/1.55 Inter,sans-serif;margin:0}
+.visits p a{color:#f1ce8a;text-decoration:underline}
 .site-end .end-nav :is(a,button){text-decoration-color:#ae895b;min-height:36px;display:flex;align-items:center}
 .site-end .end-nav :is(a,button):hover{color:#f8c578}
 @media(min-width:1024px) and (max-height:820px){
@@ -4382,7 +4389,7 @@ html.ya-night body{isolation:auto;background:none}
 html.ya-night body>.air,html.ya-night body::before,html.ya-night body::after{visibility:hidden}
 html.ya-night #hero>.lead,html.ya-night .site-end,
 html.ya-night #site-nav:not(:has(#sound-panel:not([hidden]))){opacity:0}
-.hanabi .shaft{position:absolute;left:-28px;top:0;width:56px;height:112px;transform-origin:50% 0;will-change:transform}
+.hanabi .shaft{position:absolute;inset:-4px auto auto -30px;width:60px;height:316px;transform-origin:50% 4px;will-change:transform}
 @media(forced-colors:active){
   #return-top{border:2px solid LinkText;background:Canvas;color:LinkText}
   #return-top svg{display:none}
