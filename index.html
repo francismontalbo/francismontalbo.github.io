@@ -1,10 +1,34 @@
 <!doctype html>
 <html lang="en" class="still"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Research &amp; Source Code | Dr. Francis Jesmar P. Montalbo</title>
+<link rel="canonical" href="https://francismontalbo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://francismontalbo.github.io/">
+<meta property="og:title" content="AI Research &amp; Source Code | Dr. Francis Jesmar P. Montalbo">
+<meta property="og:site_name" content="Dr. Francis Jesmar P. Montalbo">
+<meta property="og:description" content="See how MHADFormer classifies brain MRI scans in Alzheimer’s research. Read the illustrated brief, explore the source code or propose a collaboration.">
+<meta property="og:locale" content="en_PH">
+<meta property="og:image" content="https://francismontalbo.github.io/art/share/ai-research-montalbo-2027.jpg">
+<meta property="og:image:secure_url" content="https://francismontalbo.github.io/art/share/ai-research-montalbo-2027.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How AI reads a brain MRI. Dr. Francis Jesmar P. Montalbo beside an Edo-style MRI illustration. Read the brief and see the code.">
+<meta name="description" content="See how MHADFormer classifies brain MRI scans in Alzheimer’s research. Read the illustrated brief, explore the source code or propose a collaboration.">
+<meta name="author" content="Dr. Francis Jesmar P. Montalbo">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@francismontalbo">
+<meta name="twitter:site" content="@francismontalbo">
+<meta name="twitter:title" content="AI Research &amp; Source Code | Dr. Francis Jesmar P. Montalbo">
+<meta name="twitter:description" content="See how MHADFormer classifies brain MRI scans in Alzheimer’s research. Read the illustrated brief, explore the source code or propose a collaboration.">
+<meta name="twitter:image" content="https://francismontalbo.github.io/art/share/ai-research-montalbo-2027.jpg">
+<meta name="twitter:image:alt" content="How AI reads a brain MRI. Dr. Francis Jesmar P. Montalbo beside an Edo-style MRI illustration. Read the brief and see the code.">
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.f335de9076ec.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.b6e7b4619e37.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -131,10 +155,12 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
      their moving contents. Their crop stays fixed when the brush wakes. */
   html.opening.covered :is(main>section:not(#hero),.site-end){display:none}
   html.opening.covered .opening-panels div{animation:none}
-  /* Retain the same lacquer surface across first paint and the first
-     strokes. Prepare the illuminated seam as the monogram turns gold. */
-  html.opening.preparing .opening-panels div{box-shadow:none}
-  html.opening.preparing .opening-panels div:before{background:#10100f var(--lacquer) center/cover no-repeat}
+  /* One continuous lacquer surface while the leaves are stationary. Keep
+     both door clocks running and give them their own textures as the
+     monogram hardens, before the illuminated seam and hinge motion. */
+  html.opening.preparing .opening-panels{background:#10100f var(--lacquer) center/cover no-repeat}
+  html.opening.preparing .opening-panels div{box-shadow:none;background:none}
+  html.opening.preparing .opening-panels div:before{content:none}
   html.opening.preparing .opening-panels div:after{visibility:hidden}
   html.opening.covered .opening-panels div:after,
   html.opening.covered .ink-stage{display:none}
@@ -159,6 +185,26 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   html.opening.waiting-flight .hayabusa::after{animation-play-state:paused!important}
   html.opening.preparing :is(main>section:not(#hero),.site-end):not(.measured){
     content-visibility:auto;contain-intrinsic-block-size:auto 1000px
+  }
+}
+/* A gust already carries each petal and mist trail into place on its
+   own child. Do not run the idle breeze on its parent at the same time.
+   Resume those loops in phase as the falcon finishes the approach. */
+@media screen and (max-width:740px),screen and (pointer:coarse){
+  html.opening #hero :is(.drift,.mist,.wind-glint,.cloudbank),
+  html.opening #site-nav .stride,
+  html.opening body::before,html.opening body::after{animation-play-state:paused!important}
+  /* During touch scrolling, travel already moves the landscape. Let the
+     breeze and paper keep their current phase until the horse lands.
+     The same rule covers the guide's final descent after the doors lift. */
+  body.kabuto-flying #hero :is(.drift,.mist,.wind-glint,.cloudbank),
+  html.inking #hero :is(.drift,.mist,.wind-glint,.cloudbank){animation-play-state:paused!important}
+  @supports selector(body:has(.steed.running)){
+    body:has(#site-nav .steed:is(.starting,.running,.settling))::before,
+    body:has(#site-nav .steed:is(.starting,.running,.settling))::after,
+    body:has(#site-nav .steed:is(.starting,.running,.settling)) #hero :is(.drift,.mist,.wind-glint,.cloudbank){
+      animation-play-state:paused!important
+    }
   }
 }
 
@@ -194,6 +240,16 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 #entry-heading:focus{outline:none}
 #entry-heading{font:400 clamp(38px,6.6vh,64px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.043em;margin:1.6vh 0 0;color:#fff5df}
 .seal-options{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:clamp(22px,4vh,42px) auto 0;padding-inline:16px}
+.seal-brief{
+  position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:44px;
+  font:500 14px/1.4 Inter,Arial,sans-serif;letter-spacing:.005em;color:#ffe2ad;
+  text-shadow:0 1px 4px #160a05,0 0 12px #160a05;text-decoration:underline;
+  text-underline-offset:4px;text-decoration-color:#d8ad6e99
+}
+.seal-brief:is(:hover,:focus-visible){color:#fff8e5;text-decoration-color:currentColor}
+#entry-seal.aiming .seal-brief,.seal-face:has(#seal-status:not(:empty)) .seal-brief{visibility:hidden}
+@media(max-height:545px){.seal-brief{position:static;transform:none;flex-basis:100%;justify-content:center}}
 .seal-options button{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:52px;min-width:184px;padding:12px 21px;font:580 15px/1.4 Inter,Arial,sans-serif;letter-spacing:-.02em;
@@ -289,6 +345,17 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 #entry-seal.aiming :is(#entry-name,#entry-heading,.seal-options){opacity:0;transition:opacity .14s}
 #entry-seal.repeating :is(#entry-name,#entry-heading,.seal-options){visibility:hidden}
 #entry-seal .yumi{position:fixed;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+/* The muted picture replaces all live gate layers, including the CSS
+   fracture, while the same event sequence drives the sound controls. */
+.imperial-shot{
+  position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;z-index:3;
+  pointer-events:none;opacity:0;background:#100b09
+}
+.projecting .imperial-shot{opacity:1;transition:opacity .29s ease-in-out}
+#entry-seal.screened-film :is(.imperial-gate,.seal-face){display:none}
+html.covered:has(#entry-seal.projecting) .opening-panels{visibility:hidden}
+#entry-seal.screened-film .imperial-shot{transition:none}
+#entry-seal.projecting.breaking{animation:none;background:#100b09}
 /* Only the archer is visible between the seal fade and the flyby.
    Visibility keeps the geometry and the paused brush clocks intact. */
 html.covered body>:not(#entry-seal,.opening-panels),
@@ -337,7 +404,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.f335de9076ec.css"></noscript>
+<noscript><link rel="stylesheet" href="site.b6e7b4619e37.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -346,33 +413,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 <link rel="preload" href="art/ridge-ink.webp" as="image" type="image/webp" media="screen and (min-width:961px)" fetchpriority="high">
 <link rel="preload" href="art/signature.svg" media="screen and (min-width:961px)" as="image">
 <link rel="preload" imagesrcset="art/light-540.webp?v=2 540w, art/light-640.webp?v=2 640w, art/light-840.webp?v=2 840w, art/light.webp?v=2 1170w" imagesizes="(max-width: 522px) 70vw, (max-width: 740px) 366px, (max-width: 960px) 37vw, (min-width: 1024px) and (max-height: 820px) min(39vw, 53vh), (max-width: 1455px) 39vw, 556px" media="screen and (min-width:961px)" as="image" type="image/webp">
-<title>Dr. Francis Jesmar P. Montalbo | AI Research &amp; Code</title>
-<link rel="canonical" href="https://francismontalbo.github.io/">
-<meta name="description" content="Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.">
-<meta name="author" content="Dr. Francis Jesmar P. Montalbo">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@francismontalbo">
-<meta name="twitter:site" content="@francismontalbo">
-<meta name="twitter:title" content="Dr. Francis Jesmar P. Montalbo | AI Research &amp; Code">
-<meta name="twitter:description" content="Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.">
-<meta name="twitter:image" content="https://francismontalbo.github.io/art/fjpm-profile.jpg">
-<meta name="twitter:image:alt" content="Portrait of Dr. Francis Jesmar P. Montalbo with his FJPM brush mark and a vermilion sun.">
-<meta property="og:type" content="profile">
-<meta property="og:url" content="https://francismontalbo.github.io/">
-<meta property="og:title" content="Dr. Francis Jesmar P. Montalbo | AI Research &amp; Code">
-<meta property="og:site_name" content="Dr. Francis Jesmar P. Montalbo">
-<meta property="og:description" content="Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.">
-<meta property="og:locale" content="en_PH">
-<meta property="profile:first_name" content="Francis Jesmar">
-<meta property="profile:last_name" content="Montalbo">
-<meta property="og:image" content="https://francismontalbo.github.io/art/fjpm-profile.jpg">
-<meta property="og:image:secure_url" content="https://francismontalbo.github.io/art/fjpm-profile.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portrait of Dr. Francis Jesmar P. Montalbo with his FJPM brush mark and a vermilion sun.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://francismontalbo.github.io/#profile-page","url":"https://francismontalbo.github.io/","name":"Dr. Francis Jesmar P. Montalbo | AI Research & Code","description":"Explore Dr. Montalbo’s illustrated AI research in medical imaging, speech and agriculture. Read the studies, find code or propose a collaboration.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://francismontalbo.github.io/#website","url":"https://francismontalbo.github.io/","name":"Dr. Francis Jesmar P. Montalbo","alternateName":["FJPM","Francis Montalbo"],"publisher":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"inLanguage":"en"},"mainEntity":{"@type":"Person","@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo","name":"Francis Jesmar P. Montalbo","honorificPrefix":"Dr.","alternateName":["FJP Montalbo","Francis Jesmar P Montalbo","Francis Jesmar Montalbo","Francis Montalbo"],"url":"https://francismontalbo.github.io/","mainEntityOfPage":{"@id":"https://francismontalbo.github.io/#profile-page"},"image":"https://francismontalbo.github.io/assets/img/profile-hero-cutout.png","jobTitle":["Research Scientist","Associate Professor","AI Software Engineer"],"worksFor":{"@type":"CollegeOrUniversity","@id":"https://francismontalbo.github.io/#batstateu","name":"Batangas State University","address":{"@type":"PostalAddress","addressCountry":"PH"},"department":{"@type":"Organization","name":"College of Informatics and Computing Sciences"}},"affiliation":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"Organization","name":"Center for Artificial Intelligence and Smart Technologies","alternateName":"CAIST"}],"alumniOf":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"CollegeOrUniversity","name":"Technological Institute of the Philippines – Manila"}],"knowsAbout":["Efficient deep learning","Computer vision","Medical imaging","Biomedical signal processing","Speech analysis","Smart agriculture","Software engineering"],"memberOf":[{"@type":"Organization","name":"IEEE"},{"@type":"Organization","name":"National Research Council of the Philippines"}],"identifier":[{"@type":"PropertyValue","propertyID":"ORCID","value":"0000-0002-1493-5080","url":"https://orcid.org/0000-0002-1493-5080"},{"@type":"PropertyValue","propertyID":"Scopus Author ID","value":"57212309186","url":"https://www.scopus.com/authid/detail.uri?authorId=57212309186"},{"@type":"PropertyValue","propertyID":"Google Scholar","value":"PV8dJDkAAAAJ","url":"https://scholar.google.com/citations?user=PV8dJDkAAAAJ"}],"sameAs":["https://scholar.google.com/citations?user=PV8dJDkAAAAJ","https://orcid.org/0000-0002-1493-5080","https://www.scopus.com/authid/detail.uri?authorId=57212309186","https://github.com/francismontalbo","https://www.linkedin.com/in/sirjmmontalbo/","https://www.facebook.com/docfrancismontalbo/","https://www.tiktok.com/@francisjesmarmontalbo","https://www.webofscience.com/wos/author/record/2163797","https://www.researchgate.net/profile/Francis_Jesmar_Montalbo","https://loop.frontiersin.org/people/1267355/overview","https://www.kaggle.com/francismon","https://x.com/francismontalbo"]},"author":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://francismontalbo.github.io/assets/img/profile-hero-cutout.png","caption":"Dr. Francis Jesmar P. Montalbo"},"citation":[{"@type":"ScholarlyArticle","name":"MHADFormer: A Cost-Efficient Multiscale Hybrid Transformer Mixer Model for Automating Alzheimer’s Disease Diagnosis from MRI Scans","datePublished":"2026","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2026.114624","url":"https://doi.org/10.1016/j.asoc.2026.114624","identifier":"10.1016/j.asoc.2026.114624","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/mhadformer","url":"https://github.com/francismontalbo/mhadformer"}},{"@type":"ScholarlyArticle","name":"TUMbRAIN: A transformer with a unified mobile residual attention inverted network for diagnosing brain tumors from magnetic resonance scans","datePublished":"2025","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.neucom.2024.128583","url":"https://doi.org/10.1016/j.neucom.2024.128583","identifier":"10.1016/j.neucom.2024.128583","isPartOf":{"@type":"Periodical","name":"Neurocomputing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/tumbrain","url":"https://github.com/francismontalbo/tumbrain"}},{"@type":"ScholarlyArticle","name":"DySARNet: a lightweight self‑attention deep learning model for diagnosing dysarthria from speech recordings","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-024-20053-w","url":"https://doi.org/10.1007/s11042-024-20053-w","identifier":"10.1007/s11042-024-20053-w","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"A Multi‑Vision Monitoring Framework for Simultaneous Real‑Time Unmanned Aerial Monitoring of Farmer Activity and Crop Health","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.atech.2024.100466","url":"https://doi.org/10.1016/j.atech.2024.100466","identifier":"10.1016/j.atech.2024.100466","isPartOf":{"@type":"Periodical","name":"Smart Agricultural Technology"}},{"@type":"ScholarlyArticle","name":"On the optimized fused filament fabrication of polylactic acid using multiresponse central composite design and desirability function algorithm","datePublished":"2024","author":[{"@type":"Person","name":"RD Maalihan"},{"@type":"Person","name":"JCV Aggari"},{"@type":"Person","name":"AS Alon"},{"@type":"Person","name":"RB Latayan"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"AD Javier"}],"@id":"https://doi.org/10.1177/09544089241247454","url":"https://doi.org/10.1177/09544089241247454","identifier":"10.1177/09544089241247454","isPartOf":{"@type":"Periodical","name":"Journal of Process Mechanical Engineering"}},{"@type":"ScholarlyArticle","name":"S3AR U‑Net: A Separable Squeezed Similarity Attention‑gated Residual U‑Net for Glottis Segmentation","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2024.106047","url":"https://doi.org/10.1016/j.bspc.2024.106047","identifier":"10.1016/j.bspc.2024.106047","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Automating Mosquito Taxonomy by Compressing and Enhancing a Feature Fused EfficientNet with Knowledge Distillation and a Novel Residual Skip Block","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2023.102072","url":"https://doi.org/10.1016/j.mex.2023.102072","identifier":"10.1016/j.mex.2023.102072","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Machine‑based Mosquito Taxonomy with a Lightweight Network‑fused Efficient Dual ConvNet with Residual Learning and Knowledge Distillation","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2022.109913","url":"https://doi.org/10.1016/j.asoc.2022.109913","identifier":"10.1016/j.asoc.2022.109913","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"}},{"@type":"ScholarlyArticle","name":"Fusing Compressed Deep ConvNets with a Self‑Normalizing Residual Block and Alpha Dropout for a Cost‑Efficient Classification and Diagnosis of Gastrointestinal Tract Diseases","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2022.101925","url":"https://doi.org/10.1016/j.mex.2022.101925","identifier":"10.1016/j.mex.2022.101925","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"An overview of remote monitoring methods in biodiversity conservation","datePublished":"2022","author":[{"@type":"Person","name":"R. G. Kerry"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"R. Das"},{"@type":"Person","name":"S. Patra"},{"@type":"Person","name":"G. P. Mahaptra"},{"@type":"Person","name":"G. K. Maurya"},{"@type":"Person","name":"V. Nayak"},{"@type":"Person","name":"A. B. Jena"},{"@type":"Person","name":"K. E. Ukhurebor"},{"@type":"Person","name":"R. C. Jena"},{"@type":"Person","name":"S. Gouda"},{"@type":"Person","name":"S. Majhi"},{"@type":"Person","name":"J. R. Rout"}],"@id":"https://doi.org/10.1007/s11356-022-23242-y","url":"https://doi.org/10.1007/s11356-022-23242-y","identifier":"10.1007/s11356-022-23242-y","isPartOf":{"@type":"Periodical","name":"Environmental Science and Pollution Research"}},{"@type":"ScholarlyArticle","name":"Diagnosing Gastrointestinal Diseases from Endoscopy Images through a Multi‑Fused CNN with Auxiliary Layers, Alpha Dropouts, and a Fusion Residual Block","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2022.103683","url":"https://doi.org/10.1016/j.bspc.2022.103683","identifier":"10.1016/j.bspc.2022.103683","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Truncating Fined‑Tuned Vision‑Based Models to Lightweight Deployable Diagnostic Tools for SARS‑CoV‑2 Infected Chest X‑Rays and CT‑Scans","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-022-12484-0","url":"https://doi.org/10.1007/s11042-022-12484-0","identifier":"10.1007/s11042-022-12484-0","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"Automated Diagnosis of Diverse Coffee Leaf Images through a Stage‑Wise Aggregated Triple Deep Convolutional Neural Network","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s00138-022-01277-y","url":"https://doi.org/10.1007/s00138-022-01277-y","identifier":"10.1007/s00138-022-01277-y","isPartOf":{"@type":"Periodical","name":"Machine Vision and Applications"}},{"@type":"ScholarlyArticle","name":"Truncating a Densely Connected Convolutional Neural Network with Partial Layer Freezing and Feature Fusion for Diagnosing COVID‑19 from Chest X‑Rays","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2021.101408","url":"https://doi.org/10.1016/j.mex.2021.101408","identifier":"10.1016/j.mex.2021.101408","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Diagnosing Covid‑19 Chest X‑Rays with a Lightweight Truncated DenseNet with Partial Layer Freezing and Feature Fusion","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2021.102583","url":"https://doi.org/10.1016/j.bspc.2021.102583","identifier":"10.1016/j.bspc.2021.102583","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Empirical Analysis of a Fine‑Tuned Deep Convolutional Model in Classifying and Detecting Malaria Parasites from Blood Smears","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. S. Alon"}],"@id":"https://doi.org/10.3837/tiis.2021.01.009","url":"https://doi.org/10.3837/tiis.2021.01.009","identifier":"10.3837/tiis.2021.01.009","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"A Computer‑Aided Diagnosis of Brain Tumors Using a Fine‑Tuned YOLO‑based Model with Transfer Learning","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.3837/tiis.2020.12.011","url":"https://doi.org/10.3837/tiis.2020.12.011","identifier":"10.3837/tiis.2020.12.011","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"Classifying Barako coffee leaf diseases using deep convolutional models","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.26555/ijain.v6i2.495","url":"https://doi.org/10.26555/ijain.v6i2.495","identifier":"10.26555/ijain.v6i2.495","isPartOf":{"@type":"Periodical","name":"International Journal of Advances in Intelligent Informatics (IJAIN)"}},{"@type":"ScholarlyArticle","name":"CT Scan Liver and Liver Tumor 2D Segmentation: A Deep Learning Review and Empirical Analysis","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"LP Palad"},{"@type":"Person","name":"RL Castillo"},{"@type":"Person","name":"KI Marasigan"},{"@type":"Person","name":"ALP De Ocampo"}],"@id":"https://doi.org/10.1109/ICSPC63060.2024.10862188","url":"https://doi.org/10.1109/ICSPC63060.2024.10862188","identifier":"10.1109/ICSPC63060.2024.10862188"},{"@type":"ScholarlyArticle","name":"Intelligent Control for Automated Fish Feeding System in an Aquaponic Environment","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@type":"Person","name":"AS Alon"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"JR Macalisang"},{"@type":"Person","name":"JCV Aggari"}],"@id":"https://doi.org/10.1109/ICICoS62600.2024.10636920","url":"https://doi.org/10.1109/ICICoS62600.2024.10636920","identifier":"10.1109/ICICoS62600.2024.10636920"},{"@type":"ScholarlyArticle","name":"Performance Analysis of Lightweight Vision Transformers and Deep Convolutional Neural Networks in Detecting Brain Tumors in MRI Scans: An Empirical Approach","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1145/3634875.3634878","url":"https://doi.org/10.1145/3634875.3634878","identifier":"10.1145/3634875.3634878"},{"@type":"ScholarlyArticle","name":"An IoT Smart Lighting System for University Classrooms","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Erwin Enriquez"}],"@id":"https://doi.org/10.1109/ISET49818.2020.00011","url":"https://doi.org/10.1109/ISET49818.2020.00011","identifier":"10.1109/ISET49818.2020.00011"},{"@type":"ScholarlyArticle","name":"An Optimized Classification Model for Coffea Liberica Disease using Deep Convolutional Neural Networks","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/CSPA48992.2020.9068683","url":"https://doi.org/10.1109/CSPA48992.2020.9068683","identifier":"10.1109/CSPA48992.2020.9068683"},{"@type":"ScholarlyArticle","name":"Classification of Stenography using Convolutional Neural Networks and Canny Edge Detection Algorithm","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"DPY Barfeh"}],"@id":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","url":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","identifier":"10.1109/ICCIKE47802.2019.9004359"},{"@type":"ScholarlyArticle","name":"Classification of Fish Species with Augmented Data using Deep Convolutional Neural Network","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906433","url":"https://doi.org/10.1109/ICSEngT.2019.8906433","identifier":"10.1109/ICSEngT.2019.8906433"},{"@type":"ScholarlyArticle","name":"Comparative Analysis of Ensemble Learning Methods in Classifying Network Intrusions","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"E. D. Festijo"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906310","url":"https://doi.org/10.1109/ICSEngT.2019.8906310","identifier":"10.1109/ICSEngT.2019.8906310"},{"@type":"Chapter","name":"The application of magnetic sorbents in seed germination","datePublished":"2024","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Lucky Evbuomwan"},{"@type":"Person","name":"Bamikole Olaleye Akinsehinde"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"},{"@type":"Person","name":"Ahmed El Nemr"}],"@id":"https://doi.org/10.1088/978-0-7503-5909-2ch8","url":"https://doi.org/10.1088/978-0-7503-5909-2ch8","identifier":"10.1088/978-0-7503-5909-2ch8","isPartOf":{"@type":"Book","name":"Environmental Applications of Magnetic Sorbents","isbn":"978-0-7503-5909-2","url":"https://iopscience.iop.org/book/edit/978-0-7503-5909-2"}},{"@type":"Chapter","name":"The challenges of, and perspectives on adsorption applications for environmental sustainability","datePublished":"2023","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Robert Birundu Onyancha"},{"@type":"Person","name":"Kenneth Kennedy Adama"},{"@type":"Person","name":"Osikemekha Anthony Anani"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"}],"@id":"https://doi.org/10.1088/978-0-7503-5598-8ch15","url":"https://doi.org/10.1088/978-0-7503-5598-8ch15","identifier":"10.1088/978-0-7503-5598-8ch15","isPartOf":{"@type":"Book","name":"Adsorption Applications for Environmental Sustainability","isbn":"978-0-7503-5598-8","url":"https://iopscience.iop.org/book/edit/978-0-7503-5598-8.pdf"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://francismontalbo.github.io/#profile-page","url":"https://francismontalbo.github.io/","name":"AI Research & Source Code | Dr. Francis Jesmar P. Montalbo","description":"See how MHADFormer classifies brain MRI scans in Alzheimer’s research. Read the illustrated brief, explore the source code or propose a collaboration.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://francismontalbo.github.io/#website","url":"https://francismontalbo.github.io/","name":"Dr. Francis Jesmar P. Montalbo","alternateName":["FJPM","Francis Montalbo"],"publisher":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"inLanguage":"en"},"mainEntity":{"@type":"Person","@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo","name":"Francis Jesmar P. Montalbo","honorificPrefix":"Dr.","alternateName":["FJP Montalbo","Francis Jesmar P Montalbo","Francis Jesmar Montalbo","Francis Montalbo"],"url":"https://francismontalbo.github.io/","mainEntityOfPage":{"@id":"https://francismontalbo.github.io/#profile-page"},"image":"https://francismontalbo.github.io/assets/img/profile-hero-cutout.png","jobTitle":["Research Scientist","Associate Professor","AI Software Engineer"],"worksFor":{"@type":"CollegeOrUniversity","@id":"https://francismontalbo.github.io/#batstateu","name":"Batangas State University","address":{"@type":"PostalAddress","addressCountry":"PH"},"department":{"@type":"Organization","name":"College of Informatics and Computing Sciences"}},"affiliation":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"Organization","name":"Center for Artificial Intelligence and Smart Technologies","alternateName":"CAIST"}],"alumniOf":[{"@id":"https://francismontalbo.github.io/#batstateu"},{"@type":"CollegeOrUniversity","name":"Technological Institute of the Philippines – Manila"}],"knowsAbout":["Efficient deep learning","Computer vision","Medical imaging","Biomedical signal processing","Speech analysis","Smart agriculture","Software engineering"],"memberOf":[{"@type":"Organization","name":"IEEE"},{"@type":"Organization","name":"National Research Council of the Philippines"}],"identifier":[{"@type":"PropertyValue","propertyID":"ORCID","value":"0000-0002-1493-5080","url":"https://orcid.org/0000-0002-1493-5080"},{"@type":"PropertyValue","propertyID":"Scopus Author ID","value":"57212309186","url":"https://www.scopus.com/authid/detail.uri?authorId=57212309186"},{"@type":"PropertyValue","propertyID":"Google Scholar","value":"PV8dJDkAAAAJ","url":"https://scholar.google.com/citations?user=PV8dJDkAAAAJ"}],"sameAs":["https://scholar.google.com/citations?user=PV8dJDkAAAAJ","https://orcid.org/0000-0002-1493-5080","https://www.scopus.com/authid/detail.uri?authorId=57212309186","https://github.com/francismontalbo","https://www.linkedin.com/in/sirjmmontalbo/","https://www.facebook.com/docfrancismontalbo/","https://www.tiktok.com/@francisjesmarmontalbo","https://www.webofscience.com/wos/author/record/2163797","https://www.researchgate.net/profile/Francis_Jesmar_Montalbo","https://loop.frontiersin.org/people/1267355/overview","https://www.kaggle.com/francismon","https://x.com/francismontalbo"]},"author":{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://francismontalbo.github.io/art/share/ai-research-montalbo-2027.jpg","width":1200,"height":630,"caption":"How AI reads a brain MRI. Dr. Francis Jesmar P. Montalbo beside an Edo-style MRI illustration. Read the brief and see the code."},"citation":[{"@type":"ScholarlyArticle","name":"MHADFormer: A Cost-Efficient Multiscale Hybrid Transformer Mixer Model for Automating Alzheimer’s Disease Diagnosis from MRI Scans","datePublished":"2026","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2026.114624","url":"https://doi.org/10.1016/j.asoc.2026.114624","identifier":"10.1016/j.asoc.2026.114624","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/mhadformer","url":"https://github.com/francismontalbo/mhadformer"}},{"@type":"ScholarlyArticle","name":"TUMbRAIN: A transformer with a unified mobile residual attention inverted network for diagnosing brain tumors from magnetic resonance scans","datePublished":"2025","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.neucom.2024.128583","url":"https://doi.org/10.1016/j.neucom.2024.128583","identifier":"10.1016/j.neucom.2024.128583","isPartOf":{"@type":"Periodical","name":"Neurocomputing"},"subjectOf":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/francismontalbo/tumbrain","url":"https://github.com/francismontalbo/tumbrain"}},{"@type":"ScholarlyArticle","name":"DySARNet: a lightweight self‑attention deep learning model for diagnosing dysarthria from speech recordings","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-024-20053-w","url":"https://doi.org/10.1007/s11042-024-20053-w","identifier":"10.1007/s11042-024-20053-w","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"A Multi‑Vision Monitoring Framework for Simultaneous Real‑Time Unmanned Aerial Monitoring of Farmer Activity and Crop Health","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.atech.2024.100466","url":"https://doi.org/10.1016/j.atech.2024.100466","identifier":"10.1016/j.atech.2024.100466","isPartOf":{"@type":"Periodical","name":"Smart Agricultural Technology"}},{"@type":"ScholarlyArticle","name":"On the optimized fused filament fabrication of polylactic acid using multiresponse central composite design and desirability function algorithm","datePublished":"2024","author":[{"@type":"Person","name":"RD Maalihan"},{"@type":"Person","name":"JCV Aggari"},{"@type":"Person","name":"AS Alon"},{"@type":"Person","name":"RB Latayan"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"AD Javier"}],"@id":"https://doi.org/10.1177/09544089241247454","url":"https://doi.org/10.1177/09544089241247454","identifier":"10.1177/09544089241247454","isPartOf":{"@type":"Periodical","name":"Journal of Process Mechanical Engineering"}},{"@type":"ScholarlyArticle","name":"S3AR U‑Net: A Separable Squeezed Similarity Attention‑gated Residual U‑Net for Glottis Segmentation","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2024.106047","url":"https://doi.org/10.1016/j.bspc.2024.106047","identifier":"10.1016/j.bspc.2024.106047","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Automating Mosquito Taxonomy by Compressing and Enhancing a Feature Fused EfficientNet with Knowledge Distillation and a Novel Residual Skip Block","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2023.102072","url":"https://doi.org/10.1016/j.mex.2023.102072","identifier":"10.1016/j.mex.2023.102072","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Machine‑based Mosquito Taxonomy with a Lightweight Network‑fused Efficient Dual ConvNet with Residual Learning and Knowledge Distillation","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.asoc.2022.109913","url":"https://doi.org/10.1016/j.asoc.2022.109913","identifier":"10.1016/j.asoc.2022.109913","isPartOf":{"@type":"Periodical","name":"Applied Soft Computing"}},{"@type":"ScholarlyArticle","name":"Fusing Compressed Deep ConvNets with a Self‑Normalizing Residual Block and Alpha Dropout for a Cost‑Efficient Classification and Diagnosis of Gastrointestinal Tract Diseases","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2022.101925","url":"https://doi.org/10.1016/j.mex.2022.101925","identifier":"10.1016/j.mex.2022.101925","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"An overview of remote monitoring methods in biodiversity conservation","datePublished":"2022","author":[{"@type":"Person","name":"R. G. Kerry"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"R. Das"},{"@type":"Person","name":"S. Patra"},{"@type":"Person","name":"G. P. Mahaptra"},{"@type":"Person","name":"G. K. Maurya"},{"@type":"Person","name":"V. Nayak"},{"@type":"Person","name":"A. B. Jena"},{"@type":"Person","name":"K. E. Ukhurebor"},{"@type":"Person","name":"R. C. Jena"},{"@type":"Person","name":"S. Gouda"},{"@type":"Person","name":"S. Majhi"},{"@type":"Person","name":"J. R. Rout"}],"@id":"https://doi.org/10.1007/s11356-022-23242-y","url":"https://doi.org/10.1007/s11356-022-23242-y","identifier":"10.1007/s11356-022-23242-y","isPartOf":{"@type":"Periodical","name":"Environmental Science and Pollution Research"}},{"@type":"ScholarlyArticle","name":"Diagnosing Gastrointestinal Diseases from Endoscopy Images through a Multi‑Fused CNN with Auxiliary Layers, Alpha Dropouts, and a Fusion Residual Block","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2022.103683","url":"https://doi.org/10.1016/j.bspc.2022.103683","identifier":"10.1016/j.bspc.2022.103683","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Truncating Fined‑Tuned Vision‑Based Models to Lightweight Deployable Diagnostic Tools for SARS‑CoV‑2 Infected Chest X‑Rays and CT‑Scans","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s11042-022-12484-0","url":"https://doi.org/10.1007/s11042-022-12484-0","identifier":"10.1007/s11042-022-12484-0","isPartOf":{"@type":"Periodical","name":"Multimedia Tools and Applications"}},{"@type":"ScholarlyArticle","name":"Automated Diagnosis of Diverse Coffee Leaf Images through a Stage‑Wise Aggregated Triple Deep Convolutional Neural Network","datePublished":"2022","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1007/s00138-022-01277-y","url":"https://doi.org/10.1007/s00138-022-01277-y","identifier":"10.1007/s00138-022-01277-y","isPartOf":{"@type":"Periodical","name":"Machine Vision and Applications"}},{"@type":"ScholarlyArticle","name":"Truncating a Densely Connected Convolutional Neural Network with Partial Layer Freezing and Feature Fusion for Diagnosing COVID‑19 from Chest X‑Rays","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.mex.2021.101408","url":"https://doi.org/10.1016/j.mex.2021.101408","identifier":"10.1016/j.mex.2021.101408","isPartOf":{"@type":"Periodical","name":"MethodsX"}},{"@type":"ScholarlyArticle","name":"Diagnosing Covid‑19 Chest X‑Rays with a Lightweight Truncated DenseNet with Partial Layer Freezing and Feature Fusion","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1016/j.bspc.2021.102583","url":"https://doi.org/10.1016/j.bspc.2021.102583","identifier":"10.1016/j.bspc.2021.102583","isPartOf":{"@type":"Periodical","name":"Biomedical Signal Processing and Control"}},{"@type":"ScholarlyArticle","name":"Empirical Analysis of a Fine‑Tuned Deep Convolutional Model in Classifying and Detecting Malaria Parasites from Blood Smears","datePublished":"2021","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. S. Alon"}],"@id":"https://doi.org/10.3837/tiis.2021.01.009","url":"https://doi.org/10.3837/tiis.2021.01.009","identifier":"10.3837/tiis.2021.01.009","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"A Computer‑Aided Diagnosis of Brain Tumors Using a Fine‑Tuned YOLO‑based Model with Transfer Learning","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.3837/tiis.2020.12.011","url":"https://doi.org/10.3837/tiis.2020.12.011","identifier":"10.3837/tiis.2020.12.011","isPartOf":{"@type":"Periodical","name":"KSII Transactions on Internet & Information Systems (TIIS)"}},{"@type":"ScholarlyArticle","name":"Classifying Barako coffee leaf diseases using deep convolutional models","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.26555/ijain.v6i2.495","url":"https://doi.org/10.26555/ijain.v6i2.495","identifier":"10.26555/ijain.v6i2.495","isPartOf":{"@type":"Periodical","name":"International Journal of Advances in Intelligent Informatics (IJAIN)"}},{"@type":"ScholarlyArticle","name":"CT Scan Liver and Liver Tumor 2D Segmentation: A Deep Learning Review and Empirical Analysis","datePublished":"2024","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"LP Palad"},{"@type":"Person","name":"RL Castillo"},{"@type":"Person","name":"KI Marasigan"},{"@type":"Person","name":"ALP De Ocampo"}],"@id":"https://doi.org/10.1109/ICSPC63060.2024.10862188","url":"https://doi.org/10.1109/ICSPC63060.2024.10862188","identifier":"10.1109/ICSPC63060.2024.10862188"},{"@type":"ScholarlyArticle","name":"Intelligent Control for Automated Fish Feeding System in an Aquaponic Environment","datePublished":"2024","author":[{"@type":"Person","name":"ALP De Ocampo"},{"@type":"Person","name":"AS Alon"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"JR Macalisang"},{"@type":"Person","name":"JCV Aggari"}],"@id":"https://doi.org/10.1109/ICICoS62600.2024.10636920","url":"https://doi.org/10.1109/ICICoS62600.2024.10636920","identifier":"10.1109/ICICoS62600.2024.10636920"},{"@type":"ScholarlyArticle","name":"Performance Analysis of Lightweight Vision Transformers and Deep Convolutional Neural Networks in Detecting Brain Tumors in MRI Scans: An Empirical Approach","datePublished":"2023","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"}],"@id":"https://doi.org/10.1145/3634875.3634878","url":"https://doi.org/10.1145/3634875.3634878","identifier":"10.1145/3634875.3634878"},{"@type":"ScholarlyArticle","name":"An IoT Smart Lighting System for University Classrooms","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Erwin Enriquez"}],"@id":"https://doi.org/10.1109/ISET49818.2020.00011","url":"https://doi.org/10.1109/ISET49818.2020.00011","identifier":"10.1109/ISET49818.2020.00011"},{"@type":"ScholarlyArticle","name":"An Optimized Classification Model for Coffea Liberica Disease using Deep Convolutional Neural Networks","datePublished":"2020","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/CSPA48992.2020.9068683","url":"https://doi.org/10.1109/CSPA48992.2020.9068683","identifier":"10.1109/CSPA48992.2020.9068683"},{"@type":"ScholarlyArticle","name":"Classification of Stenography using Convolutional Neural Networks and Canny Edge Detection Algorithm","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"DPY Barfeh"}],"@id":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","url":"https://doi.org/10.1109/ICCIKE47802.2019.9004359","identifier":"10.1109/ICCIKE47802.2019.9004359"},{"@type":"ScholarlyArticle","name":"Classification of Fish Species with Augmented Data using Deep Convolutional Neural Network","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"A. A. Hernandez"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906433","url":"https://doi.org/10.1109/ICSEngT.2019.8906433","identifier":"10.1109/ICSEngT.2019.8906433"},{"@type":"ScholarlyArticle","name":"Comparative Analysis of Ensemble Learning Methods in Classifying Network Intrusions","datePublished":"2019","author":[{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"E. D. Festijo"}],"@id":"https://doi.org/10.1109/ICSEngT.2019.8906310","url":"https://doi.org/10.1109/ICSEngT.2019.8906310","identifier":"10.1109/ICSEngT.2019.8906310"},{"@type":"Chapter","name":"The application of magnetic sorbents in seed germination","datePublished":"2024","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Lucky Evbuomwan"},{"@type":"Person","name":"Bamikole Olaleye Akinsehinde"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"},{"@type":"Person","name":"Ahmed El Nemr"}],"@id":"https://doi.org/10.1088/978-0-7503-5909-2ch8","url":"https://doi.org/10.1088/978-0-7503-5909-2ch8","identifier":"10.1088/978-0-7503-5909-2ch8","isPartOf":{"@type":"Book","name":"Environmental Applications of Magnetic Sorbents","isbn":"978-0-7503-5909-2","url":"https://iopscience.iop.org/book/edit/978-0-7503-5909-2"}},{"@type":"Chapter","name":"The challenges of, and perspectives on adsorption applications for environmental sustainability","datePublished":"2023","author":[{"@type":"Person","name":"Kingsley Eghonghon Ukhurebor"},{"@type":"Person","name":"Uyiosa Osagie Aigbe"},{"@type":"Person","name":"Robert Birundu Onyancha"},{"@type":"Person","name":"Kenneth Kennedy Adama"},{"@type":"Person","name":"Osikemekha Anthony Anani"},{"@type":"Person","name":"Joseph Onyeka Emegha"},{"@type":"Person","name":"Benedict Okundaye"},{"@type":"Person","name":"Rout George Kerry"},{"@type":"Person","name":"Atala Bihari Jena"},{"@id":"https://francismontalbo.github.io/#dr-francis-jesmar-montalbo"},{"@type":"Person","name":"Olusoji Anthony Ayeleso"},{"@type":"Person","name":"Grace Jokthan"},{"@type":"Person","name":"Aizebeoje Balogun Vincent"}],"@id":"https://doi.org/10.1088/978-0-7503-5598-8ch15","url":"https://doi.org/10.1088/978-0-7503-5598-8ch15","identifier":"10.1088/978-0-7503-5598-8ch15","isPartOf":{"@type":"Book","name":"Adsorption Applications for Environmental Sustainability","isbn":"978-0-7503-5598-8","url":"https://iopscience.iop.org/book/edit/978-0-7503-5598-8.pdf"}}]}</script>
 <noscript><style>.requires-js,#hero .reel-controls,.toolset{display:none!important}#site-nav .index-fallback{display:block!important}</style></noscript>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="edo-gate"><path d="M2 4q10 3 20 0M3 10h18M7 6 5 21m12-15 2 15M3 21h4m10 0h4"/></g><g id="edo-gate-detail"><circle cx="12" cy="15.5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-lens"><circle cx="11" cy="11" r="8"/><path d="m17 17 5 5M6 11h2m6 0h2M11 6v2m0 6v2"/></g><g id="edo-lens-detail"><circle cx="11" cy="11" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-robe"><path d="M3 21v-4q0-3 5-4l4 4 4-4q5 1 5 4v4H3Zm9-4-3 4"/></g><g id="edo-robe-detail"><circle cx="12" cy="6.7" r="4.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scroll"><path d="M5 17V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2h-3m0-3v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2h12l1 3"/></g><g id="edo-scroll-detail"><path d="M9 3h5v10l-2.5-2L9 13Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-fan"><path d="M2 7q10-8 20 0l-7 9h-6ZM6 13l8 9m4-9-8 9M8 5l4 14 4-14"/></g><g id="edo-fan-detail"><circle cx="12" cy="9" r="3.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-letter"><path d="M2 5h20v14H2ZM3 6l9 7 9-7M3 18l5-5m13 5-5-5"/></g><g id="edo-letter-detail"><circle cx="12" cy="13" r="3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-search"><circle cx="10" cy="10" r="7.4"/><path d="m15.5 15.5 6 6"/></g><g id="edo-search-detail"><path d="M5 10a5 5 0 0 1 5-5v2.4A2.6 2.6 0 0 0 7.4 10Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-menu"><path d="M2 5h20M2 12h13M2 19h20"/></g><g id="edo-menu-detail"><circle cx="20" cy="12" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-next"><path d="M1 11h15v2H1l4-1Z" fill="currentColor" stroke="none"/><path d="m4 9 3 3-3 3"/></g><g id="edo-next-detail"><path d="M12 5 23 12 12 19l3-7Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-close"><path d="M3 2 21 19l-2 2L3 5Z" fill="currentColor" stroke="none"/></g><g id="edo-close-detail"><path d="M21 2 3 19l2 2L21 5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></g><g id="edo-expand-detail"><path d="M12 7l5 5-5 5-5-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-play"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-play-detail"><path d="M9 6 19 12 9 18Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-pause"><path d="M8 3a10 10 0 1 0 8 0"/></g><g id="edo-pause-detail"><path d="M7 6h3.5v12H7Zm6.5 0H17v12h-3.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-sound"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-sound-detail"><path d="M15 8q4 4 0 8l-1.3-1.5q2.6-2.5 0-5Zm3-4q8 8 0 16l-1.5-1.6q6.5-6.4 0-12.8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-muted"><path d="M2 9h4l6-5v16l-6-5H2Z"/></g><g id="edo-muted-detail"><path d="M15 9l1.5-1.5 2.5 3 2.5-3L23 9l-2.7 3L23 15l-1.5 1.5-2.5-3-2.5 3L15 15l2.7-3Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-scan"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M12 6a6 6 0 0 0 0 12 6 6 0 0 0 0-12Zm0 1v10"/></g><g id="edo-scan-detail"><path d="M1 10h22v2H1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-voice"><path d="M2 10v4m8-11v18m8-15v12"/></g><g id="edo-voice-detail"><path d="M5 6h2v12H5zm8-1h2v14h-2zm8 5h2v4h-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-farm"><path d="M2 17q3-2 6 0t6 0 7 0M3 21q3-2 6 0t6 0 6 0M12 17v-6Q4 12 3 5q8-1 9 6Z"/></g><g id="edo-farm-detail"><path d="M12 13Q11 3 22 2q0 9-10 11Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-network"><path d="M4 6l8 6 8-7M4 18l8-6 8 7"/><circle cx="4" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="19" r="2"/></g><g id="edo-network-detail"><circle cx="12" cy="12" r="4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-code"><path d="m7 6-5 6 5 6M17 6l5 6-5 6"/></g><g id="edo-code-detail"><path d="M8 22 13 3l3-1-5 19Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-book"><path d="M2 7q6 0 10 4 4-4 10-4v13q-5-2-10 1-5-3-10-1ZM12 11v10"/></g><g id="edo-book-detail"><circle cx="12" cy="5" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-brush"><path d="M8 13 18 2l4 4-11 10ZM14 7l3 3"/></g><g id="edo-brush-detail"><path d="M10 17Q9 23 1 22c4-3 0-7 6-8Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-copy"><path d="M5 16H2V3h13v2M7 8h14v14H7Z"/></g><g id="edo-copy-detail"><path d="M11 11h6v2h-6Zm0 4h4v2h-4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-photo"><path d="M2 4h20v16H2ZM3 18l6-7 4 4 2-2 6 6"/></g><g id="edo-photo-detail"><circle cx="16" cy="9" r="2.7" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-seal"><path d="M7 14l-2 8 7-3 7 3-2-8"/><circle cx="12" cy="9" r="7.5"/></g><g id="edo-seal-detail"><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-badge"><path d="M2 4h20v16H2ZM14 10h5m-5 4h3M5 16q3-5 6 0"/></g><g id="edo-badge-detail"><circle cx="8" cy="9" r="2.6" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-cabinet"><path d="M3 3h7v7H3Zm0 11h7v7H3Zm11 0h7v7h-7Z"/></g><g id="edo-cabinet-detail"><circle cx="17.5" cy="6.5" r="4.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-podium"><path d="M3 13h18m-15 0 2 8h8l2-8M5 10V7h2M8 12q4-4 8 0"/></g><g id="edo-podium-detail"><circle cx="12" cy="5" r="3.8" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-degree"><path d="m1 8 11-5 11 5-11 5Zm5 3v5q6 5 12 0v-5"/></g><g id="edo-degree-detail"><path d="M20 8h2v7l1 5h-4l1-5Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-bookmark"><path d="M4 3h12v18l-6-4-6 4ZM16 3h4v6"/></g><g id="edo-bookmark-detail"><path d="m20 7 2 2-1 2 1.5 5h-5l1.5-5-1-2Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-printer"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6Z"/></g><g id="edo-printer-detail"><path d="M9 16h6v2H9Z" fill="var(--cinnabar,#d53420)" stroke="none"/><circle cx="18" cy="11" r="1.4" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-replay"><path d="M3 8a10 10 0 1 1 0 8M3 3v5h5"/></g><g id="edo-replay-detail"><path d="M10 7 18 12 10 17Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-wind"><path d="M2 8h10a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h9a3 3 0 1 1-3 3"/></g><g id="edo-wind-detail"><path d="M15 17q3-3 8-1-3 6-8 1Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-crane"><path d="M1 9 6 5l4 8 6 1 6-4-4 6-7 5-6-12Z" fill="currentColor" stroke="none"/></g><g id="edo-crane-detail"><path d="M9 14 21 2l-5 13-5 4Z" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-join"><circle cx="8" cy="12" r="6.6"/></g><g id="edo-join-detail"><path d="M16 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16m0 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-compass"><path d="m11 6-8 15m10-15 8 15M6 15q6 3 12 0M12 3V1"/></g><g id="edo-compass-detail"><circle cx="12" cy="6" r="3.5" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-houses"><path d="m1 13 6-6 6 6m-2 0 6-6 6 6M3 12v8h18v-8M9 20v-5h6v5"/></g><g id="edo-houses-detail"><circle cx="12" cy="5" r="3.3" fill="var(--cinnabar,#d53420)" stroke="none"/></g><g id="edo-up"><g stroke="none"><path fill="var(--ya-gold,#ce8f2f)" d="M4.8 16.4C.6 10 4 4.2 9.8 3.1 2.6 3.2-.8 11 3.2 16.4ZM19.2 16.4C23.4 10 20 4.2 14.2 3.1 21.4 3.2 24.8 11 20.8 16.4Z"/><path fill="currentColor" d="M0 15.8H5L7 17.4H1ZM24 17.9H18.6L17.6 19.3H23ZM1.2 19.4H6.8L7.4 20.6H3Z"/></g></g><g id="edo-up-detail"><g stroke="none"><g transform="translate(1 0.65) scale(.917)"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g></g></g></defs></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="ya-up" stroke="none"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g><g id="ya-crest"><g stroke="none"><path fill="var(--ya-gold,#ce8f2f)" d="M4.8 16.4C.6 10 4 4.2 9.8 3.1 2.6 3.2-.8 11 3.2 16.4ZM19.2 16.4C23.4 10 20 4.2 14.2 3.1 21.4 3.2 24.8 11 20.8 16.4Z"/><path fill="currentColor" d="M0 15.8H5L7 17.4H1ZM24 17.9H18.6L17.6 19.3H23ZM1.2 19.4H6.8L7.4 20.6H3Z"/></g><g stroke="none"><g transform="translate(1 0.65) scale(.917)"><path fill="currentColor" d="M12 .4Q14.1 5 19.4 11.7L13.2 9.1V20L12 23.9 10.8 20V9.1L4.6 11.7Q9.9 5 12 .4Z"/><path fill="var(--ya-gold,#d59b3e)" d="M12 1.9 12.3 8.2 17.8 10.4Q14 6.5 12 1.9Z"/><path fill="var(--ya-red,#cf331d)" d="M9.9 17.1 6 13.6 6.6 19.6 10 22.5ZM14.1 17.1 18 13.6 17.4 19.6 14 22.5ZM10 10.6H14V12.5H10Z"/></g></g></g><g id="ya-out" transform="rotate(45 12 12)"><use href="#ya-up"/></g><g id="ya-right" transform="rotate(90 12 12)"><use href="#ya-up"/></g><g id="ya-in" transform="rotate(135 12 12)"><use href="#ya-up"/></g><g id="ya-down" transform="rotate(180 12 12)"><use href="#ya-up"/></g><g id="ya-left" transform="rotate(-90 12 12)"><use href="#ya-up"/></g></defs></svg>
@@ -492,6 +533,7 @@ html.covered body::before,html.covered body::after{display:none!important}
       <button id="enter-silent" type="button"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
  <path d="M2 9h4l6-5v16l-6-5H2z"/><path d="M16 9l6 6m0-6-6 6"/>
 </svg>Enter silently</button>
+      <a class="seal-brief" href="research/mhadformer/">Brain MRI study &amp; source code <svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a>
     </div>
     <p id="seal-status" role="status"></p>
   </div>
@@ -607,6 +649,107 @@ function gateSplinters(ctx,w,h,cy,age,halo=()=>{}){
     }
   }
   ctx.restore()
+}
+
+// The portrait sequence uses the same 350 animation frames rendered at
+// 60 Hz. Fetch opportunistically while the visitor is at the seal. Always
+// keep the live solver for other shapes, slow links and decoder failure.
+function warmImperialShot(){
+  const fits=()=>{
+    const aspect=innerWidth/innerHeight
+    return aspect>=.40&&aspect<=.565&&innerWidth<=540&&devicePixelRatio>=1.5
+  }
+  const net=navigator.connection
+  if(!fits()||!matchMedia('(pointer:coarse)').matches||
+     net?.saveData||/2g|3g/.test(net?.effectiveType)||location.protocol==='file:')return
+  const film=document.createElement('video')
+  if(!film.canPlayType('video/mp4; codecs="avc1.64002A"'))return
+  film.muted=film.defaultMuted=film.playsInline=true
+  film.disablePictureInPicture=true
+  film.preload='auto'
+  film.className='imperial-shot'
+  film.setAttribute('aria-hidden','true')
+  film.tabIndex=-1
+  // Give WebKit the URL directly. Its media process can then make range
+  // requests, decode incrementally and release compressed data as it plays.
+  const warm=()=>{film.src='art/imperial-60.mp4'}
+  // Keep initial rendering and the portrait request ahead of the clip.
+  if(document.readyState==='complete')warm()
+  else window.addEventListener('load',warm,{once:true})
+  return function play(seal,release,impact,hit,fallback){
+    window.removeEventListener('load',warm)
+    if(!film.hasAttribute('src'))warm()
+    let deadline,watch,contact,hideFace,origin,closed=false,hitOnce=false
+    let misses=0,aligned=false
+    function close(){
+      if(closed)return
+      closed=true
+      clearTimeout(deadline);clearTimeout(contact);clearTimeout(hideFace);clearInterval(watch)
+      window.removeEventListener('resize',check)
+      film.onerror=film.onplaying=null
+      film.pause()
+      film.remove()
+      film.removeAttribute('src')
+      film.load()
+      seal.classList.remove('projecting','screened-film')
+    }
+    function recover(){
+      if(closed)return
+      close()
+      // Never replay the bow, voice or entry event after a stall.
+      fallback(origin,hitOnce)
+    }
+    function strike(){
+      if(closed||hitOnce)return
+      hitOnce=true
+      hit()
+    }
+    function frame(_,info){
+      if(closed||hitOnce)return
+      if(info.mediaTime>=impact-.006)strike()
+      else film.requestVideoFrameCallback(frame)
+    }
+    function check(){
+      if(!fits())return recover()
+      if(origin==null||document.hidden)return
+      const t=(performance.now()-origin)/1000
+      if(t>=impact+1.1)return
+      const playhead=film.currentTime
+      // A decoder can report the previous keyframe while it primes. A
+      // single coarse sample is not a stall. Never repeat a sound cue.
+      misses=Math.abs(playhead-t)>.20?misses+1:0
+      if(film.paused||misses>=2)return recover()
+      // Estimate contact from the last quarter-second of the flight. Keep
+      // the timer as a fallback on ports without per-frame video callbacks.
+      const remaining=impact-playhead
+      if(!aligned&&!hitOnce&&remaining>0&&remaining<=.26&&Math.abs(playhead-t)<.14){
+        aligned=true
+        clearTimeout(contact)
+        contact=setTimeout(strike,remaining*1000)
+        film.requestVideoFrameCallback?.(frame)
+      }
+    }
+    film.onerror=recover
+    film.onplaying=()=>{
+      if(closed||origin!=null)return
+      clearTimeout(deadline)
+      origin=performance.now()-Math.min(34,film.currentTime*1000)
+      seal.classList.add('projecting')
+      hideFace=setTimeout(()=>seal.classList.add('screened-film'),315)
+      document.dispatchEvent(new CustomEvent('fjpm-yumi',{detail:{release,impact}}))
+      contact=setTimeout(strike,Math.max(0,origin+impact*1000-performance.now()))
+      watch=setInterval(check,135)
+      window.addEventListener('resize',check)
+    }
+    // Never hold the entrance waiting for the clip.
+    deadline=setTimeout(recover,440)
+    if(!fits()||film.error)recover()
+    else{
+      seal.append(film)
+      try{film.play()?.catch(recover)}catch{recover()}
+    }
+    return close
+  }
 }
 
 // The guardian's shoulder, elbow, glove and bow all share the same
@@ -991,7 +1134,7 @@ function scene(ctx){
   }
   return {halo,bow,missile,nimbus,comet,forge}
 }
-function run(seal,plate,hit){
+function run(seal,plate,hit,resumeAt,landed=false){
   const canvas=document.createElement('canvas')
   canvas.setAttribute('aria-hidden','true')
   canvas.className='yumi'
@@ -1002,7 +1145,7 @@ function run(seal,plate,hit){
   if(!ctx)return hit()
   const {halo,bow,missile,nimbus,comet,forge}=scene(ctx)
   const warrior=armour(ctx)
-  let w,h,cy,s,ratio,frame,spent=false,stopped=false,dirty=true,origin
+  let w,h,cy,s,ratio,frame,spent=landed,stopped=false,dirty=true,origin=resumeAt
   const resize=()=>{dirty=true}
   // Do not re-composite the lacquer, animated foil and hidden page under
   // the opaque middle of the shot. Restore before the seal slides back.
@@ -1048,6 +1191,10 @@ function run(seal,plate,hit){
   // Never make an input guard depend on an image or a running GPU.
   const fallback=()=>{strike();cleanup()}
   let timeout=setTimeout(fallback,4000)
+  if(resumeAt!=null){
+    clearTimeout(timeout)
+    timeout=setTimeout(fallback,Math.max(80,resumeAt+(impact+1.44)*1000-performance.now()))
+  }
   window.addEventListener('resize',resize)
   seal.append(canvas)
   function render(t){
@@ -1197,17 +1344,23 @@ return function prepare(){
     portrait.src=innerWidth<=700?'art/guardian-draw-864.webp':'art/guardian-draw.webp'
   }
   const decoded=portrait.decode?portrait.decode().catch(()=>{}):Promise.resolve()
+  const film=warmImperialShot()
   return (seal,hit)=>{
     const plate=seal.querySelector('.seal-print')
     let cancelled=false,stop,limit
     const abort=()=>{cancelled=true;clearTimeout(limit);stop?.()}
-    const begin=()=>{
+    const live=(resumeAt,landed)=>{
       if(cancelled)return
-      clearTimeout(limit)
-      if(!portrait.naturalWidth)return hit()
-      try{stop=run(seal,plate,hit)}catch{hit()}
+      const begin=()=>{
+        if(cancelled)return
+        clearTimeout(limit)
+        if(!portrait.naturalWidth)return hit()
+        try{stop=run(seal,plate,hit,resumeAt,landed)}catch{hit()}
+      }
+      Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,1150)})]).then(begin)
     }
-    Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,1150)})]).then(begin)
+    if(film)stop=film(seal,release,impact,hit,live)
+    else live()
     return abort
   }
 }
@@ -1306,6 +1459,7 @@ function dispose(job){
   job.paint?.disconnect()
   cancelAnimationFrame(job.frame)
   clearTimeout(job.limit)
+  clearTimeout(job.exposure)
   document.removeEventListener('visibilitychange',job.resume)
   document.removeEventListener('DOMContentLoaded',job.resume)
 }
@@ -1332,6 +1486,14 @@ function finishOpening(){
 }
 function prime(stage){
   const job=pending={painted:false,ink:false,started:false,measured:[]}
+  // Decode the responsive candidate the browser already selected while
+  // the gate is closed. A network or decoding error cannot block entry.
+  function decodePortrait(){
+    if(job!==pending)return
+    document.querySelector('#portrait-series .plate img')?.decode?.().catch(()=>{})
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decodePortrait,{once:true})
+  else decodePortrait()
   // Let the doors, portrait and controls arrive on time even when the
   // network is late. Only hold the approach, flapping and final crossfade.
   function wingsReady(){
@@ -1349,6 +1511,43 @@ function prime(stage){
   // never skip a whole pen stroke to catch up. Shift the doors and bird
   // together with the ink. Leave ordinary, continuous motion to the browser.
   let previous,offset=0,sequence
+  function syncClocks(){
+    if(!sequence){
+      const effects=document.getAnimations?.()||stage.getAnimations({subtree:true})
+      sequence=new Set(writing)
+      for(const animation of effects){
+        const effect=animation.effect
+        const target=effect?.target
+        if(target?.closest?.('.opening-panels,#hero,#site-nav')&&
+           effect.getTiming().iterations!==Infinity&&animation.animationName){
+          sequence.add(animation)
+        }
+      }
+    }
+    // A pending play may have a null startTime while the panels already
+    // have a compositor clock. Pin the nib, CSS and pseudo-element tracks
+    // to one epoch, including short strokes whose forwards fill persists.
+    const start=job.origin+offset
+    for(const animation of sequence){
+      if(animation.playState==='running'||animation.playState==='finished')animation.startTime=start
+    }
+  }
+  function expose(){
+    if(job!==pending||!job.chapters)return
+    clearTimeout(job.exposure)
+    root.classList.remove('preparing')
+    for(const node of job.measured)node.classList.remove('measured')
+    job.measured=[]
+    job.chapters=null
+  }
+  function exposureGuard(){
+    if(job!==pending||!job.chapters)return
+    // A missed stroke moves every presentation clock by the same offset.
+    // Honor that correction even if the fallback runs between paints.
+    const remaining=job.origin+offset+3650-performance.now()
+    if(remaining>8)job.exposure=setTimeout(exposureGuard,remaining)
+    else expose()
+  }
   function step(now){
     if(job!==pending)return
     // The first flake is needed at 1.97s. Create its context once the
@@ -1362,22 +1561,9 @@ function prime(stage){
     // Never rewind the release past the burst or a panel's start event.
     // After the last brush lift the two flyers follow the compositor clock.
     const penActive=now-job.origin-offset<2810
-    if(penActive&&gap>70&&offset<1400&&document.getAnimations){
-      // Reading animations can force layout. Only query on a missed frame.
-      if(!sequence)sequence=document.getAnimations().filter(animation=>{
-        const target=animation.effect?.target
-        return target?.closest?.('.opening-panels,#hero,#site-nav')
-          && animation.effect.getTiming().iterations!==Infinity
-      })
-      const extra=Math.min(gap-34,1400-offset)
-      offset+=extra
-      for(const animation of sequence){
-        // A short crossbar may already have finished inside the missed
-        // frame. Its forwards fill is still visible and must move too.
-        if(animation.startTime!=null&&['running','finished'].includes(animation.playState)){
-          animation.startTime+=extra
-        }
-      }
+    if(penActive&&gap>70&&offset<1400){
+      offset+=Math.min(gap-34,1400-offset)
+      syncClocks()
     }
     if(job.loading&&!job.flightLimit&&now-job.origin-offset>=4030){
       root.classList.add('waiting-flight')
@@ -1385,21 +1571,21 @@ function prime(stage){
       clearTimeout(openingTimer)
       openingTimer=setTimeout(finishOpening,7550)
     }
-    // Deliver real chapter sizes progressively before the panels part.
-    if(job.chapters&&now>=job.next){
-      job.next=now+140
-      const next=job.chapters.shift()
-      if(next){
+    // Do a single section's layout at a time under the opaque lacquer.
+    // Keep the wind and paper asleep until the brush has lifted. On a slow
+    // device the portrait must become visible before the doors, even if
+    // some below-fold sections still need their final measurements.
+    if(job.chapters){
+      const age=now-job.origin-offset
+      if(age>=3500||(!job.chapters.length&&age>=3180))expose()
+      else if(job.chapters.length&&now>=job.next){
+        job.next=now+140
+        const next=job.chapters.shift()
         next.classList.add('measured')
         job.measured.push(next)
-      }else{
-        root.classList.remove('preparing')
-        for(const node of job.measured)node.classList.remove('measured')
-        job.measured=[]
-        job.chapters=null
       }
     }
-    job.frame=requestAnimationFrame(step)
+    if(penActive||job.chapters||(job.loading&&!job.flightLimit))job.frame=requestAnimationFrame(step)
   }
   function start(){
     if(job!==pending||job.started||document.hidden)return
@@ -1409,10 +1595,13 @@ function prime(stage){
     job.next=performance.now()+100
     root.classList.remove('priming')
     for(const animation of writing)animation.play()
+    syncClocks()
     announce(stage)
     clearTimeout(openingTimer)
     openingTimer=setTimeout(finishOpening,10300)
     job.chapters=Array.from(document.querySelectorAll('main>section:not(#hero),.site-end'))
+    // WAAPI may advance on the compositor while JS misses a frame.
+    job.exposure=setTimeout(exposureGuard,3650)
     job.frame=requestAnimationFrame(step)
   }
   function reveal(now){
@@ -1602,7 +1791,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.f335de9076ec.css">
+<link rel="stylesheet" href="site.b6e7b4619e37.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -1626,7 +1815,7 @@ function paintGoldLeaf(stage){
   const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
   const mark=new Image()
   mark.src='art/fjpm-reverse.svg'
-  let frame,ended=false,scale,w,h,extent,signature,sun,dirty=true,prepared=false
+  let frame,ended=false,scale,w,h,extent,signature,sun,dirty=true
   const small=innerWidth<760
   const tiles=[],rifts=[],spray=[],rings=[]
   function layer(w,h){
@@ -1635,13 +1824,13 @@ function paintGoldLeaf(stage){
     return c.getContext('2d')
   }
   const density=small?3:4
-  let metal,veins,foil,star
+  let metal,veins,foil,star,atlas,shadow,cut=0
   function measure(){
     const r=stage.getBoundingClientRect()
     const width=stage.querySelector('.ink-stage').clientWidth||min(r.width*.69,562)
     if(!r.width||!r.height||!width)return false
     // Cap the cost on high-density displays and ultrawide monitors.
-    const ratio=min(devicePixelRatio||1,1.8,Math.sqrt(1800000/(r.width*r.height)))
+    const ratio=min(devicePixelRatio||1,2,Math.sqrt(1800000/(r.width*r.height)))
     canvas.width=Math.round(r.width*ratio)
     canvas.height=Math.round(r.height*ratio)
     scale=width*ratio/245
@@ -1666,11 +1855,6 @@ function paintGoldLeaf(stage){
     for(const [pos,color] of colors)wash.addColorStop(pos,color)
     return wash
   }
-  function stamp(pen){
-    pen.globalCompositeOperation='destination-in'
-    pen.drawImage(mark,-122.5,-41,245,82)
-    pen.globalCompositeOperation='source-over'
-  }
   function gild(){
     const plate=()=>{
       const p=layer(245*density,82*density)
@@ -1687,7 +1871,17 @@ function paintGoldLeaf(stage){
       p.fillStyle=rand()<.65?'#fffcda54':'#47150755'
       p.fillRect(rand()*245-122.5,rand()*82-41,rand()*1.1+.12,rand()*.46+.08)
     }
-    stamp(p)
+    p.globalCompositeOperation='destination-in'
+    p.drawImage(mark,-122.5,-41,245,82)
+    p.globalCompositeOperation='source-over'
+    // The silhouette and its shadow never change. Cast it once, outside
+    // the source plate, then use the same edge under every foil frame.
+    shadow=layer(p.canvas.width+12*density,p.canvas.height+12*density)
+    shadow.shadowColor='#371201'
+    shadow.shadowOffsetX=shadow.canvas.width
+    shadow.shadowOffsetY=density*1.2
+    shadow.shadowBlur=density*1.45
+    shadow.drawImage(p.canvas,6*density-shadow.canvas.width,6*density)
     star=layer(96,96)
     const glow=star.createRadialGradient(48,48,0,48,48,48)
     for(const [k,c] of [[0,'#fffde6'],[.12,'#ffe289d9'],[.34,'#ffae335e'],[1,'#ed5f0000']])glow.addColorStop(k,c)
@@ -1718,7 +1912,10 @@ function paintGoldLeaf(stage){
       cell.forEach(([u,v],i)=>i?path.lineTo(u,v):path.moveTo(u,v))
       path.closePath()
       const angle=Math.atan2(y*1.85,x)+(rand()-.5)*.45
-      tiles.push({x,y,path,angle,speed:.44+rand()*.94,spin:(rand()-.5)*8,flip:rand()*7,
+      const xs=cell.map(p=>p[0]),ys=cell.map(p=>p[1])
+      const l=Math.floor((min(...xs)+122.5)*density),t=Math.floor((min(...ys)+41)*density)
+      const sw=Math.ceil((max(...xs)+122.5)*density)-l,sh=Math.ceil((max(...ys)+41)*density)-t
+      tiles.push({x,y,path,l,t,sw,sh,angle,speed:.44+rand()*.94,spin:(rand()-.5)*8,flip:rand()*7,
         start:3150+hypot(x,y)*4.3+rand()*110})
     }
     // Irregular radial splits in the vermilion sun, with fine offshoots.
@@ -1745,6 +1942,47 @@ function paintGoldLeaf(stage){
       const path=new Path2D(),a=rand()*circle,n=.32+rand()*2.1,r=1+rand()*.108
       path.arc(0,0,r,a,a+n)
       rings.push({path,width:.002+rand()**3*.022,spin:(rand()-.5)*1.6})
+    }
+  }
+  function cracks(t,light){
+    const v=veins
+    v.clearRect(-123,-42,246,84)
+    for(const tile of tiles){
+      if(t<tile.start)continue
+      v.globalAlpha=ease((t-tile.start)/140)
+      v.lineWidth=1.32;v.strokeStyle='#301000';v.stroke(tile.path)
+      v.lineWidth=.44+.44*light;v.strokeStyle='#fffde4';v.stroke(tile.path)
+    }
+    v.globalAlpha=1
+    v.globalCompositeOperation='destination-in'
+    v.drawImage(metal.canvas,-122.5,-41,245,82)
+    v.globalCompositeOperation='source-over'
+    foil.drawImage(v.canvas,-122.5,-41,245,82)
+  }
+  // The launch frame is deterministic. Pack the actual Voronoi fragments
+  // while the pen is moving, with a transparent gutter for interpolation.
+  // Per-frame rotations then sample just the occupied texels of each shard.
+  function cutShards(batch){
+    if(!atlas){
+      foil.drawImage(metal.canvas,-122.5,-41,245,82)
+      cracks(impact,1)
+      let x=1,y=1,row=0
+      const width=256*density
+      for(const tile of tiles){
+        if(x+tile.sw+1>width){x=1;y+=row+2;row=0}
+        tile.u=x;tile.v=y
+        x+=tile.sw+2;row=max(row,tile.sh)
+      }
+      atlas=layer(width,y+row+1)
+    }
+    const end=min(tiles.length,cut+batch)
+    for(;cut<end;cut++){
+      const {path,u,v,l,t}=tiles[cut]
+      atlas.save()
+      atlas.setTransform(density,0,0,density,u-l+122.5*density,v-t+41*density)
+      atlas.clip(path)
+      atlas.drawImage(foil.canvas,-122.5,-41,245,82)
+      atlas.restore()
     }
   }
   function glow(x,y,r,a){
@@ -1785,23 +2023,12 @@ function paintGoldLeaf(stage){
     gleam.addColorStop(0,'#fffcd300');gleam.addColorStop(.52,'#fffff9f5');gleam.addColorStop(1,'#fff4b000')
     p.fillStyle=gleam;p.fillRect(-123,-42,246,84)
     p.globalCompositeOperation='source-over'
-    if(t>=3150){
-      const v=veins
-      v.clearRect(-123,-42,246,84)
-      for(const tile of tiles){
-        if(t<tile.start)continue
-        v.globalAlpha=ease((t-tile.start)/140)
-        v.lineWidth=1.32;v.strokeStyle='#301000';v.stroke(tile.path)
-        v.lineWidth=.44+.44*light;v.strokeStyle='#fffde4';v.stroke(tile.path)
-      }
-      v.globalAlpha=1;stamp(v)
-      p.drawImage(v.canvas,-122.5,-41,245,82)
-    }
+    if(t>=3150)cracks(t,light)
     if(hard===1&&!stage.classList.contains('tempered'))stage.classList.add('tempered')
     ctx.globalAlpha=hard
-    ctx.shadowColor='#371201';ctx.shadowOffsetY=scale*1.2;ctx.shadowBlur=scale*1.45
+    ctx.drawImage(shadow.canvas,-128.5,-47,257,94)
     ctx.drawImage(p.canvas,-122.5,-41,245,82)
-    ctx.shadowColor='transparent';ctx.globalAlpha=1
+    ctx.globalAlpha=1
     if(light){
       glow(0,0,12+light**3*47,light)
       ctx.save()
@@ -1815,16 +2042,17 @@ function paintGoldLeaf(stage){
       ctx.scale(1+f,1+f);split(impact);ctx.restore()
     }
     if(t<1.16)for(const tile of tiles){
-      const {x,y,angle,speed,spin,flip,path}=tile
+      const {x,y,angle,speed,spin,flip,u,v,l,t:top,sw,sh}=tile
       const d=extent*f*speed,shrink=1-ease(t/1.16)*.87
+      const px=x+cos(angle)*d,py=y+sin(angle)*d+46*t*t
+      const radius=(sw+sh)*shrink/density
+      if(abs(px)>w/2+radius||abs(py)>h/2+radius)continue
       ctx.save()
-      ctx.translate(x+cos(angle)*d,y+sin(angle)*d+46*t*t)
+      ctx.translate(px,py)
       ctx.rotate(spin*f)
       ctx.scale(shrink*cos(flip*f),shrink)
-      ctx.translate(-x,-y)
-      ctx.clip(path)
       ctx.globalAlpha=1-ease((t-.25)/.91)
-      ctx.drawImage(foil.canvas,-122.5,-41,245,82)
+      ctx.drawImage(atlas.canvas,u,v,sw,sh,l/density-122.5-x,top/density-41-y,sw/density,sh/density)
       ctx.restore()
     }
     const blast=ease((t+.045)/.14)*(1-ease((t-.1)/.52))
@@ -1850,6 +2078,8 @@ function paintGoldLeaf(stage){
       const x=cos(a)*d,y=sin(a)*d+age*age*66
       const alpha=1-ease((age-.25)/.75)
       const length=p.length*(.65+p.depth)
+      const margin=2+length*12
+      if(abs(x)>w/2+margin||abs(y)>h/2+margin)continue
       ctx.save()
       ctx.translate(x,y);ctx.rotate(a)
       if(p.kind<6){
@@ -1903,7 +2133,7 @@ function paintGoldLeaf(stage){
     window.removeEventListener('resize',resize)
     stage.classList.remove('tempered')
     canvas.width=canvas.height=1
-    metal=foil=veins=star=null
+    metal=foil=veins=star=shadow=atlas=null
     tiles.length=rifts.length=spray.length=rings.length=0
   }
   function paint(){
@@ -1911,10 +2141,14 @@ function paintGoldLeaf(stage){
     const time=clock.currentTime||0
     if(time>=6120||clock.playState==='idle')return stop()
     frame=requestAnimationFrame(paint)
-    if(time<1970||!mark.complete||!mark.naturalWidth)return
+    if(time<920||!mark.complete||!mark.naturalWidth)return
     try{
-      if(dirty&&!measure())return
-      if(!prepared){gild();fracture();prepared=true}
+      if(!metal)gild()
+      if(time<1130)return
+      if(!tiles.length)fracture()
+      if(time<1280)return
+      if(cut<tiles.length)cutShards(time>=2660?tiles.length:6)
+      if(time<1970||dirty&&!measure())return
       if(time<2660)return
       ctx.setTransform(scale,0,0,scale,canvas.width/2,canvas.height/2)
       ctx.clearRect(-w/2-1,-h/2-1,w+2,h+2)
@@ -2059,7 +2293,7 @@ function paintGoldLeaf(stage){
         <img class="ink-name" src="art/signature.svg" fetchpriority="high" width="1536" height="1024" alt="">
       </h1>
       <p class="appointment">Associate Professor <i></i> AI Software Engineer</p>
-      <p class="focus">At Batangas State University, I build compact AI models for medical images and speech, and software for smart agriculture. Explore my research and code.</p>
+      <p class="focus">At Batangas State University, I build compact AI models for medical images and speech, and software for smart agriculture. <a href="research/mhadformer/">Explore my brain MRI study and code&nbsp;<svg class="ya ya-out" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-out"/></svg></a></p>
       <div class="hero-ctas"><a href="#works"><svg class="daub" viewBox="0 0 300 64" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
     <g id="papers-mark">
  <path d="M7 6 2 6 27 4 16 3 52 3 45 2 181 3 243 1 237 3 288 2 278 4 297 4 287 7 297 8 292 11 295 12 292 17 296 16 291 23 294 24 290 31 298 31 291 36 294 37 290 40 293 41 288 47 296 45 290 51 294 52 289 56 299 56 275 58 287 59 255 60 265 61 168 60 137 62 89 61 36 63 52 61 6 60 16 58 0 58 5 54 3 51 6 48 2 44 6 43 4 41 8 37 2 38 6 34 2 32 6 28 3 27 5 21 1 21 7 18 4 15 8 11 3 11Z"/>
@@ -3873,7 +4107,7 @@ function paintGoldLeaf(stage){
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
 <script defer src="closing.js?v=fdb947e0efbf"></script>
 <script defer src="garden.js?v=e3de61c7394c" data-scene="garden-scene.js?v=8f66bf4f21ef"></script>
-<script defer src="site.js?v=8452750450ad" data-guide="kabuto.js?v=89fadcb60788" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
+<script defer src="site.js?v=8452750450ad" data-guide="kabuto.js?v=dbcdea9b1377" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
 <script defer src="katana.js?v=3b59fd362ca5"></script>
 <script defer src="inkwash.js?v=aafe9454ec15"></script>
 <script defer src="icon-ink.js?v=05ef53644045"></script>

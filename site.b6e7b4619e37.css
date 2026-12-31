@@ -92,6 +92,9 @@ h1 span{display:block}
 h1 b{font-weight:720;color:var(--signal)}
 .appointment{font-size:clamp(16px,1.32vw,20px);font-weight:580;letter-spacing:-.032em;margin-top:clamp(22px,2.15vw,32px)}
 .appointment i{display:inline-block;width:5px;height:5px;background:var(--signal);border-radius:50%;vertical-align:middle;margin:0 5px 3px}
+.focus a{color:#a52612;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.focus a:is(:hover,:focus-visible){color:var(--ink);text-decoration-thickness:2px}
+.focus .ya{width:1em;height:1em;vertical-align:-.15em}
 .focus{color:#4c4c46;max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.56;margin-top:10px;text-wrap:pretty}
 .hero-ctas,.hero-ctas a,.profile-links,.profile-links a{display:flex;align-items:center}
 .hero-ctas{gap:12px;margin-top:28px}
@@ -1475,6 +1478,8 @@ body #contact{padding-top:0}
 }
 @media(max-width:740px){#hero:before{background-image:url(art/beams-tall.webp)}}
 html:is(.priming,.preparing) #hero:before{background-image:none}
+/* Let the sun and window light carry the exposure change. Keep the face
+   at full brightness and the cutout's shadow constant as the doors part. */
 .plate:first-child img{filter:drop-shadow(9px 3px 9px #451a0c18)}
 .plate:first-child .sun{box-shadow:0 0 100px #fa491323}
 @media screen{
@@ -1511,7 +1516,7 @@ html:is(.priming,.preparing) #hero:before{background-image:none}
 }
 @keyframes window-light{from{transform:translateX(-5%);opacity:.32}}
 @keyframes sunrise{from{transform:translateY(7%) scale(.91);opacity:.33}}
-@keyframes sidelight{from{filter:brightness(.24) drop-shadow(14px 4px 15px #451a0c38);translate:0 2%}}
+@keyframes sidelight{from{translate:0 2%}}
 @keyframes mast-arrival{from{translate:0 -14px}}
 @keyframes settle{from{opacity:.12;translate:0 14px}}
 @keyframes develop{from{opacity:.45;filter:brightness(.44);clip-path:inset(0 12% 0 0)}to{clip-path:inset(0)}}

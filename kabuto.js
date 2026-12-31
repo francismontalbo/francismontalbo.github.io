@@ -863,7 +863,15 @@
       if(!f.entry)f.elapsed+=elapsed
       const p=f.route?guidePapers(f):f.entry?formation(f,delta):trajectory(f,max(0,f.elapsed))
       if(f.route){feel=p.feel;look=p.look;lift=p.lift}
-      if(!p){queue();return}
+      if(!p){
+        // The guide is prewarmed and fully transparent during the brush.
+        // Sleep until the last few frames before the burst, then follow
+        // the same door clock even if a slow stroke has shifted it.
+        const wait=f.entry?fjpmImpact-(f.depart.currentTime||0)-90:0
+        if(wait>24)rest=setTimeout(queue,wait)
+        else queue()
+        return
+      }
       loc={x:p.x,y:p.y,size:p.size}
       size=p.size;turn=p.turn;tilt=p.tilt;roll=p.roll;spread=p.spread;reach=p.reach;height=p.height;alpha=p.fade
       grip=p.landing.grip;brace=p.landing.brace;stroke=p.landing.stroke
