@@ -224,7 +224,7 @@
         }else if(intersectionRatio>=.16){
           // While the guide is carrying us past a chapter, show its
           // finished print. Exit re-arms the brush for the return trip.
-          if(root.classList.contains('kabuto-route')&&!img.closest('#works'))finish(img)
+          if(root.classList.contains('ya-flight')||(root.classList.contains('kabuto-route')&&!img.closest('#works')))finish(img)
           else enter(img)
         }
       }
@@ -240,7 +240,7 @@
   function returning(){
     if(endY-scrollY<32)return
     window.removeEventListener('scroll',returning)
-    if(quiet()||document.hidden||harvest.classList.contains('pending'))return
+    if(quiet()||document.hidden||root.classList.contains('ya-flight')||harvest.classList.contains('pending'))return
     const rect=harvest.getBoundingClientRect()
     if(rect.bottom>inset&&rect.top<innerHeight)enter(harvest,true)
   }

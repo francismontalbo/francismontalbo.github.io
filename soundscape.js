@@ -41,6 +41,7 @@ if(replay)files.unseal='art/sound/unseal.mp3'
 // Optional effects never block the opening or the main ambient tracks.
 const optional={
   kiai:'art/sound/kiai.mp3',gate:'art/sound/gate-strike.mp3',bow:'art/sound/bow.mp3',impact:'art/sound/impact.mp3',
+  hanabi:'art/sound/hanabi.mp3',
   garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'
 }
 const soundURL=name=>new URL(optional[name]||files[name],base)
@@ -66,7 +67,7 @@ for(const name of ['ambience','effects']){
     if(ready){
       mix()
       if(!levels[name])stopVoices(name)
-      else if(name==='effects'){native?.warmHits();warmGarden();warmScroll()}
+      else if(name==='effects'){native?.warmHits();warmGarden();warmScroll();warmHanabi()}
       if(name==='ambience'&&!birdTimer)birds(2500)
     }
   }
@@ -768,7 +769,7 @@ function stopArrival(){
 }
 // The return arrow and its shell share a flight, but the arrival flash
 // owns the detonation. No timer can fire it after an interrupted scroll.
-let hanabiInFlight=false,burstNumber=0,stringSnap,embers
+let hanabiInFlight=false,burstNumber=0,stringSnap
 const hanabiVoices=new Set()
 function stopHanabi(){
   hanabiInFlight=false
@@ -782,25 +783,19 @@ function stopHanabi(){
   }
   hanabiVoices.clear()
 }
-// One cached wash of low, rolling pressure and little independent
-// ignitions. The embers get sparser and duller as they fall. No oscillator
-// nodes, timers or individual audio sources per visible spark.
-function fireworkTail(data,hz){
-  let low=0,mid=0,heat=0,rumble=.93,drop=0
-  const fade=Math.exp(-3.7/hz)
-  for(let i=0;i<data.length;i++){
-    const t=i/hz,u=i/data.length,n=rand(-1,1)
-    low+=.049*(n-low)
-    mid+=.34*(n-mid)
-    if(t>.067&&Math.random()*hz<108*(1-u)*(1-u)+6){
-      heat=rand(.17,.73)*(1-u)
-      drop=rand(.971,.995)
-    }
-    const glow=heat*(n-mid+low*.8)
-    const wave=rumble*(1.54*low+.23*mid)*Math.min(1,t*28)
-    data[i]=(wave+glow)*Math.min(1,(data.length-1-i)/(hz*.11))
-    rumble*=fade
-    heat*=drop
+// Prepare the single firecracker recording only when the return control
+// becomes available, or when sound is enabled farther down the page.
+// One sample clock keeps the fast roll together even on slower devices.
+const returnTop=$('#return-top')
+function warmHanabi(force=false){
+  if(!active()||!levels.effects||(!force&&(!returnTop||returnTop.hidden)))return
+  if(native)return native.warmHanabi()
+  if(!loads.hanabi)load('hanabi').catch(()=>{})
+  if(!stringSnap){
+    // Reuse only the release from the opening, without the draw or voice.
+    stringSnap=ctx.createBuffer(1,5760,16000)
+    const shot=bowSamples(stringSnap.getChannelData(0),16000,0,.36)
+    while(!shot.next().done){}
   }
 }
 function hanabiSound({detail}){
@@ -829,50 +824,42 @@ function hanabiSound({detail}){
   if(phase==='launch'){
     stopHanabi()
     hanabiInFlight=true
+    warmHanabi(true)
     const flight=.76+.94*p
-    keep(cue('air',{rate:1.27/flight,level:1.32+.47*p,damp:flight*.58,rise:.045,space:0,pan:x*.53}))
+    keep(cue('air',{rate:1.27/flight,level:1.57+.68*p,damp:flight*.58,rise:.045,space:0,pan:x*.53}))
     if(native){
       if(p>.75)native.warmHits(3)
-      if(native.ready('bow'))keep(native.play('effects',3.72,.8,.84,1.12,0,'bow'))
-      else keep(native.play('effects',0,.56,.41,1.88,0,'impact'))
+      if(native.ready('bow'))keep(native.play('effects',3.72,.8,1.23,1.12,0,'bow'))
+      else keep(native.play('effects',0,.56,.69,1.88,0,'impact'))
       return
     }
-    if(!stringSnap){
-      // Use just the release of the opening archer, with no draw or voice.
-      stringSnap=ctx.createBuffer(1,5760,16000)
-      const shot=bowSamples(stringSnap.getChannelData(0),16000,0,.36)
-      while(!shot.next().done){}
-    }
-    play(stringSnap,.89+.32*p,1.18-.21*p,x*.72)
-    // Prepare the tail after launch, outside the visual impact frame.
-    if(!embers)setTimeout(()=>{
-      if(!hanabiInFlight||!active()||!levels.effects||embers)return
-      embers=ctx.createBuffer(1,33792,16000)
-      fireworkTail(embers.getChannelData(0),16000)
-    },0)
+    play(stringSnap,1.19+.53*p,1.18-.21*p,x*.72)
     return
   }
   if(phase!=='burst'||!hanabiInFlight)return
   hanabiInFlight=false
-  const weight=.65+.82*p
+  // The same clock drives the ten rapid flashes and both closing shells.
+  // Preserve the sound slider and the existing master soft limiter.
+  const weight=.91+1.1*p,rate=1/(.65+.35*p)
   if(native){
     const id=burstNumber
     const hit=(gain,rate)=>{
       if(id===burstNumber)keep(native.play('effects',0,.56,gain,rate,0,'impact'))
     }
-    hit(.72*weight,1.21-.37*p)
-    if(p>.52)native.later('effects',.22,()=>hit(.22+.24*p,1.47))
-    if(p>.75)native.later('effects',.43,()=>hit(.41,1.18))
-    const glow=native.ready('unseal')?'afterglow':'air'
-    keep(cue(glow,{rate:1.3-.49*p,level:weight,damp:.29,rise:.02,space:0}))
+    hit(.66*weight,1.21-.37*p)
+    if(p>.52)native.later('effects',.22,()=>hit(.27+.31*p,1.47))
+    if(p>.75)native.later('effects',.43,()=>hit(.54,1.18))
+    if(native.ready('hanabi'))keep(native.play('effects',0,2.52,.81+.5*p,rate,0,'hanabi'))
+    else keep(cue('air',{rate:1.3-.49*p,level:weight,damp:.29,rise:.02,space:0}))
     return
   }
   warmImpact()
   play(pulse,weight,1.21-.37*p,x*.26)
-  if(embers)play(embers,.41+.55*p,1.65-.83*p,x*.45)
+  if(buffers.hanabi)play(buffers.hanabi,.92+.91*p,rate,0)
+  else keep(cue('air',{rate:1.3-.49*p,level:weight,damp:.29,rise:.02,space:0}))
   // The satellite chrysanthemums open at different distances and angles.
-  if(p>.52)play(pulse,.29+.34*p,1.47,-.68,.22)
-  if(p>.75)play(pulse,.56,1.18,.69,.43)
+  if(p>.52)play(pulse,.38+.48*p,1.47,-.68,.22)
+  if(p>.75)play(pulse,.79,1.18,.69,.43)
 }
 function bindScenes(){
   document.addEventListener('fjpm-hanabi',hanabiSound)
@@ -881,6 +868,7 @@ function bindScenes(){
   const observe=(el,attr,fn)=>{
     if(el&&window.MutationObserver)new MutationObserver(fn).observe(el,{attributes:true,attributeFilter:[attr],subtree:el===nav})
   }
+  observe(returnTop,'hidden',()=>warmHanabi())
   // Listen to takeoff itself. No wing cue when the visitor skips the
   // flight, goes straight to a link or has disabled animation.
   const perch=$('.site-end')
@@ -1038,7 +1026,7 @@ function mediaPlayer(){
       // The fastest contacts are only 123 ms apart. A complete short
       // recording can play to its own end on alternating channels, with
       // no seeking into the middle of an MP3 or per-frame gain changes.
-      if(file==='pawl'||file==='impact'){
+      if(file==='pawl'||file==='impact'||file==='hanabi'){
         // Use the least recently played channel. Native decoders can
         // still be rewinding after the ended event has fired.
         voices.splice(voices.indexOf(voice),1)
@@ -1046,7 +1034,8 @@ function mediaPlayer(){
         if(!el.ended&&el.currentTime>.001)el.currentTime=0
         const ended=el.onended=()=>release(voice)
         // Also return the channel if the platform drops the ended event.
-        voice.end=setTimeout(ended,Math.ceil((file==='pawl'?320:660)/rate)+90)
+        const timeout=file==='pawl'?320:file==='hanabi'?2680:660
+        voice.end=setTimeout(ended,Math.ceil(timeout/rate)+90)
         el.play()?.catch(()=>{if(el.onended===ended)release(voice)})
         return voice
       }
@@ -1123,6 +1112,11 @@ function mediaPlayer(){
       if(!voices.some(v=>v.file===file))voices.push({el:element(file),file})
     }
   }
+  function warmHanabi(){
+    for(const file of ['bow','hanabi']){
+      if(!voices.some(v=>v.file===file))voices.push({el:element(file),file})
+    }
+  }
   function warmHits(count=2){
     // A distant return can overlap the main boom and both side shells.
     const available=voices.filter(v=>v.file==='impact').length
@@ -1149,7 +1143,7 @@ function mediaPlayer(){
     }
   }
   const ready=file=>voices.some(v=>v.file===file&&!v.group&&v.el.readyState>=1)
-  return {start,pause,mix,play,stop,garden,scroll,warmShot,warmHits,later,release,ready}
+  return {start,pause,mix,play,stop,garden,scroll,warmShot,warmHits,warmHanabi,later,release,ready}
 }
 
 function indicate(){
@@ -1212,6 +1206,7 @@ async function on(early){
     }
     if(token!==generation)return
     ready=true
+    warmHanabi()
     warmGarden()
     warmScroll()
     mix(true)
@@ -1260,6 +1255,7 @@ function wake(){
   const resume=native?native.start():ctx.resume()
   resume.then(()=>{
     if(token!==generation||!active())return
+    warmHanabi()
     warmGarden()
     warmScroll()
     mix()

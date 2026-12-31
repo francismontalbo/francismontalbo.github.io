@@ -388,7 +388,7 @@
   const now=()=>performance.now()*.001
   const overlays=['#chatbot-widget','#sound-panel'].map($).filter(Boolean)
   function blocked(){
-    return document.hidden||quiet.matches||html.matches('.still,.escorting')||
+    return document.hidden||quiet.matches||html.matches('.still,.escorting,.ya-flight')||
       !!$('dialog[open],#read-progress.finished')||overlays.some(el=>!el.hidden)
   }
   function hide(){

@@ -15,7 +15,7 @@ sky.className='passage'
 sky.setAttribute('aria-hidden','true')
 const ctx=sky.getContext('2d')
 const silver=new Image(),gold=new Image(),pine=new Image()
-let loading,ready=false,raf=0,limit=0,flash,unfold,home
+let loading,ready=false,raf=0,limit=0,flash,unfold,home,shared
 function warm(){
   // The letter remains usable even when decoded sprites are unavailable.
   if(!ctx||quiet()||loading||!window.Path2D||!silver.decode)return
@@ -25,7 +25,20 @@ function warm(){
   pine.alt=''
   pine.className='empty-pine'
   end.prepend(pine)
-  loading=Promise.all([silver,gold,pine,roost,$('#ascension')].map(i=>i.decode()))
+  const portrait=$('#ascension')
+  if(!portrait.hasAttribute('src'))portrait.src=portrait.dataset.src
+  // WebKit and Firefox can abort decode() during lazy image selection or
+  // when the portrait moves into the letter. Retry once after layout, and
+  // accept a finished image if its decode promise was superseded.
+  async function prepared(image){
+    try{await image.decode()}
+    catch{
+      await new Promise(resolve=>requestAnimationFrame(resolve))
+      if(image.complete&&image.naturalWidth)return
+      await image.decode()
+    }
+  }
+  loading=Promise.all([silver,gold,pine,roost,portrait].map(prepared))
     .then(()=>ready=true,()=>false)
 }
 function size(parent){
@@ -41,6 +54,10 @@ function size(parent){
   return {W,H}
 }
 function clear(){
+  if(shared){
+    shared.layer.classList.remove('passage')
+    shared=null
+  }
   cancelAnimationFrame(raf)
   clearTimeout(limit)
   flash?.()
@@ -122,7 +139,7 @@ function pose(keys,t){
 }
 const wings=window.Path2D&&new Path2D('M-640 -560H660V-68L185 -54L28 -86L-54 -80L-138 -2L-410 16H-640Z')
 const wake=[]
-function trail(x,y,w,time,gild,opacity){
+function trail(ctx,x,y,w,time,gild,opacity){
   // The ripples belong to each sample. Index-based offsets change every
   // time an older point is discarded, producing a shivering dotted line.
   const dy=Math.sin(time/63)*w*.015
@@ -148,13 +165,14 @@ function trail(x,y,w,time,gild,opacity){
   }
   ctx.restore()
 }
-function fly([x,y,w,roll],cycles,gild,opacity,time,opening=false){
+const standalone=ctx
+function fly([x,y,w,roll],cycles,gild,opacity,time,opening=false,ctx=standalone){
   const phase=cycles%1,frame=Math.round(phase*24)%24
   // Same UV coordinates in both wingbeat atlases. The wipe runs outwards
   // from the breast to the primaries without ever resetting the wing phase.
   const angle=roll*Math.PI/180
   const dy=w*.024*(Math.cos(phase*tau-.7)-Math.cos(-.7))
-  if(!opening)trail(x+w*.19*Math.cos(angle),y+dy+w*(.19*Math.sin(angle)-.02),w,time,gild,opacity)
+  if(!opening)trail(ctx,x+w*.19*Math.cos(angle),y+dy+w*(.19*Math.sin(angle)-.02),w,time,gild,opacity)
   ctx.save()
   ctx.translate(x,y+dy)
   ctx.rotate(angle)
@@ -283,7 +301,9 @@ function launch(reveal){
 // Returning never drives the scroll. Native links, Home and touch share the
 // same listener. A long read lets the bird glide off until the next ascent.
 function arm(){
-  if(!ready||quiet())return
+  // An unavailable takeoff layer must not strand an already loaded
+  // golden bird on the perch. Only the wingbeat atlas is needed to return.
+  if(!ctx||!gold.complete||!gold.naturalWidth||quiet())return
   home={previous:scrollY,origin:scrollY,first:true,active:false}
 }
 function land(){
@@ -299,16 +319,37 @@ function pause(){
   page.classList.remove('escorting')
   if(home)home.active=false
 }
-function returnFlight(){
+// The arrow and escort share a surface. Manual scrolling still has its own
+// small flight controller, including when the scroll has never been opened.
+function accompany(layer,context,W,H,start,landing){
+  if(!home&&end.classList.contains('awakened'))arm()
+  if(!home||quiet()||letter.open)return
+  if(home.active)pause()
+  if(!home)return
+  home.last=start
+  const trip=home
+  shared={layer,context,W,H,start,landing}
+  layer.classList.add('passage')
+  const draw=returnFlight(shared)
+  return {
+    draw(now,top){
+      if(shared&&trip===home)draw(now,top)
+    },
+    release(){
+      if(shared&&trip===home)pause()
+    }
+  }
+}
+function returnFlight(scene){
   const trip=home
   trip.active=true
-  const {W,H}=size(document.body)
+  const {W,H}=scene||size(document.body)
   // Read the current crop. The page may have moved hundreds of pixels
   // between closing the letter and the first wheel, swipe or Home key.
   const r=$('#ascension').getBoundingClientRect()
   const width=Math.min(r.width,2*r.height)
   const launch=[r.right-width*.26,r.bottom-width*.32,width*.42,14]
-  const start=performance.now()
+  const start=scene?scene.start:performance.now()
   page.classList.add('escorting')
   end.classList.add('vacant')
   const first=trip.first
@@ -322,21 +363,22 @@ function returnFlight(){
     [500,jump?W-side*.38:mix(begin[0],x,.42)-.045*W,jump?y:mix(begin[1],y,.57),span*.74,22],
     [880,x,(W>740?y-20:y+17),span*.59,-3],
     [1320,x,y,side,7] ]
+  const arrival=scene?.landing||980
   let approach,finalLeg,retreat=0,previous=start
-  function escort(now){
+  function escort(now,top){
     if(home!==trip)return
     if(quiet())return cancel()
-    if($('dialog[open]'))return pause()
+    if(!scene&&$('dialog[open]'))return pause()
     const t=Math.max(0,now-start),rest=now-trip.last
     const elapsed=Math.max(0,now-previous)
     previous=now
-    if(!approach&&scrollY<=6){
+    if(!approach&&(scene?top:scrollY<=6)){
       approach=Math.max(now,start+(first?775:260))
     }
     // When the reader reverses at the top, leave the golden pose in place
     // and wind down. Never snap back to the start of a completed leg.
-    if(approach&&scrollY>H*.45)return pause()
-    const u=approach?ease(approach,approach+980,now):0
+    if(!scene&&approach&&scrollY>H*.45)return pause()
+    const u=approach?ease(approach,approach+arrival,now):0
     const a=pose(route,t)
     if(t>1320){
       const sweep=(t-1320)/980
@@ -345,7 +387,7 @@ function returnFlight(){
     }
     // Reversing the fade from its current value avoids a jump on the first
     // scroll tick after a short pause. The trail follows the same envelope.
-    const resting=!approach&&rest>300
+    const resting=!scene&&!approach&&rest>300
     retreat=clamp(retreat+(resting?elapsed/800:-elapsed/340))
     if(retreat===1)return pause()
     const drift=ease(0,1,retreat)
@@ -356,10 +398,12 @@ function returnFlight(){
     if(approach&&now>=approach){
       // Resolve to the first slide only if it is actually visible. A visitor's
       // choice of a different portrait is never overwritten by the flight.
-      const r=hero.getBoundingClientRect()
+      // Lock the destination during the impact shake. The underlying
+      // header is moving, but the falcon should not shake in midair.
+      const r=scene&&finalLeg?finalLeg.rect:hero.getBoundingClientRect()
       const visible=r.width>0&&r.top<H&&r.bottom>0
       if(!finalLeg){
-        finalLeg={from:a.slice(),visible}
+        finalLeg={from:a.slice(),visible,rect:r}
         // Prime the CSS background behind the still-hidden destination.
         page.classList.add('crowned')
       }
@@ -371,18 +415,28 @@ function returnFlight(){
       a[2]+=span*.3*arc
       a[3]+=14*Math.sin(u*tau)
       const last=(approach-start)/478
-      cycles=mix(last,Math.round(last)+2,clamp((now-approach)/920))
+      cycles=mix(last,Math.round(last)+Math.round(arrival/478),clamp((now-approach)/(arrival-60)))
       if(u>=1)return land()
     }
-    ctx.clearRect(0,0,W,H)
-    fly(a,cycles,1,fade,now)
-    raf=requestAnimationFrame(escort)
+    if(scene){
+      const brush=scene.context
+      brush.save()
+      brush.globalCompositeOperation='source-over'
+      brush.globalAlpha=1
+      fly(a,cycles,1,fade,now,false,brush)
+      brush.restore()
+    }else{
+      ctx.clearRect(0,0,W,H)
+      fly(a,cycles,1,fade,now)
+      raf=requestAnimationFrame(escort)
+    }
   }
+  if(scene)return escort
   // Replace the static bird and paint its first moving pose in one frame.
   escort(start)
 }
 window.addEventListener('scroll',()=>{
-  if(!home||document.hidden)return
+  if(!home||document.hidden||shared)return
   const dy=scrollY-home.previous
   home.previous=scrollY
   if(quiet()||letter.open)return cancel()
@@ -421,5 +475,5 @@ document.addEventListener('visibilitychange',()=>{
   else if(unfold||sky.isConnected)fastForward()
 })
 window.addEventListener('pagehide',fastForward)
-window.fjpmFlight={launch,warm,arm,cancel,fastForward}
+window.fjpmFlight={launch,warm,arm,cancel,fastForward,accompany}
 })()

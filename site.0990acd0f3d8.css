@@ -3998,11 +3998,11 @@ html.garden-in-view:not(.still) body:after{opacity:.72}
   /* Each 24px cell is one pose of the five audio bars. Step through
      the strip on its own layer so each beat leaves the masthead intact. */
   @media screen and (forced-colors:none){
-    html.garden-in-view:not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer{
+    html:is(.garden-in-view,.ya-flight):not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer{
       width:22px;overflow:hidden;position:relative
     }
-    html.garden-in-view:not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer i{display:none}
-    html.garden-in-view:not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer:before{
+    html:is(.garden-in-view,.ya-flight):not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer i{display:none}
+    html:is(.garden-in-view,.ya-flight):not(.still) #audio-toggle:is(.valley-on,.playing) .equalizer:before{
       content:"";position:absolute;top:0;left:0;width:22px;height:288px;background:currentColor;
       -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='288'%3E%3Cpath stroke='black' stroke-width='2' d='M1 8.5v7M6 5.5v13M11 5v14M16 6.5v11M21 8.5v7M1 32.75v6.5M6 30.25v11.5M11 30v12M16 31v10M21 32.75v6.5M1 57v6M6 55v10M11 55v10M16 55.5v9M21 57v6M1 81.5v5M6 79.75v8.5M11 78v12M16 80v8M21 81.5v5M1 106v4M6 104.5v7M11 101v14M16 104.5v7M21 106v4M1 130.25v3.5M6 127.75v8.5M11 124v16M16 128.5v7M21 130.25v3.5M1 154.5v3M6 151v10M11 147v18M16 152.5v7M21 154.5v3M1 178.25v3.5M6 174.25v11.5M11 170v20M16 176v8M21 178.25v3.5M1 202v4M6 197.5v13M11 193v22M16 199.5v9M21 202v4M1 225.5v5M6 220.75v14.5M11 218v20M16 223v10M21 225.5v5M1 249v6M6 244v16M11 243v18M16 246.5v11M21 249v6M1 272.75v6.5M6 268.75v14.5M11 268v16M16 270.5v11M21 272.75v6.5'/%3E%3C/svg%3E");
       animation:garden-meter 1.92s steps(12,end) infinite
@@ -4257,7 +4257,7 @@ html.garden-in-view:not(.still) body:after{opacity:.72}
   @media(orientation:portrait){
     #garden-full[data-view=fountain] .garden-stage{aspect-ratio:1}
   }
-  html.garden-in-view #site-nav{isolation:isolate;contain:layout style}
+  html:is(.garden-in-view,.ya-flight) #site-nav{isolation:isolate;contain:layout style}
   #garden-full #garden-water{transform:translateZ(0)}
   #garden-full .garden-dusk.lit{transform:translateZ(0)}
   .garden-vault{contain:paint}
@@ -4368,6 +4368,17 @@ html.ya-flight{scroll-behavior:auto!important;overflow-anchor:none}
 .hanabi,.hanabi canvas,.hanabi .dusk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .hanabi{z-index:41;overflow:hidden;isolation:isolate;contain:strict;will-change:transform}
 .hanabi canvas,.hanabi .dusk{position:absolute}
+.ya-flight .hanabi{touch-action:none}
+/* Keep the resting detail in place while the arrow crosses the night sky.
+   The moving layers resume at their exact phase as the light returns. */
+html.ya-night body::before,html.ya-night body::after,
+html.ya-night #hero :is(.drift,.mist,.wind-glint,.cloudbank,.hayabusa),
+html.ya-night #hero :is(.hayabusa,.wind-glint)::before,
+html.ya-night #hero :is(.hayabusa,.wind-glint)::after{animation-play-state:paused!important}
+html.ya-dark :is(#main,.site-end),html.ya-dark body:before,html.ya-dark body:after{opacity:0!important}
+html.ya-dark body>.air{display:none}
+html.ya-dark #site-nav:not(:has(#sound-panel:not([hidden]))){opacity:0}
+html.ya-flight #site-nav:has(#sound-panel:not([hidden])){z-index:48;opacity:1}
 .hanabi .dusk{background:radial-gradient(ellipse at 50% 36%,#241317,#0b101d 58%,#080a11);opacity:0}
 .hanabi .shaft{position:absolute;left:-28px;top:0;width:56px;height:112px;transform-origin:50% 0;will-change:transform}
 @media(forced-colors:active){

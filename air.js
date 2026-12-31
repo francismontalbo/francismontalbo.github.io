@@ -259,7 +259,7 @@ function sync(){
     if(next&&!document.hidden)mount(next)
   }
   if(!stage)return
-  const pocket=kind==='paper'&&root.matches('.garden-immersive,.garden-in-view')
+  const pocket=kind==='paper'&&root.matches('.garden-immersive,.garden-in-view,.ya-night')
   rest(document.hidden||pocket||!!document.querySelector('dialog[open]:not(#entry-seal)')||
     body.classList.contains('kabuto-flying')||root.classList.contains('inking'))
 }
