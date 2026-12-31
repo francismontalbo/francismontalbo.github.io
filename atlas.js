@@ -74,21 +74,40 @@
     if(document.documentElement.classList.contains('opening'))return
     gate.disconnect()
     setTimeout(refresh,500)
+    observeLinks()
   }
   const gate=new MutationObserver(afterGate)
   gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
-  afterGate()
-
   const area=get('.at-viewport'),chart=get('.at-chart'),earth=get('.at-earth')
   const sheet=get('.at-sheet'),voyageFile=document.currentScript.dataset.voyage
-  let voyage,loading
+  let voyage,loading,approach
   function embark(){
     if(voyage||loading)return
+    approach?.disconnect()
+    // Request both illustrations alongside the module, even on a cold tap.
+    const tile=new Image()
+    if(!dialog.open)tile.fetchPriority='low'
+    tile.src=sheet.querySelector('canvas').dataset.tide
+    if(!earth.hasAttribute('src')||earth.complete&&!earth.naturalWidth)earth.src=earth.dataset.map
     loading=import(voyageFile).then(async({mount})=>{
-      voyage=await mount(dialog,sheet,ports.PH)
+      voyage=await mount(dialog,sheet,ports.PH,tile)
       if(dialog.open)voyage.show(regions,selected,{z,x,y})
     }).catch(error=>{loading=null;console.warn('Atlas motion unavailable',error)})
   }
+  // After the opening, prepare only when a compass is in reach. This does
+  // not allocate the drawing buffers or start motion until the dialog opens.
+  function observeLinks(){
+    const connection=navigator.connection
+    if(!window.IntersectionObserver||connection?.saveData||/2g/.test(connection?.effectiveType))return
+    approach=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return
+      approach.disconnect()
+      if(window.requestIdleCallback)requestIdleCallback(embark,{timeout:800})
+      else setTimeout(embark,120)
+    },{rootMargin:'200px 0px'})
+    links.forEach(link=>approach.observe(link))
+  }
+  afterGate()
   const pins=get('.at-pins'),place=get('.at-place'),rows=get('.at-countries')
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n))
   const make=(tag,content='')=>{
@@ -264,7 +283,6 @@
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
     event.preventDefault()
     opener=a
-    if(!earth.hasAttribute('src'))earth.src=earth.dataset.map
     reportDay=''
     period=7
     dialog.showModal()

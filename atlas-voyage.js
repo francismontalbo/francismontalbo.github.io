@@ -453,10 +453,8 @@ function chartModel(canvas,land,tile,home){
   }
   return {engrave,draw}
 }
-export async function mount(dialog,sheet,home){
+export async function mount(dialog,sheet,home,tile){
   const chart=sheet.parentElement,canvas=sheet.querySelector('canvas'),land=sheet.querySelector('img')
-  const tile=new Image()
-  tile.src=canvas.dataset.tide
   await Promise.all([tile.decode(),land.decode()])
   let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0
   let view,target,transition,dirty
