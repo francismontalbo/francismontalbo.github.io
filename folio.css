@@ -284,6 +284,16 @@ body>.mast .panel-title button:hover{color:var(--red)}
   min-height:42px;font-weight:570;width:100%;color:#9f2917}
 #sound-panel #sound-replay:hover{text-decoration:underline;text-underline-offset:4px}
 #sound-panel p{padding:14px 15px 5px;border-top:1px solid var(--line);font-size:14px;font-weight:570}
+#sound-panel .bgm-choice[hidden],#sound-panel #bgm-single[hidden]{display:none}
+.bgm-choice{display:block;padding:11px 15px 3px;border-top:1px solid var(--line)}
+.bgm-choice span{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+#bgm-track{
+  display:block;width:100%;min-height:44px;cursor:pointer;color:var(--ink);
+  font:570 16px/1.25 Inter,Arial,sans-serif;letter-spacing:-.035em;
+  background-color:#fffaf1;border:1px solid #9b7651;border-radius:2px;padding:5px 7px
+}
+#bgm-track:focus-visible{outline:2px solid #aa2918;outline-offset:1px}
+#sound-panel #bgm-status:not(:empty){padding-bottom:10px;color:#772418}
 #sound-panel .sound-row{padding:4px 15px 13px;gap:10px}
 #sound-panel .sound-row button{flex:none;width:42px;height:42px}
 #sound-panel .sound-row input{flex:1}

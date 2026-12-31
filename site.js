@@ -80,6 +80,7 @@ window.addEventListener('storage',event=>{
 const nav=all('.mast nav a')
 const sections=all('main>section')
 const map={socials:'about',experience:'about',skills:'about',achievements:'news'}
+const returnTop=$('#return-top')
 const reading=$('#read-progress')
 // Each loop meets a loaded forefoot, where the horse can gather its legs
 // under the body. The last landing pose is the first frame of breathing.
@@ -161,6 +162,15 @@ function track(){
     }
   }
   reading.style.setProperty('--travel',(position/range*100).toFixed(3)+'%')
+  const hideReturn=position<height*.82
+  if(returnTop.hidden!==hideReturn)returnTop.hidden=hideReturn
+  if(!hideReturn){
+    const charge=String(complete?100:Math.round(100*position/range))
+    if(returnTop.dataset.charge!==charge){
+      returnTop.dataset.charge=charge
+      returnTop.style.setProperty('--charge',charge)
+    }
+  }
   if(complete!==reading.classList.contains('finished')){
     reading.classList.toggle('finished',complete)
     reading.dispatchEvent(new CustomEvent('journey-end',{detail:complete}))
@@ -395,23 +405,62 @@ document.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!$('dialog[open]')){e.preventDefault();find()}
 })
 
-// The existing audio file is loaded only after a visitor presses Play.
-const audio=$('#bgm-audio'),panel=$('#sound-panel'),control=$('#audio-toggle')
+// One media element keeps mute and volume stable across selections.
+// Remember the visitor's choice, never permission to play or fetch audio.
+const audio=$('#bgm-audio'),control=$('#audio-toggle'),tracks=$('#bgm-track')
 const musicPlay=$('#bgm-play-toggle'),mute=$('#bgm-mute-toggle'),volume=$('#bgm-volume')
+const musicStatus=$('#bgm-status'),musicKey='fjpm.sound.track'
+let musicRequest=0
 audio.volume=Number(volume.value)
-musicPlay.onclick=async()=>{
-  if(!audio.paused){audio.pause();return}
-  // Some native WebKit ports request an audio src even with preload=none.
-  if(!audio.hasAttribute('src'))audio.src=audio.dataset.src
-  try{await audio.play();panel.querySelector('small').textContent=''}
-  catch{panel.querySelector('small').textContent='Playback is unavailable on this device.'}
-}
-audio.onplay=audio.onpause=()=>{
-  control.classList.toggle('playing',!audio.paused)
-  musicPlay.classList.toggle('is-playing',!audio.paused)
-  musicPlay.title=audio.paused?'Play':'Pause'
+function updatePlayer(){
+  const playing=!audio.paused
+  control.classList.toggle('playing',playing)
+  musicPlay.classList.toggle('is-playing',playing)
+  musicPlay.title=playing?'Pause':'Play'
   musicPlay.setAttribute('aria-label',musicPlay.title)
 }
+async function playMusic(){
+  const request=++musicRequest
+  musicStatus.textContent=''
+  // Some native WebKit ports fetch a src even with preload=none.
+  if(audio.getAttribute('src')!==audio.dataset.src||audio.error)audio.src=audio.dataset.src
+  try{await audio.play()}
+  catch(error){
+    if(request!==musicRequest||error?.name==='AbortError')return
+    audio.pause()
+    musicStatus.textContent='This track could not play. Please try again.'
+  }
+  updatePlayer()
+}
+if(tracks&&tracks.options.length>1){
+  const single=$('#bgm-single')
+  if(single)single.hidden=true
+  tracks.closest('.bgm-choice').hidden=false
+  try{
+    const saved=localStorage.getItem(musicKey)
+    if(Array.from(tracks.options).some(item=>item.value===saved))tracks.value=saved
+  }catch{}
+  audio.dataset.src=tracks.value
+  tracks.onchange=()=>{
+    if(!tracks.value||tracks.value===audio.dataset.src)return
+    const resume=!audio.paused
+    musicRequest++
+    audio.pause()
+    audio.dataset.src=tracks.value
+    musicStatus.textContent=''
+    try{localStorage.setItem(musicKey,tracks.value)}catch{}
+    if(resume)playMusic()
+    else if(audio.hasAttribute('src')){
+      audio.removeAttribute('src')
+      audio.load()
+    }
+  }
+}
+musicPlay.onclick=()=>{
+  if(audio.paused)playMusic()
+  else{musicRequest++;audio.pause()}
+}
+audio.onplay=audio.onpause=updatePlayer
 audio.onvolumechange=()=>{
   mute.classList.toggle('is-muted',audio.muted)
   mute.title=audio.muted?'Unmute':'Mute'

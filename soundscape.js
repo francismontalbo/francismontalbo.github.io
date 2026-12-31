@@ -209,6 +209,7 @@ function track(src,group,nodes){
     src.disconnect()
     for(const node of nodes)node.disconnect()
     sources.delete(entry)
+    hanabiVoices.delete(entry)
   }
   return entry
 }
@@ -226,6 +227,7 @@ function settleHinge(){
   voice.src.stop(t+.028)
 }
 function stopVoices(group,delay=.12){
+  if(group==='effects'||!group)hanabiInFlight=false
   if(native)return native.stop(group)
   if(!group||group==='effects'){shotID++;liftRake()}
   for(const item of sources){
@@ -764,7 +766,116 @@ function stopArrival(){
   fade(voice.nodes[0],0,.009)
   voice.src.stop(ctx.currentTime+.045)
 }
+// The return arrow and its shell share a flight, but the arrival flash
+// owns the detonation. No timer can fire it after an interrupted scroll.
+let hanabiInFlight=false,burstNumber=0,stringSnap,embers
+const hanabiVoices=new Set()
+function stopHanabi(){
+  hanabiInFlight=false
+  burstNumber++
+  for(const voice of hanabiVoices){
+    if(native){native.release(voice);continue}
+    if(!sources.has(voice)||voice.stopping)continue
+    voice.stopping=true
+    fade(voice.nodes[0],0,.006)
+    voice.src.stop(ctx.currentTime+.032)
+  }
+  hanabiVoices.clear()
+}
+// One cached wash of low, rolling pressure and little independent
+// ignitions. The embers get sparser and duller as they fall. No oscillator
+// nodes, timers or individual audio sources per visible spark.
+function fireworkTail(data,hz){
+  let low=0,mid=0,heat=0,rumble=.93,drop=0
+  const fade=Math.exp(-3.7/hz)
+  for(let i=0;i<data.length;i++){
+    const t=i/hz,u=i/data.length,n=rand(-1,1)
+    low+=.049*(n-low)
+    mid+=.34*(n-mid)
+    if(t>.067&&Math.random()*hz<108*(1-u)*(1-u)+6){
+      heat=rand(.17,.73)*(1-u)
+      drop=rand(.971,.995)
+    }
+    const glow=heat*(n-mid+low*.8)
+    const wave=rumble*(1.54*low+.23*mid)*Math.min(1,t*28)
+    data[i]=(wave+glow)*Math.min(1,(data.length-1-i)/(hz*.11))
+    rumble*=fade
+    heat*=drop
+  }
+}
+function hanabiSound({detail}){
+  const {phase,power,pan}=detail||{}
+  if(phase==='cancel')return stopHanabi()
+  if(!active()||!levels.effects)return
+  const p=Math.max(0,Math.min(1,Number(power)||0))
+  const x=Math.max(-1,Math.min(1,Number(pan)||0))
+  const now=native?0:ctx.currentTime
+  const keep=voice=>{if(voice)hanabiVoices.add(voice)}
+  function play(buffer,gain,rate,side,delay=0){
+    const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
+    src.buffer=buffer
+    src.playbackRate.value=rate
+    amp.gain.value=gain
+    const position=side&&ctx.createStereoPanner?.()
+    if(position){
+      position.pan.value=side
+      src.connect(position)
+      position.connect(amp)
+      nodes.push(position)
+    }else src.connect(amp)
+    keep(track(src,'effects',nodes))
+    src.start(now+delay)
+  }
+  if(phase==='launch'){
+    stopHanabi()
+    hanabiInFlight=true
+    const flight=.76+.94*p
+    keep(cue('air',{rate:1.27/flight,level:1.32+.47*p,damp:flight*.58,rise:.045,space:0,pan:x*.53}))
+    if(native){
+      if(p>.75)native.warmHits(3)
+      if(native.ready('bow'))keep(native.play('effects',3.72,.8,.84,1.12,0,'bow'))
+      else keep(native.play('effects',0,.56,.41,1.88,0,'impact'))
+      return
+    }
+    if(!stringSnap){
+      // Use just the release of the opening archer, with no draw or voice.
+      stringSnap=ctx.createBuffer(1,5760,16000)
+      const shot=bowSamples(stringSnap.getChannelData(0),16000,0,.36)
+      while(!shot.next().done){}
+    }
+    play(stringSnap,.89+.32*p,1.18-.21*p,x*.72)
+    // Prepare the tail after launch, outside the visual impact frame.
+    if(!embers)setTimeout(()=>{
+      if(!hanabiInFlight||!active()||!levels.effects||embers)return
+      embers=ctx.createBuffer(1,33792,16000)
+      fireworkTail(embers.getChannelData(0),16000)
+    },0)
+    return
+  }
+  if(phase!=='burst'||!hanabiInFlight)return
+  hanabiInFlight=false
+  const weight=.65+.82*p
+  if(native){
+    const id=burstNumber
+    const hit=(gain,rate)=>{
+      if(id===burstNumber)keep(native.play('effects',0,.56,gain,rate,0,'impact'))
+    }
+    hit(.72*weight,1.21-.37*p)
+    if(p>.52)native.later('effects',.22,()=>hit(.22+.24*p,1.47))
+    if(p>.75)native.later('effects',.43,()=>hit(.41,1.18))
+    const glow=native.ready('unseal')?'afterglow':'air'
+    keep(cue(glow,{rate:1.3-.49*p,level:weight,damp:.29,rise:.02,space:0}))
+    return
+  }
+  warmImpact()
+  play(pulse,weight,1.21-.37*p,x*.26)
+  if(embers)play(embers,.41+.55*p,1.65-.83*p,x*.45)
+  // The satellite chrysanthemums open at different distances and angles.
+  if(p>.52)play(pulse,.29+.34*p,1.47,-.68,.22)
+  if(p>.75)play(pulse,.56,1.18,.69,.43)
+}
 function bindScenes(){
+  document.addEventListener('fjpm-hanabi',hanabiSound)
   document.addEventListener('fjpm-yumi',yumiShot)
   document.addEventListener('garden-audio',gardenSound)
   const observe=(el,attr,fn)=>{
@@ -891,6 +1002,7 @@ function mediaPlayer(){
     return el
   }
   function release(voice){
+    hanabiVoices.delete(voice)
     if(hingeVoice===voice)hingeVoice=null
     clearTimeout(voice.end)
     cancelAnimationFrame(voice.tail)
@@ -1011,10 +1123,10 @@ function mediaPlayer(){
       if(!voices.some(v=>v.file===file))voices.push({el:element(file),file})
     }
   }
-  function warmHits(){
-    if(!voices.some(v=>v.file==='impact')){
-      for(let i=0;i<2;i++)voices.push({el:element('impact'),file:'impact'})
-    }
+  function warmHits(count=2){
+    // A distant return can overlap the main boom and both side shells.
+    const available=voices.filter(v=>v.file==='impact').length
+    for(let i=available;i<count;i++)voices.push({el:element('impact'),file:'impact'})
   }
   function scroll(){
     if(!voices.some(v=>v.file==='makimono'))voices.push({el:element('makimono'),file:'makimono'})
@@ -1046,6 +1158,7 @@ function indicate(){
   if(replay)replay.hidden=!enabled||!ready||opening.hidden
 }
 function off(){
+  hanabiInFlight=false
   generation++
   enabled=ready=false
   indicate()
@@ -1132,6 +1245,7 @@ if(replay)replay.onclick=()=>{
 // Freeze the loops in place when leaving, and discard obsolete one-shots.
 function rest(){
   if(!enabled)return
+  hanabiInFlight=false
   clearTimeout(birdTimer)
   if(native)return native.pause()
   stopVoices('effects',0)

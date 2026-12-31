@@ -13,6 +13,7 @@
     ['.study-choices button','Switch fields to compare the research.'],
     ['[data-quick]','Explore the question, method and result in one illustrated read.','read'],
     ['[data-pub-save]','Keep this paper in your reading list on this device.'],
+    ['[data-hanabi]','Return to the top. The farther you travel, the bigger the fireworks.'],
     ['#garden-latch','Lift the latch and rake the sand for three hidden crests.','garden'],
     ['#garden-expand','Rake freely in full screen or take a closer look at the fountain.'],
     ['#garden-pour,#garden-spout','Fill the bamboo and watch the water turn the wheel.'],
@@ -58,7 +59,11 @@
     mode=source
     description=el.getAttribute('aria-describedby')
     el.setAttribute('aria-describedby',((description||'')+' field-hint').trim())
-    tip.textContent=key==='papers'&&root.matches('.still')?'Browse my papers, code and illustrated summaries.':rule[1]
+    tip.textContent=rule[1]
+    if(root.matches('.still')){
+      if(key==='papers')tip.textContent='Browse my papers, code and illustrated summaries.'
+      if(el.matches('[data-hanabi]'))tip.textContent='Return to the top.'
+    }
     tip.hidden=false
     const w=tip.offsetWidth,h=tip.offsetHeight
     const center=box.left+box.width*.5

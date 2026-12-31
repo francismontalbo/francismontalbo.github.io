@@ -28,7 +28,7 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.be7dadbeea32.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.80aee6f8685d.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -404,7 +404,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.be7dadbeea32.css"></noscript>
+<noscript><link rel="stylesheet" href="site.80aee6f8685d.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -1791,7 +1791,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.be7dadbeea32.css">
+<link rel="stylesheet" href="site.80aee6f8685d.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -2221,10 +2221,16 @@ function paintGoldLeaf(stage){
   </div>
       <button id="sound-replay" hidden><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg>Replay opening with sound</button>
     </div>
-    <p>Ragnarok Piano Streamside</p>
+    <p id="bgm-single">Ragnarok Piano Streamside</p>
+      <label class="bgm-choice" for="bgm-track" hidden>
+        <span>Background music</span>
+        <select id="bgm-track" autocomplete="off">
+          <option value="assets/bgm/Ragnarok_Piano_streamside.mp3">Ragnarok Piano Streamside</option>
+        </select>
+      </label>
       <audio id="bgm-audio" preload="none" loop data-src="assets/bgm/Ragnarok_Piano_streamside.mp3"></audio>
       <div class="sound-row"><button id="bgm-play-toggle" title="Play" aria-label="Play"><svg class="edo-icon edo-play" data-ink="play" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-play"/><use class="edo-detail" href="#edo-play-detail"/></svg><svg class="edo-icon edo-pause" data-ink="pause" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-pause"/><use class="edo-detail" href="#edo-pause-detail"/></svg></button><button id="bgm-mute-toggle" title="Mute" aria-label="Mute"><svg class="edo-icon edo-sound" data-ink="sound" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-sound"/><use class="edo-detail" href="#edo-sound-detail"/></svg><svg class="edo-icon edo-muted" data-ink="muted" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-muted"/><use class="edo-detail" href="#edo-muted-detail"/></svg></button><input type="range" id="bgm-volume" value="0.18" min="0" max="1" step="0.01" aria-label="Music volume"></div>
-      <small role="status"></small>
+      <small id="bgm-status" role="status"></small>
   </div>
   </div>
   <div id="read-progress" aria-hidden="true">
@@ -3968,12 +3974,38 @@ function paintGoldLeaf(stage){
     <span class="unwrap">Open the scroll <svg class="ya ya-right" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ya-right"/></svg></span>
   </button>
     <div class="end-nav" id="treasure">
-      <a href="#hero" title="Back to top" aria-label="Back to top"><svg class="edo-icon edo-up" data-ink="up" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-up"/><use class="edo-detail" href="#edo-up-detail"/></svg>Top</a>
+      <a data-hanabi href="#hero" aria-label="Back to top"><svg class="edo-icon edo-up" data-ink="up" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-up"/><use class="edo-detail" href="#edo-up-detail"/></svg>Top</a>
       <button class="requires-js" data-credits aria-haspopup="dialog" aria-controls="image-credits"><svg class="edo-icon edo-photo" data-ink="photo" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-photo"/><use class="edo-detail" href="#edo-photo-detail"/></svg>Image credits</button>
       <button class="requires-js" data-reprise><svg class="edo-icon edo-replay" data-ink="replay" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-replay"/><use class="edo-detail" href="#edo-replay-detail"/></svg><span>Replay opening</span></button>
     </div>
   </div>
 </footer>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="ya-metal" x1="0" y1="1" x2=".3" y2="0">
+        <stop stop-color="#a15c1d"/><stop offset=".42" stop-color="#ffc354"/><stop offset=".72" stop-color="#fff9cb"/><stop offset="1" stop-color="#ffd163"/>
+      </linearGradient>
+      <g id="ya-plume" fill="url(#ya-metal)">
+        <path d="M22 47Q8 39 11 20Q10 37 23 46M12 29Q6 25 10 18Q13 22 12 29M13 34Q7 32 7 26Q13 29 13 34M16 40Q9 39 9 33Q15 35 16 40M21 45Q14 46 12 41Q18 40 21 45M13 31Q11 26 16 22Q17 27 13 31M16 37Q12 31 18 28Q19 32 16 37M20 41Q16 36 21 33Q23 37 20 41"/>
+      </g>
+      <symbol id="ya-fortune" viewBox="0 0 42 84">
+        <path fill="url(#ya-metal)" d="M21 0Q25 15 40 32L25 26L23 29V56L32 48V68L21 83L10 68V48L19 56V29L17 26L2 32Q17 15 21 0Z"/>
+        <path fill="#a25316" d="M21 5L36 29L21 22V5M21 58L30 52V66L21 79Z"/>
+        <path fill="#9f4315" stroke="#fff7bf" stroke-width="1.5" d="M21 3V80M11 56L21 65L31 56M11 63L21 72L31 63"/>
+        <path stroke="#9d280e" stroke-width="2.5" d="M17 31H25M17 35H25M17 39H25"/>
+      </symbol>
+    </defs>
+</svg>
+<a id="return-top" data-hanabi href="#hero" hidden aria-label="Back to top">
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <circle cx="32" cy="32" r="30.5" fill="none" stroke="url(#ya-metal)"/>
+    <circle class="draw-ring" cx="32" cy="32" r="28" pathLength="100" transform="rotate(-90 32 32)" fill="none" stroke="#f6bd59" stroke-width="1.6"/>
+    <circle cx="32" cy="25" r="12" fill="#c73719"/>
+    <use href="#ya-plume"/><use href="#ya-plume" transform="translate(64 0) scale(-1 1)"/>
+    <use class="nocked" href="#ya-fortune" x="19" y="4" width="26" height="44"/>
+  </svg>
+  <span aria-hidden="true">Top</span>
+</a>
 <svg class="guide" aria-hidden="true" hidden>
   <defs>
     <radialGradient id="foxfire"><stop stop-color="white"/><stop offset=".09" stop-color="#fffcd1"/><stop offset=".24" stop-color="#ffcd53" stop-opacity=".9"/><stop offset=".61" stop-color="#f57716" stop-opacity=".22"/><stop offset="1" stop-color="#ef210c" stop-opacity="0"/></radialGradient>
@@ -4113,13 +4145,13 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=94e3b7c63a2f"></script>
+<script defer src="soundscape.js?v=89c413fb6f09"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
 <script defer src="closing.js?v=fdb947e0efbf"></script>
 <script defer src="garden.js?v=e3de61c7394c" data-scene="garden-scene.js?v=cb6afd7da00a"></script>
-<script defer src="site.js?v=8452750450ad" data-guide="kabuto.js?v=dbcdea9b1377" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
+<script defer src="site.js?v=a39f3b73c6ae" data-guide="kabuto.js?v=dbcdea9b1377" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
 <script defer src="katana.js?v=3b59fd362ca5"></script>
 <script defer src="inkwash.js?v=aafe9454ec15"></script>
 <script defer src="icon-ink.js?v=05ef53644045"></script>
@@ -4128,6 +4160,7 @@ function paintGoldLeaf(stage){
 <script defer src="passage.js?v=7eaaa9ae553d"></script>
 <script defer src="finale.js?v=4a7ca1620b98"></script>
 <script defer src="share-page.js?v=51a041cd0a4e"></script>
-<script defer src="hints.js?v=2fddf3c743e3"></script>
+<script defer src="hints.js?v=c359396f23e2"></script>
 <script defer src="air.js?v=183c75727a13"></script>
+<script defer src="hanabi.js?v=2f32cfcf0504"></script>
 </body></html>

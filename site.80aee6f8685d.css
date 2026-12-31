@@ -4329,6 +4329,54 @@ html:not(.still) #field-hint{animation:hint-in .24s var(--ease) both}
 }
 @media(forced-colors:active), print{#field-hint,#motion-enable{display:none}}
 
+/* hanabi.css */
+/* A lacquered arrow and rice sheaves. The fine inner ring fills as you read. */
+#return-top{
+  position:fixed;z-index:24;right:16px;bottom:18px;
+  right:calc(clamp(12px,1.6vw,32px) + env(safe-area-inset-right));
+  bottom:calc(clamp(16px,3vh,34px) + env(safe-area-inset-bottom));
+  display:block;width:60px;height:60px;border-radius:50%;isolation:isolate;
+  background:radial-gradient(ellipse at 48% 10%,#4e2e20,#221912 55%,#100f0e 90%);
+  color:#ffe4a6;box-shadow:0 2px 3px #31130538,0 5px 18px #170c0145;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+#return-top svg{width:100%;height:100%;display:block}
+#return-top .draw-ring{stroke-dasharray:var(--charge,0) 100}
+#return-top span{
+  position:absolute;bottom:14%;width:100%;left:0;text-align:center;
+  font:600 10px/1 Plex,monospace;letter-spacing:.07em;text-transform:uppercase
+}
+#return-top[data-charge="100"]{box-shadow:0 0 0 1px #ffcf6f,0 0 9px #ffad28bc,0 0 26px #dd72084a,0 4px 12px #19090052}
+#return-top:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+html:not(.still) #return-top{animation:ya-rise .34s cubic-bezier(.2,.8,.22,1) both}
+html:not(.still) #return-top .nocked{transition:transform .22s}
+@media(hover:hover){
+  html:not(.still) #return-top:hover .nocked{transform:translateY(-3px)}
+}
+html:not(.still) #return-top:active .nocked{transform:translateY(2px)}
+@keyframes ya-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){
+  .site-end .wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  #return-top{width:50px;height:50px}
+  #return-top span{font-size:9px}
+  .garden-in-view #return-top{visibility:hidden}
+}
+.opening #return-top,.kabuto-route #return-top,.garden-immersive #return-top,
+.ya-flight #return-top{visibility:hidden}
+body:has(dialog[open],#chatbot-widget:not([hidden]),#sound-panel:not([hidden])) #return-top{visibility:hidden}
+html.ya-flight{scroll-behavior:auto!important;overflow-anchor:none}
+.hanabi,.hanabi canvas,.hanabi .dusk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.hanabi{z-index:41;overflow:hidden;isolation:isolate;contain:strict;will-change:transform}
+.hanabi canvas,.hanabi .dusk{position:absolute}
+.hanabi .dusk{background:radial-gradient(ellipse at 50% 36%,#241317,#0b101d 58%,#080a11);opacity:0}
+.hanabi .shaft{position:absolute;left:-28px;top:0;width:56px;height:112px;transform-origin:50% 0;will-change:transform}
+@media(forced-colors:active){
+  #return-top{border:2px solid LinkText;background:Canvas;color:LinkText}
+  #return-top svg{display:none}
+  #return-top span{bottom:40%;font-size:12px}
+}
+@media print{#return-top,.hanabi{display:none!important}}
+
 /* air.css */
 body:has(>.air){isolation:isolate}
 .imperial-gate>.air{display:block;position:absolute;inset:0;transition:opacity .19s ease-in}
@@ -4482,6 +4530,16 @@ body>.mast .panel-title button:hover{color:var(--red)}
   min-height:42px;font-weight:570;width:100%;color:#9f2917}
 #sound-panel #sound-replay:hover{text-decoration:underline;text-underline-offset:4px}
 #sound-panel p{padding:14px 15px 5px;border-top:1px solid var(--line);font-size:14px;font-weight:570}
+#sound-panel .bgm-choice[hidden],#sound-panel #bgm-single[hidden]{display:none}
+.bgm-choice{display:block;padding:11px 15px 3px;border-top:1px solid var(--line)}
+.bgm-choice span{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+#bgm-track{
+  display:block;width:100%;min-height:44px;cursor:pointer;color:var(--ink);
+  font:570 16px/1.25 Inter,Arial,sans-serif;letter-spacing:-.035em;
+  background-color:#fffaf1;border:1px solid #9b7651;border-radius:2px;padding:5px 7px
+}
+#bgm-track:focus-visible{outline:2px solid #aa2918;outline-offset:1px}
+#sound-panel #bgm-status:not(:empty){padding-bottom:10px;color:#772418}
 #sound-panel .sound-row{padding:4px 15px 13px;gap:10px}
 #sound-panel .sound-row button{flex:none;width:42px;height:42px}
 #sound-panel .sound-row input{flex:1}
