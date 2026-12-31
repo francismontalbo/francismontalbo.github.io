@@ -46,18 +46,24 @@ const systemMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const enable=$('#motion-enable')
 let choice=null
 try{choice=localStorage.getItem('fjpm.still')}catch{}
-function setMotion(){
+function setMotion(startup=false){
   const explicit=choice==='0'||choice==='1'
   const quiet=contrast.matches||(explicit?choice==='1':systemMotion.matches)
   html.classList.toggle('motion-on',!quiet&&explicit)
-  html.classList.toggle('still',quiet)
+  // A shared, stationary seal has already applied the preference inline.
+  // Its visitor may have chosen one playback before this deferred script.
+  const waiting=startup===true&&!explicit&&!contrast.matches&&html.classList.contains('quiet-entry')
+  if(!waiting)html.classList.toggle('still',quiet)
   settings.setAttribute('aria-pressed',String(quiet))
   settings.querySelector('span').textContent=contrast.matches?'High contrast':quiet?'Enable motion':'Reduce motion'
   settings.disabled=contrast.matches
   enable.hidden=contrast.matches||!quiet
   reprise.hidden=replay.hidden=contrast.matches
   reprise.querySelector('span').textContent=replay.querySelector('span').textContent=quiet?'Play opening once':'Replay opening'
-  if(quiet){fjpmOpening.finish();stopRide()}
+  if(quiet){
+    if(!waiting)fjpmOpening.finish()
+    stopRide()
+  }
   document.dispatchEvent(new CustomEvent('fjpm-motion',{detail:{enabled:!quiet,explicit}}))
 }
 function chooseMotion(enabled){
@@ -65,7 +71,7 @@ function chooseMotion(enabled){
   try{localStorage.setItem('fjpm.still',choice)}catch{}
   setMotion()
 }
-setMotion()
+setMotion(true)
 settings.onclick=()=>chooseMotion(html.classList.contains('still'))
 for(const query of [contrast,systemMotion]){
   if(query.addEventListener)query.addEventListener('change',setMotion)

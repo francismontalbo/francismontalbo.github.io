@@ -37,12 +37,28 @@
   root.classList.add('enhanced')
   let choice
   try { choice=localStorage.getItem('fjpm.still') } catch {}
-  const quiet=matchMedia('(forced-colors: active)').matches||
-    (choice==='1'||(choice!=='0'&&matchMedia('(prefers-reduced-motion: reduce)').matches))
+  const forced=matchMedia('(forced-colors: active)').matches
+  const quiet=forced||choice==='1'||(choice!=='0'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
   root.classList.toggle('motion-on',!quiet&&choice==='0')
-  if (!quiet) {
-    root.classList.remove('still')
-    if ((!location.hash || location.hash==='#hero') && performance.getEntriesByType('navigation')[0]?.type!=='back_forward') root.classList.add('opening')
+  root.classList.toggle('still',quiet)
+  // Some in-app visitors inherit reduced motion. Give them a stationary
+  // seal with a direct, motion-free route and an opt-in for one opening.
+  const shared=quiet&&!forced&&choice!=='1'&&(
+    /[?&]fbclid=/i.test(location.search)||location.hash==='#_=_'||
+    /\b(?:FBAN|FBAV|FB_IAB)\//i.test(navigator.userAgent)||
+    /^https?:\/\/(?:[a-z0-9-]+\.)*(?:facebook\.com|fb\.com)(?:\/|$)/i.test(document.referrer))
+  if (!quiet||shared) {
+    let target=location.hash.slice(1),restoring=false
+    try { target=decodeURIComponent(target) } catch {}
+    try {
+      const navigation=window.performance?.getEntriesByType?.('navigation')?.[0]
+      restoring=navigation?navigation.type==='back_forward':window.performance?.navigation?.type===2
+    } catch {}
+    const linked=target&&["entry-seal","entry-name","entry-heading","enter-sound","enter-silent","seal-status","site-nav","audio-toggle","site-find","index-toggle","sound-panel","landscape-toggle","valley-sounds","ambience-level","effects-level","sound-replay","bgm-single","bgm-track","bgm-audio","bgm-play-toggle","bgm-mute-toggle","bgm-volume","bgm-status","read-progress","main","dr-francis-jesmar-montalbo","hero-title","motion-enable","portrait-series","scene-link","reel-play","research","research-title","study-0","scale-demo","study-1","study-2","about","about-title","speaker-text","socials","socials-title","orcid-text","profile-feedback","experience","experience-title","skills","skills-title","switch-model","switch-image","switch-data","switch-mentor","skill-model","skill-image","skill-data","skill-mentor","garden","garden-title","garden-help","pocket-audio","garden-expand","garden-action","garden-count","garden-latch","garden-emblem","garden-close","garden-bed","garden-photo","garden-sand","garden-grains","garden-water","garden-spout","garden-teeth","garden-undo","garden-clear","garden-pour","garden-shuffle","garden-open","rake-keys","garden-panel-collaboration","garden-collaboration","garden-panel-consulting","garden-consulting","garden-panel-speaking","garden-speaking","garden-full","garden-audio","garden-exit","garden-letter","garden-fold","garden-greeting","garden-thought","garden-notice","garden-offer","garden-reply","works","pub-heading","pub-history-label","works-analytics-chart","pub-chart-note","pub-reading-count","pub-reading-title","pub-open-list","pub-jump","scholar-metrics","pub-filters","pub-saved","all-search","all-year-filter","all-publisher-filter","all-sort","all-clear-filters","pub-code","pub-oa","pub-compact","pub-share","pub-export","all-results-count","pub-feedback","all-publications","pub-title-0","pub-read-0","pub-title-1","pub-read-1","pub-title-2","pub-read-2","pub-title-3","pub-read-3","pub-title-4","pub-read-4","pub-title-5","pub-read-5","pub-title-6","pub-read-6","pub-title-7","pub-read-7","pub-title-8","pub-read-8","pub-title-9","pub-read-9","pub-title-10","pub-read-10","pub-title-11","pub-read-11","pub-title-12","pub-read-12","pub-title-13","pub-read-13","pub-title-14","pub-read-14","pub-title-15","pub-read-15","pub-title-16","pub-read-16","pub-title-17","pub-read-17","pub-title-18","pub-read-18","pub-title-19","pub-read-19","pub-title-20","pub-read-20","pub-title-21","pub-read-21","pub-title-22","pub-read-22","pub-title-23","pub-read-23","pub-title-24","pub-read-24","pub-title-25","pub-read-25","pub-title-26","pub-read-26","pub-title-27","pub-read-27","pub-title-28","pub-read-28","pub-title-29","pub-read-29","pub-title-30","pub-read-30","pub-empty","pub-paging","pub-more","pub-show","pub-citation","pub-cite-label","pub-close","pub-formats","pub-copy-text","pub-warning","pub-copy","pub-download","pub-cite-msg","work-reader","reader-name","reader-counter","reader-leaf","reader-tools","news","news-title","news-list","story-atlantis","story-onenews","story-hindex","story-icbsp","news-count","news-gallery-open","press-gallery","press-position","press-original","press-stage","press-caption","achievements","record-title","top1000","top1000-title","scopus-report","contact","contact-title","mail-feedback","contact-form","contact-destination-value","contact-name","contact-organization","contact-subject","contact-message","contact-review","contact-review-message","contact-copy-draft","contact-form-note","unseal","treasure","return-top","arrival","letter","skip-flight","ascension","gratitude","thanks","invitation","collaborate","share-journey","site-address","reignite","roll-up","awakening","site-index","index-title","tips-toggle","finder","find","image-credits","credits-title","chatbot-fab","chatbot-widget","chatbot-expand","chatbot-close","chatbot-status","chatbot-messages","chatbot-input","chatbot-send"].includes(target)
+    if (!restoring&&!linked) {
+      if (shared) root.classList.add('quiet-entry')
+      root.classList.add('opening')
+    }
   }
 }
 </script>
@@ -213,7 +229,8 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
 #entry-seal:not([open]){display:none}
 #entry-seal[open]{
   --plate:min(760px,86vh,124vw);--gold:#f4d39a;
-  position:fixed;inset:0;display:grid;align-items:center;box-sizing:border-box;
+  /* Keep the inline fallback above the lacquer panels without a top layer. */
+  position:fixed;inset:0;z-index:150;display:grid;align-items:center;box-sizing:border-box;
   width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
   overflow-y:auto;overflow-x:hidden;margin:0;padding:10px 0;
   overscroll-behavior:contain;touch-action:manipulation;
@@ -256,9 +273,13 @@ html.opening{--ease:cubic-bezier(.21,.76,.26,1)}
   border-radius:1px;border:1px solid #e9c38cb0;cursor:pointer;background:#100e0c96;color:#ffeccc;
   transition:background-color .22s,border-color .22s,color .22s;touch-action:manipulation
 }
-#enter-sound{color:#24160b;background:#efd29e;border-color:#ffeac4}
+html.quiet-entry.still #entry-seal *,html.quiet-entry.still #entry-seal *::before,html.quiet-entry.still #entry-seal *::after{animation:none!important;transition:none!important}
+html.quiet-entry .seal-options{margin-top:clamp(12px,2.5vh,24px)}
+html.quiet-entry .seal-options button{min-height:44px;padding:9px 14px}
+html.quiet-entry .seal-collaborate{position:static;transform:none;flex-basis:100%;justify-content:center}
+#enter-still,html:not(.quiet-entry) #enter-sound{color:#24160b;background:#efd29e;border-color:#ffeac4}
 #enter-sound:disabled{opacity:.72;cursor:progress}
-#enter-sound:enabled:hover{background:#fff0ce}
+#enter-still:hover,html:not(.quiet-entry) #enter-sound:enabled:hover{background:#fff0ce}
 #enter-silent:hover{border-color:#ffe5b1;background:#50341c99}
 .seal-options button:focus-visible{outline:2px solid #fff2d1;outline-offset:5px}
 #seal-status{margin:0;position:absolute;top:calc(100% + 12px);width:100%;font:400 14px/1.4 Inter,Arial,sans-serif;color:#ffebc8}
@@ -1441,9 +1462,10 @@ function paintMonogram(stage){
 const root=document.documentElement
 const inputs=['pointerdown','touchstart','touchmove','click','auxclick','wheel','keydown','keypress','keyup']
 const seal=document.getElementById('entry-seal')
+const sealOpen=()=>seal?.hasAttribute('open')
 let soundEntry,releaseSeal,connectAudio
 function screen(event){
-  if(seal?.open&&!seal.classList.contains('aiming')&&seal.contains(event.target))return
+  if(sealOpen()&&!seal.classList.contains('aiming')&&seal.contains(event.target))return
   // Browser navigation, refresh, assistive zoom and multitouch stay native.
   if(event.touches?.length>1||event.altKey)return
   if((event.ctrlKey||event.metaKey)&&event.key?.toLowerCase()!=='k')return
@@ -1453,7 +1475,7 @@ function screen(event){
 let stopGold
 let openingTimer,writing=[],pending
 function onResolve(event){
-  if(event.animationName==='resolve'&&event.target.classList.contains('hayabusa'))finishOpening()
+  if(!releaseSeal&&event.animationName==='resolve'&&event.target.classList.contains('hayabusa'))finishOpening()
 }
 function dispose(job){
   job.paint?.disconnect()
@@ -1476,13 +1498,14 @@ function finishOpening(){
   for(const type of inputs)window.removeEventListener(type,screen,true)
   root.removeAttribute('data-screened')
   root.style.removeProperty('--screen-gap')
-  window.removeEventListener('pagehide',finishOpening)
+  window.removeEventListener('pagehide',leaveOpening)
   stopGold?.()
   stopGold=null
   window.removeEventListener('animationend',onResolve)
   for(const animation of writing)animation.cancel()
   writing=[]
-  root.classList.remove('opening','priming','covered','preparing','loading-wings','waiting-flight')
+  if(root.classList.contains('quiet-entry'))root.classList.add('still')
+  root.classList.remove('opening','priming','covered','preparing','loading-wings','waiting-flight','quiet-entry')
 }
 function prime(stage){
   const job=pending={painted:false,ink:false,started:false,measured:[]}
@@ -1513,7 +1536,7 @@ function prime(stage){
   let previous,offset=0,sequence
   function syncClocks(){
     if(!sequence){
-      const effects=document.getAnimations?.()||stage.getAnimations({subtree:true})
+      const effects=document.getAnimations?.()||stage.getAnimations?.({subtree:true})||[]
       sequence=new Set(writing)
       for(const animation of effects){
         const effect=animation.effect
@@ -1622,7 +1645,7 @@ function prime(stage){
     }
   }
   job.resume=()=>{
-    if(seal?.open||job!==pending||job.queued||job.started||document.hidden||!job.painted||!job.ink||!document.querySelector('.hayabusa'))return
+    if(sealOpen()||job!==pending||job.queued||job.started||document.hidden||!job.painted||!job.ink||!document.querySelector('.hayabusa'))return
     job.queued=true
     root.classList.remove('covered')
     job.frame=requestAnimationFrame(reveal)
@@ -1659,11 +1682,28 @@ function announce(stage){
   document.dispatchEvent(new CustomEvent('fjpm-inscribe',{detail:clock}))
 }
 function askForEntry(replay){
-  if(!seal?.showModal)return
   const shot=prepareYumi()
+  let inline=false
   let stopShot,firing=false
   const listen=seal.querySelector('#enter-sound'),silent=seal.querySelector('#enter-silent')
   const message=seal.querySelector('#seal-status')
+  let still
+  const stamp=seal.querySelector('.seal-print')
+  if(root.classList.contains('quiet-entry')){
+    still=document.createElement('button')
+    still.type='button'
+    still.id='enter-still'
+    still.textContent='Enter without motion'
+    still.onclick=()=>{
+      if(firing)return
+      if(busy)discard()
+      finishOpening()
+    }
+    listen.before(still)
+    stamp.htmlFor=still.id
+    listen.lastChild.data='Play with sound'
+    silent.lastChild.data='Play silently'
+  }
   let busy=false,done=false,timer,attempt=0
   // A tap can arrive before the HTML or deferred mixer has finished
   // downloading. Unlock locally in that gesture, then hand the same
@@ -1702,7 +1742,17 @@ function askForEntry(replay){
     if(early)discard()
     clearTimeout(timer)
     stopShot?.()
-    if(seal.open)seal.close()
+    if(inline){
+      seal.removeAttribute('open')
+      seal.removeAttribute('aria-modal')
+      seal.removeAttribute('role')
+    }else if(sealOpen())seal.close()
+    if(still){
+      still.remove()
+      stamp.htmlFor=listen.id
+      listen.lastChild.data='Enter with sound'
+      silent.lastChild.data='Enter silently'
+    }
     seal.oncancel=listen.onclick=silent.onclick=null
     seal.classList.remove('breaking','aiming','repeating')
     seal.onkeydown=null
@@ -1710,6 +1760,7 @@ function askForEntry(replay){
   function release(withSound){
     if(done||firing)return
     firing=true
+    if(still)root.classList.remove('still')
     clearTimeout(timer)
     if(!withSound&&busy)discard()
     message.textContent=''
@@ -1750,9 +1801,31 @@ function askForEntry(replay){
     },retry)
   }
   silent.onclick=()=>release(false)
-  seal.oncancel=e=>{e.preventDefault();release(false)}
-  seal.onkeydown=e=>e.stopPropagation()
-  try{seal.showModal()}catch{clear();return}
+  const dismiss=()=>still?still.click():release(false)
+  seal.oncancel=e=>{e.preventDefault();dismiss()}
+  seal.onkeydown=e=>{
+    e.stopPropagation()
+    if(!inline)return
+    if(e.key==='Escape'){e.preventDefault();dismiss()}
+    if(e.key==='Tab'){
+      const items=Array.from(seal.querySelectorAll('button:enabled,a[href]'))
+      const next=items.indexOf(document.activeElement)+(e.shiftKey?-1:1)
+      e.preventDefault()
+      items[next<0?items.length-1:next%items.length].focus()
+    }
+  }
+  // Some embedded browsers expose showModal but refuse it during startup.
+  // The deferred dialog adapter is too late for this first, inline screen.
+  // Use the same fallback on later visits within this document. The
+  // adapter for the other panels dismisses on Escape without an entry.
+  try{if(window.HTMLDialogElement?.prototype.showModal)seal.showModal()}catch{}
+  if(!sealOpen()){
+    inline=true
+    seal.setAttribute('role','dialog')
+    seal.setAttribute('aria-modal','true')
+    seal.setAttribute('open','')
+    seal.querySelector('#entry-heading').focus({preventScroll:true})
+  }
   clearTimeout(openingTimer)
   releaseSeal=clear
   if(replay){
@@ -1760,6 +1833,22 @@ function askForEntry(replay){
     release(false)
   }
 }
+// Preserve an unanswered invitation through a suspended WebView. Once the
+// visitor has chosen an entrance, Back must never start another performance.
+let restoreSeal=false,restoreQuiet=false
+function leaveOpening(){
+  restoreSeal=!!releaseSeal&&!seal.classList.contains('aiming')
+  restoreQuiet=root.classList.contains('quiet-entry')
+  finishOpening()
+}
+window.addEventListener('pageshow',event=>{
+  if(!event.persisted||!restoreSeal)return
+  restoreSeal=false
+  if(root.classList.contains('still')&&!restoreQuiet)return
+  if(restoreQuiet)root.classList.add('quiet-entry')
+  root.classList.add('opening')
+  watchOpening(true)
+})
 function watchOpening(initial=false){
   if(!root.classList.contains('opening'))return
   if(root.hasAttribute('data-screened'))return
@@ -1767,16 +1856,31 @@ function watchOpening(initial=false){
   if(gap>0)root.style.setProperty('--screen-gap',gap+'px')
   root.setAttribute('data-screened','')
   for(const type of inputs)window.addEventListener(type,screen,{capture:true,passive:false})
-  window.addEventListener('pagehide',finishOpening)
+  window.addEventListener('pagehide',leaveOpening)
   window.addEventListener('animationend',onResolve)
-  openingTimer=setTimeout(finishOpening,10300)
   const stage=document.querySelector('.opening-panels')
-  const screened=(initial||!root.classList.contains('still'))&&stage.getAnimations&&stage.animate
-  if(screened){
+  if(initial||!root.classList.contains('still')){
     root.classList.add('priming','covered','preparing')
-    askForEntry(!initial)
-    prime(stage)
+    // A link preview can preload the document out of sight. Do not spend
+    // the entrance clock or try to show a modal until it becomes active.
+    function stopWaiting(){
+      document.removeEventListener('visibilitychange',present)
+      document.removeEventListener('prerenderingchange',present)
+    }
+    function present(){
+      if(document.hidden||document.prerendering)return
+      stopWaiting()
+      try{
+        askForEntry(!initial)
+        prime(stage)
+      }catch(error){finishOpening();console.warn('Unable to prepare entrance',error)}
+    }
+    releaseSeal=stopWaiting
+    document.addEventListener('visibilitychange',present)
+    document.addEventListener('prerenderingchange',present)
+    present()
   }else{
+    openingTimer=setTimeout(finishOpening,10300)
     writing=paintMonogram(stage)
     announce(stage)
     if(writing.length)stopGold=paintGoldLeaf(stage)
@@ -4151,7 +4255,7 @@ function paintGoldLeaf(stage){
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
 <script defer src="closing.js?v=fdb947e0efbf"></script>
 <script defer src="garden.js?v=e3de61c7394c" data-scene="garden-scene.js?v=cb6afd7da00a"></script>
-<script defer src="site.js?v=a39f3b73c6ae" data-guide="kabuto.js?v=c25e9ecfcaa7" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
+<script defer src="site.js?v=dc69d8e2b49c" data-guide="kabuto.js?v=c25e9ecfcaa7" data-model="kabuto-model.js?v=130ccd67c1fe"></script>
 <script defer src="katana.js?v=3b59fd362ca5"></script>
 <script defer src="inkwash.js?v=70c6a494ee9d"></script>
 <script defer src="icon-ink.js?v=05ef53644045"></script>
