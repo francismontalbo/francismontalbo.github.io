@@ -1867,18 +1867,20 @@ html:is(.priming,.preparing) #hero:before{background-image:none}
   }
   html:is(.priming,.preparing) body:after{background-image:none}
   html:not(.still) body:before{animation:sakura-shade 14s ease-in-out infinite alternate}
-  html:not(.still) body:after{animation:paper-light 23s ease-in-out infinite alternate}
+  html:not(.still) body:after{animation:paper-light 14s ease-in-out infinite alternate}
 }
 @keyframes sakura-shade{
   0%{transform:translate(-4%,0) rotate(-5deg);opacity:.054}
-  31%{transform:translate(3%,1%) rotate(3deg);opacity:.104}
+  31%{transform:translate(4.5%,1%) rotate(4deg);opacity:.133}
   46%{transform:translate(2%,.25%) rotate(.5deg);opacity:.075}
-  68%{transform:translate(4%,1.2%) rotate(4deg);opacity:.095}
+  68%{transform:translate(5%,1.2%) rotate(5deg);opacity:.126}
   100%{transform:translate(-2%,3%) rotate(-4deg);opacity:.062}
 }
 @keyframes paper-light{
   0%{transform:translateX(10%);opacity:.49}
-  65%{transform:translateX(-9%);opacity:.98}
+  30%{transform:translateX(-4%);opacity:.9}
+  46%{transform:translateX(-3%);opacity:.62}
+  68%{transform:translateX(-9%);opacity:.98}
   100%{transform:translateX(-16%);opacity:.64}
 }
 @media(max-width:740px){
@@ -4283,6 +4285,86 @@ html:not(.still) #field-hint{animation:hint-in .24s var(--ease) both}
   #site-index .index-extras button:nth-child(n){grid-column:span 1;line-height:1.25;min-height:44px}
 }
 @media(forced-colors:active), print{#field-hint,#motion-enable{display:none}}
+
+/* air.css */
+body:has(>.air){isolation:isolate}
+.imperial-gate>.air{display:block;position:absolute;inset:0;transition:opacity .19s ease-in}
+#entry-seal.aiming .imperial-gate>.air{opacity:0}
+/* The entrance scenery lives behind the seal. On reading surfaces each
+   edge object is pinned separately, without a viewport-sized drawing buffer. */
+.air,.air *{pointer-events:none!important;user-select:none}
+.air{display:contents}
+.air>*{position:fixed;z-index:-1}
+.imperial-gate .air>*{position:absolute;z-index:auto}
+.imperial-gate{--lamp-x:4.85%;--lamp-y:31%;--aura:clamp(170px,29vw,550px)}
+.air .east{right:0}
+.air .west{left:0}
+.air .sconce{
+  top:var(--lamp-y);width:var(--aura);aspect-ratio:1.32;
+  background:radial-gradient(ellipse at center,#fffac4 0%,#ffde6aab 6%,#ff9c233d 23%,#ff720c16 42%,transparent 68%);
+  opacity:.68
+}
+.sconce.west{left:var(--lamp-x);margin-left:calc(-.5 * var(--aura))}
+.sconce.east{right:var(--lamp-x);margin-right:calc(-.5 * var(--aura))}
+.sconce:after,.sconce:before{content:"";position:absolute;inset:0}
+.sconce:before{background:radial-gradient(closest-side,#fffcd4aa,#ffc1343b 45%,transparent 96%);inset:36% 43%}
+.sconce:after{background:radial-gradient(ellipse at 50% 50%,#ff991736,transparent 69%);transform:translateY(24%) scale(.48,1.32)}
+.air .bough{
+  width:clamp(175px,25vw,460px);aspect-ratio:11/12;top:calc(var(--bar,58px) - 42px);
+  -webkit-mask:url(art/maple-shadow.svg) 0 0/contain no-repeat;
+  mask:url(art/maple-shadow.svg) 0 0/contain no-repeat;
+  background:linear-gradient(120deg,#43271b,#412c11cf 40%,transparent 83%);
+  transform-origin:0 14%;opacity:.08
+}
+.air .bough.east{transform-origin:50% 14%}
+.imperial-gate .bough{
+  top:0;width:min(36vw,570px);height:62%;aspect-ratio:auto;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  background:linear-gradient(126deg,#080000 28%,#130300cb 57%,transparent 88%);opacity:.37
+}
+.air .bank{
+  bottom:0;width:clamp(96px,11vw,195px);height:auto;aspect-ratio:1/1.32;
+  transform-origin:50% 99%;opacity:.31
+}
+.air .bank.east{width:clamp(80px,8.5vw,166px)}
+body>.air .bank{
+  transition:opacity .9s ease-out;
+  -webkit-mask-image:linear-gradient(to right,#000 16%,#0006 54%,transparent 98%);
+  mask-image:linear-gradient(to right,#000 16%,#0006 54%,transparent 98%)
+}
+body>.air .bank.east{
+  -webkit-mask-image:linear-gradient(to left,#000 16%,#0006 54%,transparent 98%);
+  mask-image:linear-gradient(to left,#000 16%,#0006 54%,transparent 98%)
+}
+@starting-style{body>.air .bank{opacity:0}}
+.imperial-gate .bank{bottom:calc(var(--base) - 3.4%);width:min(23vh,17vw);opacity:1}
+.imperial-gate .bank.east{width:min(28vh,19vw);bottom:calc(var(--base) - 4.5%)}
+.air .fallen{top:0;left:0;display:block;width:16px;aspect-ratio:1}
+.air .fallen svg{width:100%;height:100%;display:block;overflow:visible}
+.air .fallen:before{content:"";position:absolute;inset:40% -28% -43% 26%;border-radius:50%;
+  background:radial-gradient(closest-side,#260a03a8,#32160738 46%,transparent 95%)}
+.air .fire-dust{left:0;top:0;width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fffbd7,#ffc65c 34%,#de731c40 55%,transparent 70%);
+  box-shadow:0 0 6px 1px #fea2337a}
+html.still .air{display:none}
+@media(max-aspect-ratio:1/1){
+  .imperial-gate{--lamp-x:3.45%;--lamp-y:20.45%;--aura:clamp(135px,39vw,320px)}
+  .imperial-gate .bank{bottom:1.6%;width:min(27vw,153px)}
+  .imperial-gate .bank.east{width:min(24vw,143px);bottom:1.2%}
+  .imperial-gate .bough{height:40%;width:48%}
+}
+@media(max-width:740px){
+  body>.air .bank{width:64px;opacity:.24}
+  body>.air .bank.east{width:56px}
+  .air .bough.east{right:-30px}
+  .imperial-gate .bough.east{right:0}
+  .imperial-gate .bank{opacity:.9}
+  .imperial-gate .bank.west{width:min(22vw,22vh)}
+  .imperial-gate .bank.east{width:min(20vw,24vh)}
+  .imperial-gate .fallen{max-width:16px}
+  .air .fallen{max-width:12px}
+}
+@media print,(forced-colors:active),(prefers-contrast:more){.air{display:none!important}}
 
 /* soundscape.css */
 /* The home player sits on the silk scroll. Direct links use the same
