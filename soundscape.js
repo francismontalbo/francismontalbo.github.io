@@ -26,7 +26,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('focusin',e=>{
   if(!panel.hidden&&!panel.contains(e.target)&&e.target!==control)show(false)
 })
-const useMedia=!Audio||!window.fetch||location.protocol==='file:'
+let useMedia=!Audio||!window.fetch||location.protocol==='file:',bound=false
 if(useMedia&&!document.createElement('audio').canPlayType?.('audio/mpeg')){
   panel.querySelector('.valley').hidden=true
   if(!music)control.hidden=true
@@ -369,6 +369,30 @@ function* bowSamples(out,hz,release,contact){
   }
 }
 
+// Begin the existing bow synthesis during the tap's audio fetch. Continue in
+// short slices from the same iterator if the first frame beats the download.
+function prepareBow(release,contact){
+  if(renderedBow?.release===release&&renderedBow.contact===contact)return renderedBow
+  const hz=16000,buffer=ctx.createBuffer(1,Math.round(contact*hz),hz)
+  const samples=bowSamples(buffer.getChannelData(0),hz,release,contact)
+  return renderedBow={release,contact,buffer,samples}
+}
+function advanceBow(job){
+  const until=performance.now()+1.5
+  while(job.samples){
+    if(job.samples.next().done)job.samples=null
+    else if(performance.now()>=until)return false
+  }
+  return true
+}
+function warmBow(token,timing){
+  if(!timing)return
+  const job=prepareBow(timing.release,timing.impact)
+  function step(){
+    if(token===generation&&!ready&&enabled&&!native&&!advanceBow(job))setTimeout(step,0)
+  }
+  setTimeout(step,0)
+}
 function yumiShot({detail}){
   if(!active()||!levels.effects)return
   const {release,impact:contact}=detail||{}
@@ -410,18 +434,11 @@ function yumiShot({detail}){
     const delay=start+voiceAt-ctx.currentTime
     if(current()&&delay>=0)cue('kiai',{delay,space:0})
   }).catch(()=>{})
-  const hz=16000
-  // Replays need only a new source and panner, never a second render.
-  const cached=renderedBow?.release===release&&renderedBow.contact===contact
-  const buffer=cached?renderedBow.buffer:ctx.createBuffer(1,Math.round(contact*hz),hz)
-  const samples=cached?null:bowSamples(buffer.getChannelData(0),hz,release,contact)
+  const job=prepareBow(release,contact)
   function render(){
     if(!current())return
-    const until=performance.now()+1.8
-    while(samples&&!samples.next().done){
-      if(performance.now()>=until){setTimeout(render,0);return}
-    }
-    renderedBow={release,contact,buffer}
+    if(!advanceBow(job)){setTimeout(render,0);return}
+    const {buffer}=job
     const now=ctx.currentTime
     if(now-start>=contact)return
     const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
@@ -1177,7 +1194,7 @@ function completeValley(token){
     mix()
   }).catch(()=>{}) // The stream continues if a secondary file is offline.
 }
-async function on(early){
+async function on(early,timing){
   const token=++generation
   enabled=true
   indicate()
@@ -1187,7 +1204,7 @@ async function on(early){
     if(!native&&!ctx){
       if(useMedia)native=mediaPlayer()
       else create(early)
-      bindScenes()
+      if(!bound){bindScenes();bound=true}
     }
     // Resume synchronously within the tap, including iOS Safari.
     const entering=document.documentElement.classList.contains('priming')
@@ -1201,7 +1218,10 @@ async function on(early){
       await started
     }else{
       const started=Promise.all([ctx.resume(),...first.map(name=>load(name,early))])
-      if(levels.effects)warmImpact()
+      if(levels.effects){
+        warmImpact()
+        if(entering)warmBow(token,timing)
+      }
       await started
     }
     if(token!==generation)return
@@ -1223,7 +1243,16 @@ async function on(early){
     return true
   }catch{
     if(token!==generation)return
+    // Some WebViews expose a constructor but cannot create or resume a
+    // Web Audio context. The next deliberate tap can try native MPEG instead.
+    const failed=!native&&!ready&&document.createElement('audio').canPlayType?.('audio/mpeg')
     off()
+    if(failed){
+      clearTimeout(stopTimer)
+      try{ctx?.close()?.catch(()=>{})}catch{}
+      ctx=master=renderedBow=null
+      useMedia=true
+    }
     status.textContent=status.dataset.error
   }
 }

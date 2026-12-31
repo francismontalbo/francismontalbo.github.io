@@ -43,10 +43,15 @@
   root.classList.toggle('still',quiet)
   // Some in-app visitors inherit reduced motion. Give them a stationary
   // seal with a direct, motion-free route and an opt-in for one opening.
-  const shared=quiet&&!forced&&choice!=='1'&&(
-    /[?&]fbclid=/i.test(location.search)||location.hash==='#_=_'||
-    /\b(?:FBAN|FBAV|FB_IAB)\//i.test(navigator.userAgent)||
-    /^https?:\/\/(?:[a-z0-9-]+\.)*(?:facebook\.com|fb\.com)(?:\/|$)/i.test(document.referrer))
+  const shared=quiet&&!forced&&choice!=='1'&&
+    (function sharedEntry({search,hash},referrer,agent){
+  if(hash==='#_=_')return true
+  if(/[?&](?:fbclid|igsh|igshid|ttclid|li_fat_id|lipi)=/i.test(search))return true
+  if(/[?&](?:(?:utm_source|source)=(?:facebook|fb|messenger|instagram|ig|tiktok|linkedin)|entry=gate)(?:&|$)/i.test(search))return true
+  if(/^https?:\/\/(?:[a-z0-9-]+\.)*(?:facebook\.com|fb\.com|messenger\.com|m\.me|instagram\.com|ig\.me|tiktok\.com|linkedin\.com|lnkd\.in)(?:\/|$)/i.test(referrer))return true
+  if(/^android-app:\/\/com\.(?:facebook\.orca|instagram\.android|zhiliaoapp\.musically|ss\.android\.ugc\.trill|linkedin\.android)(?:\/|$)/i.test(referrer))return true
+  return /\b(?:FBAN|FBAV|FB_IAB|MessengerForiOS|MessengerLite|Messenger|Orca-Android|Instagram|TikTok|musical_ly|trill|LinkedInApp|LinkedIn)(?:\b|_)/i.test(agent)
+})(location,document.referrer,navigator.userAgent)
   if (!quiet||shared) {
     let target=location.hash.slice(1),restoring=false
     try { target=decodeURIComponent(target) } catch {}
@@ -678,13 +683,19 @@ function gateSplinters(ctx,w,h,cy,age,halo=()=>{}){
 function warmImperialShot(){
   const fits=()=>{
     const aspect=innerWidth/innerHeight
-    return aspect>=.40&&aspect<=.565&&innerWidth<=540&&devicePixelRatio>=1.5
+    // Browser toolbars and chat sheets shorten the visible phone screen.
+    // The alternate crop keeps the bow tip and lower seal within the frame.
+    return aspect>=.40&&aspect<=.68&&innerWidth<=540&&devicePixelRatio>=1.5
   }
   const net=navigator.connection
-  if(!fits()||!matchMedia('(pointer:coarse)').matches||
+  if(!fits()||!(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)||
      net?.saveData||/2g|3g/.test(net?.effectiveType)||location.protocol==='file:')return
   const film=document.createElement('video')
-  if(!film.canPlayType('video/mp4; codecs="avc1.64002A"'))return
+  const compact=innerWidth/innerHeight>=.56
+  const codec=compact?'avc1.640029':'avc1.64002A'
+  if(!film.canPlayType('video/mp4; codecs="'+codec+'"'))return
+  film.setAttribute('playsinline','')
+  film.setAttribute('webkit-playsinline','')
   film.muted=film.defaultMuted=film.playsInline=true
   film.disablePictureInPicture=true
   film.preload='auto'
@@ -693,13 +704,27 @@ function warmImperialShot(){
   film.tabIndex=-1
   // Give WebKit the URL directly. Its media process can then make range
   // requests, decode incrementally and release compressed data as it plays.
-  const warm=()=>{film.src='art/imperial-60.mp4'}
-  // Keep initial rendering and the portrait request ahead of the clip.
-  if(document.readyState==='complete')warm()
-  else window.addEventListener('load',warm,{once:true})
-  return function play(seal,release,impact,hit,fallback){
-    window.removeEventListener('load',warm)
-    if(!film.hasAttribute('src'))warm()
+  const warm=()=>{
+    document.removeEventListener('DOMContentLoaded',warm)
+    if(!film.hasAttribute('src'))film.src=compact?'art/imperial-compact-60.mp4':'art/imperial-60.mp4'
+  }
+  // Begin buffering after the critical document, without waiting for every
+  // other resource on the page. Keep the muted picture and audio separate.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',warm,{once:true})
+  else warm()
+  let started=false,disposed=false
+  function dispose(){
+    if(disposed)return
+    disposed=true
+    document.removeEventListener('DOMContentLoaded',warm)
+    film.pause()
+    film.remove()
+    film.removeAttribute('src')
+    film.load()
+  }
+  function play(seal,release,impact,hit,fallback){
+    started=true
+    warm()
     let deadline,watch,contact,hideFace,origin,closed=false,hitOnce=false
     let misses=0,aligned=false
     function close(){
@@ -708,10 +733,7 @@ function warmImperialShot(){
       clearTimeout(deadline);clearTimeout(contact);clearTimeout(hideFace);clearInterval(watch)
       window.removeEventListener('resize',check)
       film.onerror=film.onplaying=null
-      film.pause()
-      film.remove()
-      film.removeAttribute('src')
-      film.load()
+      dispose()
       seal.classList.remove('projecting','screened-film')
     }
     function recover(){
@@ -751,7 +773,7 @@ function warmImperialShot(){
       }
     }
     film.onerror=recover
-    film.onplaying=()=>{
+    const playing=film.onplaying=()=>{
       if(closed||origin!=null)return
       clearTimeout(deadline)
       origin=performance.now()-Math.min(34,film.currentTime*1000)
@@ -767,10 +789,24 @@ function warmImperialShot(){
     if(!fits()||film.error)recover()
     else{
       seal.append(film)
-      try{film.play()?.catch(recover)}catch{recover()}
+      try{film.play()?.then(playing,recover)}catch{recover()}
     }
     return close
   }
+  // Start the inline element in the actual sound-button gesture. Park it
+  // at frame zero if the audio mixer is still loading. No scene or audio
+  // clock starts until both are ready. A rejected play can still use canvas.
+  play.prime=()=>{
+    if(disposed||started||film.error||!fits())return
+    warm()
+    film.play()?.then(()=>{
+      if(disposed||started)return
+      film.pause()
+      if(film.currentTime>.005)film.currentTime=0
+    },()=>{})
+  }
+  play.dispose=dispose
+  return play
 }
 
 // The guardian's shoulder, elbow, glove and bow all share the same
@@ -1358,15 +1394,16 @@ function run(seal,plate,hit,resumeAt,landed=false){
   return cleanup
 }
 return function prepare(){
-  if(!window.Path2D)return
+  let film
+  try{film=warmImperialShot()}catch{} // Video capabilities vary across embedded browsers.
+  if(!window.Path2D&&!film)return
   if(!portrait||portrait.complete&&!portrait.naturalWidth){
     portrait=new Image()
     portrait.decoding='async'
     portrait.src=innerWidth<=700?'art/guardian-draw-864.webp':'art/guardian-draw.webp'
   }
   const decoded=portrait.decode?portrait.decode().catch(()=>{}):Promise.resolve()
-  const film=warmImperialShot()
-  return (seal,hit)=>{
+  const shoot=(seal,hit)=>{
     const plate=seal.querySelector('.seal-print')
     let cancelled=false,stop,limit
     const abort=()=>{cancelled=true;clearTimeout(limit);stop?.()}
@@ -1375,15 +1412,20 @@ return function prepare(){
       const begin=()=>{
         if(cancelled)return
         clearTimeout(limit)
-        if(!portrait.naturalWidth)return hit()
+        if(!window.Path2D||!portrait.naturalWidth)return hit()
         try{stop=run(seal,plate,hit,resumeAt,landed)}catch{hit()}
       }
       Promise.race([decoded,new Promise(r=>{limit=setTimeout(r,1150)})]).then(begin)
     }
-    if(film)stop=film(seal,release,impact,hit,live)
-    else live()
+    if(film){
+      try{stop=film(seal,release,impact,hit,live)}catch{film.dispose();live()}
+    }else live()
     return abort
   }
+  shoot.timing={release,impact}
+  shoot.prime=film?.prime
+  shoot.dispose=film?.dispose
+  return shoot
 }
 })()
 
@@ -1682,7 +1724,8 @@ function announce(stage){
   document.dispatchEvent(new CustomEvent('fjpm-inscribe',{detail:clock}))
 }
 function askForEntry(replay){
-  const shot=prepareYumi()
+  let shot
+  try{shot=prepareYumi()}catch{} // The invitation still works without a renderer.
   let inline=false
   let stopShot,firing=false
   const listen=seal.querySelector('#enter-sound'),silent=seal.querySelector('#enter-silent')
@@ -1712,7 +1755,7 @@ function askForEntry(replay){
   if(Context&&window.fetch&&location.protocol!=='file:')listen.disabled=false
   let early
   async function prepare(){
-    if(soundEntry)return soundEntry.start()
+    if(soundEntry)return soundEntry.start(null,shot?.timing)
     const ctx=new Context()
     const abort=window.AbortController?new AbortController():null
     const files={}
@@ -1726,7 +1769,7 @@ function askForEntry(replay){
         connectAudio=null
         const prepared=early
         early=null
-        resolve(soundEntry.start(prepared))
+        resolve(soundEntry.start(prepared,shot?.timing))
       }
     })
   }
@@ -1741,7 +1784,7 @@ function askForEntry(replay){
     done=true
     if(early)discard()
     clearTimeout(timer)
-    stopShot?.()
+    try{stopShot?.();shot?.dispose?.()}catch{}
     if(inline){
       seal.removeAttribute('open')
       seal.removeAttribute('aria-modal')
@@ -1766,19 +1809,24 @@ function askForEntry(replay){
     message.textContent=''
     seal.classList.add('aiming')
     const hit=()=>breakSeal(withSound)
-    if(shot)stopShot=shot(seal,hit)
-    else hit()
+    if(!shot)return hit()
+    // A stalled decoder or a failed renderer must never trap the visitor.
+    timer=setTimeout(hit,8500)
+    try{stopShot=shot(seal,hit)}catch{hit()}
   }
   function breakSeal(withSound){
     if(done||seal.classList.contains('breaking'))return
     seal.classList.add('breaking')
-    if(withSound||replay)soundEntry?.breakSeal()
+    clearTimeout(timer)
     timer=setTimeout(()=>{
       clear()
       releaseSeal=null
       openingTimer=setTimeout(finishOpening,10300)
       pending?.resume()
     },1300)
+    if(withSound||replay){
+      try{soundEntry?.breakSeal()}catch{} // Cosmetic audio cannot hold the doors shut.
+    }
   }
   function retry(){
     if(done||!busy||firing)return
@@ -1796,7 +1844,9 @@ function askForEntry(replay){
     listen.disabled=true
     message.textContent='Preparing sound…'
     timer=setTimeout(retry,15000)
-    prepare().then(ok=>{
+    const audio=prepare()
+    try{shot?.prime?.()}catch{}
+    audio.then(ok=>{
       if(!done&&busy&&ticket===attempt)ok?release(true):retry()
     },retry)
   }
@@ -4249,7 +4299,7 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=41c45af4f0e7"></script>
+<script defer src="soundscape.js?v=87e28d37c1b9"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
