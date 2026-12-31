@@ -4365,9 +4365,9 @@ html:not(.still) #return-top:active .nocked{transform:translateY(2px)}
 .ya-flight #return-top{visibility:hidden}
 body:has(dialog[open],#chatbot-widget:not([hidden]),#sound-panel:not([hidden])) #return-top{visibility:hidden}
 html.ya-flight{scroll-behavior:auto!important;overflow-anchor:none}
-.hanabi,.hanabi canvas,.hanabi .dusk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.hanabi{z-index:41;overflow:hidden;isolation:isolate;contain:strict;will-change:transform}
-.hanabi canvas,.hanabi .dusk{position:absolute}
+.hanabi,.hanabi canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.hanabi{z-index:41;overflow:hidden;contain:layout paint}
+.hanabi canvas{position:absolute}
 .ya-flight .hanabi{touch-action:none}
 /* Keep the resting detail in place while the arrow crosses the night sky.
    The moving layers resume at their exact phase as the light returns. */
@@ -4375,11 +4375,13 @@ html.ya-night body::before,html.ya-night body::after,
 html.ya-night #hero :is(.drift,.mist,.wind-glint,.cloudbank,.hayabusa),
 html.ya-night #hero :is(.hayabusa,.wind-glint)::before,
 html.ya-night #hero :is(.hayabusa,.wind-glint)::after{animation-play-state:paused!important}
-html.ya-dark :is(#main,.site-end),html.ya-dark body:before,html.ya-dark body:after{opacity:0!important}
-html.ya-dark body>.air{display:none}
-html.ya-dark #site-nav:not(:has(#sound-panel:not([hidden]))){opacity:0}
 html.ya-flight #site-nav:has(#sound-panel:not([hidden])){z-index:48;opacity:1}
-.hanabi .dusk{background:radial-gradient(ellipse at 50% 36%,#241317,#0b101d 58%,#080a11);opacity:0}
+/* Applied only after the sunset has painted an opaque frame. Avoid the
+   underlying full-page blend pass. Opacity keeps the heading focusable. */
+html.ya-night body{isolation:auto;background:none}
+html.ya-night body>.air,html.ya-night body::before,html.ya-night body::after{visibility:hidden}
+html.ya-night #hero>.lead,html.ya-night .site-end,
+html.ya-night #site-nav:not(:has(#sound-panel:not([hidden]))){opacity:0}
 .hanabi .shaft{position:absolute;left:-28px;top:0;width:56px;height:112px;transform-origin:50% 0;will-change:transform}
 @media(forced-colors:active){
   #return-top{border:2px solid LinkText;background:Canvas;color:LinkText}

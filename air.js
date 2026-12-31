@@ -251,7 +251,10 @@ function sync(){
   // Let the courtyard light recede into the bow shot before releasing the
   // layers. Do not run them behind the film, the calligraphy or the hero.
   if(!quiet&&kind==='gate'&&gate.open&&gate.classList.contains('aiming')){
-    if(!fade)fade=setTimeout(remove,210)
+    if(!fade){
+      rest(true)
+      fade=setTimeout(remove,310)
+    }
     return
   }
   if(kind!==next){

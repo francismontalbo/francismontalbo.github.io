@@ -1057,7 +1057,7 @@ function mediaPlayer(){
         return voice
       }
       if(file==='kiai'||file==='gate'||file==='bow')el.onended=()=>release(voice)
-      if(voice.home!==offset||Math.abs(el.currentTime-offset)>.001)el.currentTime=offset
+      if(Math.abs(el.currentTime-offset)>.001)el.currentTime=offset
       // Bound both by the playback head and a timer, even on a slow seek.
       el.ontimeupdate=()=>{if(el.currentTime>=offset+duration)release(voice)}
       el.onplaying=()=>{
@@ -1092,22 +1092,33 @@ function mediaPlayer(){
     for(const v of voices)if(v.group)volume(v)
     // Only tick during a crossfade. Native players cannot automate gain.
     const from=beds.map(el=>el.volume),to=[ambient*w,ambient*s]
+    const last=from.slice()
     const time=performance.now()
     cancelAnimationFrame(ramp)
     function step(){
       const t=Math.min(1,(performance.now()-time)/770)
-      beds.forEach((el,i)=>{el.volume=from[i]+(to[i]-from[i])*t})
+      beds.forEach((el,i)=>{
+        const level=from[i]+(to[i]-from[i])*t
+        if(t===1||Math.abs(last[i]-level)>=.001)el.volume=last[i]=level
+      })
       if(t<1)ramp=requestAnimationFrame(step)
     }
     step()
   }
-  function start(){
+  function warmGestures(){
+    if(voices.some(v=>v.file==='gestures'))return
+    for(let i=0;i<3;i++)voices.push({el:element('gestures'),file:'gestures'})
+  }
+  function start(entering=false){
     if(!beds.length){
       beds.push(element('pines',true),element('water',true))
       beds[1].playbackRate=.975
-      for(let i=0;i<3;i++)voices.push({el:element('gestures'),file:'gestures'})
       if(files.unseal)for(let i=0;i<2;i++)voices.push({el:element('unseal'),file:'unseal'})
     }
+    // Keep playback of both beds in the user gesture. Page-turn voices
+    // can open after the video transition, well before the brush.
+    if(entering)later('effects',.78,warmGestures)
+    else warmGestures()
     const loading=beds.map(el=>el.play())
     for(const {el,file} of voices){
       if(file!=='unseal'||el.readyState>=2)continue
@@ -1210,7 +1221,7 @@ async function on(early,timing){
     const entering=document.documentElement.classList.contains('priming')
     const first=entering?['unseal','water']:Object.keys(files)
     if(native){
-      const started=native.start()
+      const started=native.start(entering)
       if(levels.effects){
         if(entering)native.warmShot()
         native.warmHits()
@@ -1232,7 +1243,9 @@ async function on(early,timing){
     mix(true)
     if(!native){
       bed('water',water,14,.975)
-      if(entering)completeValley(token)
+      if(entering)setTimeout(()=>{
+        if(token===generation&&enabled)completeValley(token)
+      },780)
       else bed('pines',wind,32,1)
       fade(master,.74,entering ? .04 : .36)
     }

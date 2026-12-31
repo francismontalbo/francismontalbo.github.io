@@ -28,7 +28,7 @@
 <link rel="preload" href="art/lacquer-tall.webp" as="image" type="image/webp" fetchpriority="high" media="screen and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/lacquer.webp" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio:3/5)">
 <link rel="preload" href="art/fjpm-reverse.svg" as="image" fetchpriority="high">
-<link rel="preload" href="site.0990acd0f3d8.css" as="style" fetchpriority="high">
+<link rel="preload" href="site.b297983cfdb3.css" as="style" fetchpriority="high">
 <meta name="theme-color" content="#f7f6f0">
 <script>
 // Static pages start still. Enable motion before paint unless the visitor opted out.
@@ -41,29 +41,22 @@
   const quiet=forced||choice==='1'||(choice!=='0'&&matchMedia('(prefers-reduced-motion: reduce)').matches)
   root.classList.toggle('motion-on',!quiet&&choice==='0')
   root.classList.toggle('still',quiet)
-  // Some in-app visitors inherit reduced motion. Give them a stationary
-  // seal with a direct, motion-free route and an opt-in for one opening.
-  const shared=quiet&&!forced&&choice!=='1'&&
-    (function sharedEntry({search,hash},referrer,agent){
-  if(hash==='#_=_')return true
-  if(/[?&](?:fbclid|igsh|igshid|ttclid|li_fat_id|lipi)=/i.test(search))return true
-  if(/[?&](?:(?:utm_source|source)=(?:facebook|fb|messenger|instagram|ig|tiktok|linkedin)|entry=gate)(?:&|$)/i.test(search))return true
-  if(/^https?:\/\/(?:[a-z0-9-]+\.)*(?:facebook\.com|fb\.com|messenger\.com|m\.me|instagram\.com|ig\.me|tiktok\.com|linkedin\.com|lnkd\.in)(?:\/|$)/i.test(referrer))return true
-  if(/^android-app:\/\/com\.(?:facebook\.orca|instagram\.android|zhiliaoapp\.musically|ss\.android\.ugc\.trill|linkedin\.android)(?:\/|$)/i.test(referrer))return true
-  return /\b(?:FBAN|FBAV|FB_IAB|MessengerForiOS|MessengerLite|Messenger|Orca-Android|Instagram|TikTok|musical_ly|trill|LinkedInApp|LinkedIn)(?:\b|_)/i.test(agent)
-})(location,document.referrer,navigator.userAgent)
-  if (!quiet||shared) {
-    let target=location.hash.slice(1),restoring=false
-    try { target=decodeURIComponent(target) } catch {}
-    try {
-      const navigation=window.performance?.getEntriesByType?.('navigation')?.[0]
-      restoring=navigation?navigation.type==='back_forward':window.performance?.navigation?.type===2
-    } catch {}
-    const linked=target&&["entry-seal","entry-name","entry-heading","enter-sound","enter-silent","seal-status","site-nav","audio-toggle","site-find","index-toggle","sound-panel","landscape-toggle","valley-sounds","ambience-level","effects-level","sound-replay","bgm-single","bgm-track","bgm-audio","bgm-play-toggle","bgm-mute-toggle","bgm-volume","bgm-status","read-progress","main","dr-francis-jesmar-montalbo","hero-title","motion-enable","portrait-series","scene-link","reel-play","research","research-title","study-0","scale-demo","study-1","study-2","about","about-title","speaker-text","socials","socials-title","orcid-text","profile-feedback","experience","experience-title","skills","skills-title","switch-model","switch-image","switch-data","switch-mentor","skill-model","skill-image","skill-data","skill-mentor","garden","garden-title","garden-help","pocket-audio","garden-expand","garden-action","garden-count","garden-latch","garden-emblem","garden-close","garden-bed","garden-photo","garden-sand","garden-grains","garden-water","garden-spout","garden-teeth","garden-undo","garden-clear","garden-pour","garden-shuffle","garden-open","rake-keys","garden-panel-collaboration","garden-collaboration","garden-panel-consulting","garden-consulting","garden-panel-speaking","garden-speaking","garden-full","garden-audio","garden-exit","garden-letter","garden-fold","garden-greeting","garden-thought","garden-notice","garden-offer","garden-reply","works","pub-heading","pub-history-label","works-analytics-chart","pub-chart-note","pub-reading-count","pub-reading-title","pub-open-list","pub-jump","scholar-metrics","pub-filters","pub-saved","all-search","all-year-filter","all-publisher-filter","all-sort","all-clear-filters","pub-code","pub-oa","pub-compact","pub-share","pub-export","all-results-count","pub-feedback","all-publications","pub-title-0","pub-read-0","pub-title-1","pub-read-1","pub-title-2","pub-read-2","pub-title-3","pub-read-3","pub-title-4","pub-read-4","pub-title-5","pub-read-5","pub-title-6","pub-read-6","pub-title-7","pub-read-7","pub-title-8","pub-read-8","pub-title-9","pub-read-9","pub-title-10","pub-read-10","pub-title-11","pub-read-11","pub-title-12","pub-read-12","pub-title-13","pub-read-13","pub-title-14","pub-read-14","pub-title-15","pub-read-15","pub-title-16","pub-read-16","pub-title-17","pub-read-17","pub-title-18","pub-read-18","pub-title-19","pub-read-19","pub-title-20","pub-read-20","pub-title-21","pub-read-21","pub-title-22","pub-read-22","pub-title-23","pub-read-23","pub-title-24","pub-read-24","pub-title-25","pub-read-25","pub-title-26","pub-read-26","pub-title-27","pub-read-27","pub-title-28","pub-read-28","pub-title-29","pub-read-29","pub-title-30","pub-read-30","pub-empty","pub-paging","pub-more","pub-show","pub-citation","pub-cite-label","pub-close","pub-formats","pub-copy-text","pub-warning","pub-copy","pub-download","pub-cite-msg","work-reader","reader-name","reader-counter","reader-leaf","reader-tools","news","news-title","news-list","story-atlantis","story-onenews","story-hindex","story-icbsp","news-count","news-gallery-open","press-gallery","press-position","press-original","press-stage","press-caption","achievements","record-title","top1000","top1000-title","scopus-report","contact","contact-title","mail-feedback","contact-form","contact-destination-value","contact-name","contact-organization","contact-subject","contact-message","contact-review","contact-review-message","contact-copy-draft","contact-form-note","unseal","treasure","return-top","arrival","letter","skip-flight","ascension","gratitude","thanks","invitation","collaborate","share-journey","site-address","reignite","roll-up","awakening","site-index","index-title","tips-toggle","finder","find","image-credits","credits-title","chatbot-fab","chatbot-widget","chatbot-expand","chatbot-close","chatbot-status","chatbot-messages","chatbot-input","chatbot-send"].includes(target)
-    if (!restoring&&!linked) {
-      if (shared) root.classList.add('quiet-entry')
-      root.classList.add('opening')
-    }
+  // Every homepage gets the same gate, even in a browser with no referral
+  // data. The stationary version never starts motion without permission.
+  if (!forced&&choice!=='1'&&(function offerEntry(hash,targets,timing){
+  if(hash){
+    let id=hash.slice(1)
+    try{id=decodeURIComponent(id)}catch{}
+    if(targets.includes(id))return false
+  }
+  try{
+    const nav=timing?.getEntriesByType?.('navigation')?.[0]
+    if(nav)return nav.type!=='back_forward'
+    return timing?.navigation?.type!==2
+  }catch{return true}
+})(location.hash,["entry-seal","entry-name","entry-heading","enter-sound","enter-silent","seal-status","site-nav","audio-toggle","site-find","index-toggle","sound-panel","landscape-toggle","valley-sounds","ambience-level","effects-level","sound-replay","bgm-single","bgm-track","bgm-audio","bgm-play-toggle","bgm-mute-toggle","bgm-volume","bgm-status","read-progress","main","dr-francis-jesmar-montalbo","hero-title","motion-enable","portrait-series","scene-link","reel-play","research","research-title","study-0","scale-demo","study-1","study-2","about","about-title","speaker-text","socials","socials-title","orcid-text","profile-feedback","experience","experience-title","skills","skills-title","switch-model","switch-image","switch-data","switch-mentor","skill-model","skill-image","skill-data","skill-mentor","garden","garden-title","garden-help","pocket-audio","garden-expand","garden-action","garden-count","garden-latch","garden-emblem","garden-close","garden-bed","garden-photo","garden-sand","garden-grains","garden-water","garden-spout","garden-teeth","garden-undo","garden-clear","garden-pour","garden-shuffle","garden-open","rake-keys","garden-panel-collaboration","garden-collaboration","garden-panel-consulting","garden-consulting","garden-panel-speaking","garden-speaking","garden-full","garden-audio","garden-exit","garden-letter","garden-fold","garden-greeting","garden-thought","garden-notice","garden-offer","garden-reply","works","pub-heading","pub-history-label","works-analytics-chart","pub-chart-note","pub-reading-count","pub-reading-title","pub-open-list","pub-jump","scholar-metrics","pub-filters","pub-saved","all-search","all-year-filter","all-publisher-filter","all-sort","all-clear-filters","pub-code","pub-oa","pub-compact","pub-share","pub-export","all-results-count","pub-feedback","all-publications","pub-title-0","pub-read-0","pub-title-1","pub-read-1","pub-title-2","pub-read-2","pub-title-3","pub-read-3","pub-title-4","pub-read-4","pub-title-5","pub-read-5","pub-title-6","pub-read-6","pub-title-7","pub-read-7","pub-title-8","pub-read-8","pub-title-9","pub-read-9","pub-title-10","pub-read-10","pub-title-11","pub-read-11","pub-title-12","pub-read-12","pub-title-13","pub-read-13","pub-title-14","pub-read-14","pub-title-15","pub-read-15","pub-title-16","pub-read-16","pub-title-17","pub-read-17","pub-title-18","pub-read-18","pub-title-19","pub-read-19","pub-title-20","pub-read-20","pub-title-21","pub-read-21","pub-title-22","pub-read-22","pub-title-23","pub-read-23","pub-title-24","pub-read-24","pub-title-25","pub-read-25","pub-title-26","pub-read-26","pub-title-27","pub-read-27","pub-title-28","pub-read-28","pub-title-29","pub-read-29","pub-title-30","pub-read-30","pub-empty","pub-paging","pub-more","pub-show","pub-citation","pub-cite-label","pub-close","pub-formats","pub-copy-text","pub-warning","pub-copy","pub-download","pub-cite-msg","work-reader","reader-name","reader-counter","reader-leaf","reader-tools","news","news-title","news-list","story-atlantis","story-onenews","story-hindex","story-icbsp","news-count","news-gallery-open","press-gallery","press-position","press-original","press-stage","press-caption","achievements","record-title","top1000","top1000-title","scopus-report","contact","contact-title","mail-feedback","contact-form","contact-destination-value","contact-name","contact-organization","contact-subject","contact-message","contact-review","contact-review-message","contact-copy-draft","contact-form-note","unseal","treasure","return-top","arrival","letter","skip-flight","ascension","gratitude","thanks","invitation","collaborate","share-journey","site-address","reignite","roll-up","awakening","site-index","index-title","tips-toggle","finder","find","image-credits","credits-title","chatbot-fab","chatbot-widget","chatbot-expand","chatbot-close","chatbot-status","chatbot-messages","chatbot-input","chatbot-send"],window.performance)) {
+    if (quiet) root.classList.add('quiet-entry')
+    root.classList.add('opening')
   }
 }
 </script>
@@ -430,7 +423,7 @@ html.covered body::before,html.covered body::after{display:none!important}
 @media print{#entry-seal[open]{display:none}}
 
 </style>
-<noscript><link rel="stylesheet" href="site.0990acd0f3d8.css"></noscript>
+<noscript><link rel="stylesheet" href="site.b297983cfdb3.css"></noscript>
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
 <link rel="icon" href="bonsai-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="bonsai.svg" type="image/svg+xml" sizes="any">
@@ -712,7 +705,7 @@ function warmImperialShot(){
   // other resource on the page. Keep the muted picture and audio separate.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',warm,{once:true})
   else warm()
-  let started=false,disposed=false
+  let started=false,disposed=false,priming
   function dispose(){
     if(disposed)return
     disposed=true
@@ -789,7 +782,12 @@ function warmImperialShot(){
     if(!fits()||film.error)recover()
     else{
       seal.append(film)
-      try{film.play()?.then(playing,recover)}catch{recover()}
+      // A play request from the sound tap may still be pending. Reuse it
+      // so a second command cannot interrupt the decoder's first frame.
+      try{
+        const request=!film.paused&&priming?priming:film.play()
+        request?.then(playing,recover)
+      }catch{recover()}
     }
     return close
   }
@@ -799,10 +797,13 @@ function warmImperialShot(){
   play.prime=()=>{
     if(disposed||started||film.error||!fits())return
     warm()
-    film.play()?.then(()=>{
+    priming=film.play()
+    priming?.then(()=>{
       if(disposed||started)return
       film.pause()
-      if(film.currentTime>.005)film.currentTime=0
+      // The start clock compensates for up to 34 ms. Seeking for a
+      // fractional frame would discard the decoder's already warm queue.
+      if(film.currentTime>.034)film.currentTime=0
     },()=>{})
   }
   play.dispose=dispose
@@ -1195,10 +1196,10 @@ function run(seal,plate,hit,resumeAt,landed=false){
   const canvas=document.createElement('canvas')
   canvas.setAttribute('aria-hidden','true')
   canvas.className='yumi'
-  // A short-lived 2D surface avoids compiling a new set of GPU
-  // programs mid-draw on a cold Chromium renderer.
+  // This display surface is never read back. Let the browser accelerate
+  // the moving joints and keep the smaller source textures cached.
   const webkit=/AppleWebKit/.test(navigator.userAgent)&&!/(Chrom|Android|Edg)/.test(navigator.userAgent)
-  const ctx=canvas.getContext('2d',{willReadFrequently:true,desynchronized:webkit})
+  const ctx=canvas.getContext('2d',{desynchronized:webkit})
   if(!ctx)return hit()
   const {halo,bow,missile,nimbus,comet,forge}=scene(ctx)
   const warrior=armour(ctx)
@@ -1220,7 +1221,7 @@ function run(seal,plate,hit,resumeAt,landed=false){
     // WebKit pays a full-frame resampling cost at fractional backing
     // scales. Use device pixels when the surface fits in about 6 MiB.
     const dpr=devicePixelRatio||1
-    pixelAligned=webkit&&w*h*dpr*dpr<=1572864
+    pixelAligned=webkit&&budget===1&&w*h*dpr*dpr<=1572864
     ratio=pixelAligned?dpr:min(dpr,2,Math.sqrt((w<700?590000:1060000)/(w*h)))*budget
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
     ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
@@ -1377,7 +1378,7 @@ function run(seal,plate,hit,resumeAt,landed=false){
       if(now-last>=8){
         // Adapt once, during the lift, only for sustained frame pressure.
         // A single slow decode must not soften the rest of the shot.
-        if(!pixelAligned&&elapsed>.36&&elapsed<1.75&&sampled<14){
+        if(elapsed>.36&&elapsed<1.75&&sampled<14){
           if(now-last>22)slow++
           if(++sampled===14&&slow>=9){
             budget=w<700 ? .83 : .86
@@ -1945,7 +1946,7 @@ return {play:watchOpening,finish:finishOpening,register(player){
 })()
 
 </script>
-<link rel="stylesheet" href="site.0990acd0f3d8.css">
+<link rel="stylesheet" href="site.b297983cfdb3.css">
 <script>
 // The calligraphy, cracks and flying pieces share the real logo's 245 × 82
 // coordinates. Use the panel clock so throttling, cold starts and replays
@@ -4299,7 +4300,7 @@ function paintGoldLeaf(stage){
   <form><input id="chatbot-input" placeholder="Ask about the research…" aria-label="Your question" maxlength="800" required autocomplete="off"><button id="chatbot-send" aria-label="Send question"><svg class="edo-icon edo-crane" data-ink="crane" width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="#edo-crane"/><use class="edo-detail" href="#edo-crane-detail"/></svg></button></form>
 </aside>
 
-<script defer src="soundscape.js?v=87e28d37c1b9"></script>
+<script defer src="soundscape.js?v=6e0681fc338b"></script>
 <script defer src="legacy.js?v=69dfe87ee7e8"></script>
 <script defer src="profile.js?v=a6be2a541441"></script>
 <script defer src="library.js?v=c20412a214e2" data-prints="print-motion.js?v=bcbdabbbf9e3" data-reader="reader-edition.js?v=8f4dd1e602f6" data-reader-style="reader.css?v=2335557d94b4"></script>
@@ -4315,6 +4316,6 @@ function paintGoldLeaf(stage){
 <script defer src="finale.js?v=4a7ca1620b98"></script>
 <script defer src="share-page.js?v=51a041cd0a4e"></script>
 <script defer src="hints.js?v=c359396f23e2"></script>
-<script defer src="air.js?v=54c100b88675"></script>
-<script defer src="hanabi.js?v=e0abceb430b2"></script>
+<script defer src="air.js?v=903e2faadd36"></script>
+<script defer src="hanabi.js?v=c4681d8c2e0c"></script>
 </body></html>

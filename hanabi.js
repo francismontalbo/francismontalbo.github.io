@@ -50,20 +50,61 @@
     })
     return {x,y,radius,delay,stars,life,painted:Array.from({length:18},()=>[])}
   }
-  function show(canvas,shaft,dusk,source,power,longTrip){
+  // Start decoding on the first scroll, outside the critical entry path.
+  const horizon=new Image()
+  function warmSky(){
+    if(!horizon.src)horizon.src='art/hanabi-horizon.svg'
+  }
+  window.addEventListener('scroll',warmSky,{once:true,passive:true})
+  function paintSky(canvas){
+    warmSky()
+    const width=canvas.width+40,height=canvas.height+40
+    const sky=document.createElement('canvas')
+    sky.width=width;sky.height=height
+    const brush=sky.getContext('2d',{alpha:false})
+    if(!brush)return
+    // A small gradient enlarged once avoids re-rasterizing a fullscreen
+    // CSS gradient and a detailed SVG at phone display density every frame.
+    const wash=document.createElement('canvas')
+    wash.width=wash.height=192
+    const ink=wash.getContext('2d')
+    if(!ink)return
+    const skyTone=ink.createLinearGradient(0,0,0,192)
+    skyTone.addColorStop(0,'#233356')
+    skyTone.addColorStop(.41,'#493c62')
+    skyTone.addColorStop(.70,'#955263')
+    skyTone.addColorStop(.88,'#f3ac69')
+    skyTone.addColorStop(1,'#7b495f')
+    ink.fillStyle=skyTone
+    ink.fillRect(0,0,192,192)
+    const sunset=ink.createRadialGradient(90,163,0,90,163,87)
+    sunset.addColorStop(0,'#ffb969')
+    sunset.addColorStop(.38,'#d67957')
+    sunset.addColorStop(1,'rgba(214,121,87,0)')
+    ink.fillStyle=sunset
+    ink.fillRect(0,0,192,192)
+    brush.drawImage(wash,0,0,width,height)
+    function mount(){
+      if(!horizon.naturalWidth)return
+      const span=Math.max(width,1.22*height),rise=span*550/1800
+      brush.drawImage(horizon,(width-span)/2,height-rise,span,rise)
+    }
+    if(horizon.complete)mount()
+    else horizon.addEventListener('load',mount,{once:true})
+    return sky
+  }
+  function show(canvas,shaft,source,power,longTrip){
     const ctx=canvas.getContext('2d')
     if(!ctx)return
     const w=root.clientWidth,h=innerHeight
-    const retina=Math.min(devicePixelRatio||1,1.75,Math.sqrt(1400000/(w*h)))
-    let ratio=retina
-    function size(scale){
-      ratio=scale
-      canvas.width=Math.round(w*ratio)
-      canvas.height=Math.round(h*ratio)
-      ctx.scale(ratio,ratio)
-      ctx.lineCap='round'
-    }
-    size(retina)
+    // Allocate once. Resetting the backing store in flight exposes a
+    // blank frame on some WebViews. Scale only the particles, never the sky.
+    const density=devicePixelRatio||1
+    const ratio=Math.min(density,1.5,Math.sqrt(850000/(w*h)))
+    canvas.width=Math.round(w*ratio)
+    canvas.height=Math.round(h*ratio)
+    ctx.scale(canvas.width/w,canvas.height/h)
+    ctx.lineCap='round'
     const flare=glow()
     // Keep the full bloom for the two large flares. Tiny points use a
     // prefiltered sprite, avoiding hundreds of 96px resamples per frame.
@@ -123,119 +164,25 @@
     const X=t=>x0+t*(dx-bend*(1-t))
     const Y=t=>y0+t*(dy-rise*(1-t))
     const drift=Array.from({length:96},()=>[Math.random(),Math.random()-.5,Math.random()])
-    // Slow compositors can spend more than a frame repainting the
-    // page through a 90% dark wash. At full night, cache the visible
-    // silhouette using the real, currently selected plate and signature.
-    let plate=null,nightImage=null,lastAlpha=-1
-    const night=.52+.39*power
-    function enterNight(){
-      // Only drop supersampling if the actual approach has missed frames.
-      // Use a full CSS pixel per sample, preserving every spark and feather.
-      if(ratio>1)size(1)
-      if(plate)return
-      const surface=document.createElement('canvas')
-      surface.width=canvas.width
-      surface.height=canvas.height
-      const ink=surface.getContext('2d')
-      if(!ink)return false
-      const gradient=document.createElement('canvas')
-      gradient.width=gradient.height=128
-      const fill=gradient.getContext('2d')
-      if(!fill)return
-      const haze=fill.createRadialGradient(64,46,0,64,46,105)
-      haze.addColorStop(0,'#241317')
-      haze.addColorStop(.58,'#0b101d')
-      haze.addColorStop(1,'#080a11')
-      fill.fillStyle=haze
-      fill.fillRect(0,0,128,128)
-      ink.drawImage(gradient,0,0,surface.width,surface.height)
-      nightImage=surface
-      plate=document.createElement('canvas')
-      plate.width=canvas.width
-      plate.height=canvas.height
-      return true
-    }
-    function capture(){
-      const ink=plate.getContext('2d')
-      if(!ink)return false
-      ink.setTransform(ratio,0,0,ratio,0,0)
-      ink.fillStyle='#f7f6f0'
-      ink.fillRect(0,0,w,h)
-      const top=scrollY
-      const draw=selector=>{
-        const img=document.querySelector(selector)
-        if(!img?.complete||!img.naturalWidth)return
-        const box=img.getBoundingClientRect()
-        if(!box.width||!box.height)return
-        const x=box.left,y=box.top+top
-        if(selector==='.ink-name'){
-          ink.drawImage(img,x,y,box.width,box.height)
-          return
-        }
-        // Keep the carousel's crop. Dissolve the lower edge of the image
-        // into the night wash rather than leaving a hard horizontal seam.
-        const portrait=!!img.closest('picture')
-        const scale=portrait?Math.min(box.width/img.naturalWidth,box.height/img.naturalHeight)
-                            :Math.max(box.width/img.naturalWidth,box.height/img.naturalHeight)
-        const width=img.naturalWidth*scale,height=img.naturalHeight*scale
-        ink.save()
-        ink.beginPath()
-        ink.rect(x,y,box.width,box.height)
-        ink.clip()
-        ink.drawImage(img,x+(box.width-width)*(portrait ? .5 : .6),y+(box.height-height)*(portrait?1:.5),width,height)
-        const fade=ink.createLinearGradient(0,y+box.height*.67,0,y+box.height)
-        fade.addColorStop(0,'rgba(247,246,240,0)')
-        fade.addColorStop(1,'#f7f6f0')
-        ink.fillStyle=fade
-        ink.fillRect(x,y,box.width,box.height)
-        ink.restore()
+    // The background, shafts and stars share a single canvas. There is
+    // no swap to a separately composited view or hidden document.
+    const sky=paintSky(canvas)
+    const twilight=longTrip?1:.50+.37*power
+    function background(alpha,kick=0,time=0){
+      if(alpha<1||!sky)ctx.clearRect(0,0,w,h)
+      if(sky&&alpha>0){
+        ctx.globalCompositeOperation='source-over'
+        ctx.globalAlpha=alpha
+        // Keep the source and destination pixel grids aligned as the
+        // blast shakes the landscape. The extra border covers every edge.
+        const x=20+Math.round(kick*Math.sin(time*56)*ratio)
+        const y=20+Math.round(kick*Math.sin(time*70)*ratio)
+        ctx.drawImage(sky,x,y,canvas.width,canvas.height,0,0,w,h)
       }
-      draw('.ink-name')
-      const sun=document.querySelector('.plate:not([hidden]) .sun')
-      if(sun){
-        const box=sun.getBoundingClientRect()
-        ink.fillStyle='#de311b'
-        ink.beginPath()
-        ink.arc(box.left+box.width/2,box.top+top+box.height/2,box.width/2,0,turn)
-        ink.fill()
-      }
-      draw('.plate:not([hidden]) img')
-      return true
-    }
-    let captured=false,merged=false
-    function background(alpha,seconds=-1){
-      ctx.globalCompositeOperation='source-over'
-      ctx.globalAlpha=1
-      if(nightImage){
-        const q=seconds<0?0:clamp(1-seconds/(.255+power*.305))
-        const kick=(1.7+power*power*9)*q*q
-        // Cache the darkest part as one opaque bitmap once the ink has
-        // settled. A 1:1 blit is much cheaper than two live alpha passes.
-        if(alpha<1&&!captured)captured=capture()
-        if(captured&&!merged&&seconds>.45&&kick<.45&&Math.abs(alpha-night)<.001){
-          const ink=nightImage.getContext('2d')
-          ink.globalAlpha=1-night
-          ink.drawImage(plate,0,0)
-          merged=true
-        }
-        ctx.drawImage(nightImage,0,0)
-        if(captured&&!merged){
-          ctx.globalAlpha=1-alpha
-          ctx.drawImage(plate,Math.round(kick*Math.sin(seconds*56)),Math.round(kick*Math.sin(seconds*70)))
-        }
-        alpha=0
-      }else{
-        ctx.clearRect(0,0,w,h)
-      }
-      if(alpha!==lastAlpha){dusk.style.opacity=alpha;lastAlpha=alpha}
       ctx.globalCompositeOperation='lighter'
     }
-    function leaveNight(){
-      plate=nightImage=null
-    }
     function ascend(t){
-      const veil=smooth(t/.32)*(1-(1-night)*smooth((t-.67)/.33))
-      background(longTrip?(nightImage&&t<.32?1:veil):night*smooth(t*1.8))
+      background(longTrip?smooth(t/.38):twilight*smooth(t*1.8))
       // Falling sparks in the opposite direction carry the sense of speed
       // through the short interval when the night sky covers the page.
       if(longTrip){
@@ -344,12 +291,13 @@
       }
     }
     function burst(seconds){
-      const fadeFrom=longTrip&&power>.72?landing:life*.24
-      background(night*(1-smooth((seconds-fadeFrom)/(life-fadeFrom))),seconds)
+      const fadeFrom=longTrip?landing*.62:life*.24
+      const kick=longTrip?(1.7+power*power*9)*clamp(1-seconds/(.255+power*.305))**2:0
+      background(twilight*(1-smooth((seconds-fadeFrom)/(life-fadeFrom))),kick,seconds)
       for(const group of shells)bloom(group,seconds)
       crackers(seconds)
     }
-    return {ascend,burst,life,landing,ctx,w,h,enterNight,leaveNight,pan:x0/w*2-1}
+    return {ascend,burst,life,landing,ctx,w,h,sky,pan:x0/w*2-1}
   }
   function shake(power){
     // Leave fixed tools, focus, and the scroll position untouched.
@@ -381,10 +329,10 @@
     const layer=document.createElement('div')
     layer.className='hanabi'
     layer.setAttribute('aria-hidden','true')
-    layer.innerHTML='<div class="dusk"></div><canvas></canvas><svg class="shaft" viewBox="0 0 42 84"><use href="#ya-fortune" width="42" height="84"/></svg>'
+    layer.innerHTML='<canvas></canvas><svg class="shaft" viewBox="0 0 42 84"><use href="#ya-fortune" width="42" height="84"/></svg>'
     const shaft=layer.lastElementChild
     const view=innerHeight,longTrip=start>3*view
-    const scene=show(layer.querySelector('canvas'),shaft,layer.firstElementChild,origin,power,longTrip)
+    const scene=show(layer.querySelector('canvas'),shaft,origin,power,longTrip)
     if(!scene){
       arrive()
       root.classList.remove('ya-flight')
@@ -393,37 +341,42 @@
     document.body.appendChild(layer)
     const signal=(phase,pan=0)=>document.dispatchEvent(new CustomEvent('fjpm-hanabi',{detail:{phase,power,pan}}))
     const flight=760+940*power
-    let raf,impact=0,moves=[],lastY=start,night=false
+    let raf,impact=0,moves=[],lastY=start,night=false,painted=false
     // Guard only the journey itself. Let visitors adjust sound throughout,
     // and always respect actual navigation, visibility and motion changes.
     const controls=['wheel','touchmove','click','keydown']
     const lifecycle=['popstate','hashchange','pagehide','visibilitychange','fjpm-motion']
     function guard(e){
       if(e.target.closest?.('#audio-toggle,#sound-panel'))return
-      if(impact&&!root.classList.contains('ya-dark'))return
+      if(impact)return
       if(e.type==='keydown'&&![' ','Enter','PageDown','PageUp','Home','End','ArrowDown','ArrowUp'].includes(e.key))return
       if(e.ctrlKey||e.metaKey||e.touches?.length>1)return
       if(e.cancelable)e.preventDefault()
       e.stopImmediatePropagation()
     }
     function stop(){finish(true)}
+    function lost(){
+      stop()
+      if(!impact)arrive()
+    }
     function finish(cancelled){
       if(active!==stop)return
       active=null
       cancelAnimationFrame(raf)
+      scene.ctx.canvas.removeEventListener('contextlost',lost)
       for(const type of controls)window.removeEventListener(type,guard,true)
       for(const type of lifecycle)window.removeEventListener(type,stop,true)
       if(cancelled)signal('cancel')
       for(const move of moves)move.cancel()
       escort?.release()
       layer.remove()
-      root.classList.remove('ya-flight','ya-night','ya-dark')
+      root.classList.remove('ya-flight','ya-night')
     }
     active=stop
+    scene.ctx.canvas.addEventListener('contextlost',lost)
     for(const type of controls)window.addEventListener(type,guard,{capture:true,passive:false})
     for(const type of lifecycle)window.addEventListener(type,stop,{capture:true,passive:true})
     const startTime=performance.now()
-    let previous=startTime,slow=0
     const escort=window.fjpmFlight?.accompany?.(layer,scene.ctx,scene.w,scene.h,startTime,scene.landing*1000)
     signal('launch',Math.max(-1,Math.min(1,scene.pan)))
     function frame(now){
@@ -441,42 +394,31 @@
       if(document.hidden||root.matches('.opening,.still')||document.querySelector('dialog[open]'))return stop()
       if(!impact){
         const t=clamp((now-startTime)/flight)
-        const gap=now-previous
-        if(gap>23)slow++
-        previous=now
-        // On a busy compositor a single missed frame can cross the whole
-        // blackout. Keep the cached path available right up to the impact.
-        if(!night&&longTrip&&power>.72&&(t>=.32||(gap>100&&t>.23))){
+        if(!night&&painted){
           night=true
-          if((slow>=2||gap>70)&&scene.enterNight())root.classList.add('ya-dark')
           root.classList.add('ya-night')
         }
         if(t<1){
-          // Traverse expensive intermediate sections while the sky covers
-          // the page. Only change scroll position when a real pixel moves.
-          let y=start*(1-smooth(t*1.05))
-          if(longTrip){
-            const lift=smooth(t/.34),settle=smooth((t-.59)/.36)
-            y=t<.48?start-view*.46*lift:view*.46*(1-settle)
-          }
-          y=Math.round(y)
+          // Make one long-distance jump while the sunset is fully visible.
+          // Do not repaint thousands of pixels of the archive behind it.
+          const y=longTrip?(t<.48||(!painted&&scene.sky)?start:0):Math.round(start*(1-smooth(t*1.05)))
           if(y!==lastY){window.scrollTo(0,y);lastY=y}
           scene.ascend(t)
+          painted=longTrip&&!!scene.sky&&t>=.38
         }else{
           impact=now
           arrive()
           shaft.remove()
           scene.burst(0)
           signal('burst')
-          if(!root.classList.contains('ya-dark'))moves=shake(power)
+          if(!longTrip)moves=shake(power)
         }
       }else{
         const seconds=(now-impact)/1000
         if(seconds>=scene.life)return finish(false)
-        if(night&&seconds>=scene.landing){
+        if(night&&seconds>=scene.landing*.53){
           night=false
-          scene.leaveNight()
-          root.classList.remove('ya-night','ya-dark')
+          root.classList.remove('ya-night')
         }
         scene.burst(seconds)
       }
