@@ -86,7 +86,7 @@
     if(voyage||loading)return
     loading=import(voyageFile).then(async({mount})=>{
       voyage=await mount(dialog,sheet,ports.PH)
-      if(dialog.open)voyage.show(regions,selected,z)
+      if(dialog.open)voyage.show(regions,selected,{z,x,y})
     }).catch(error=>{loading=null;console.warn('Atlas motion unavailable',error)})
   }
   const pins=get('.at-pins'),place=get('.at-place'),rows=get('.at-countries')
@@ -97,14 +97,19 @@
     return node
   }
   let regions=[],z=1,x=0,y=0,drag
-  function camera(zoom,dx,dy,animate=true){
+  function camera(zoom,dx,dy,animate=true,report=false){
     z=clamp(zoom,1,5)
     const limit=(z-1)/2
     x=clamp(dx,-limit,limit);y=clamp(dy,-limit,limit)
+    if(!animate&&sheet.classList.contains('at-ready')){
+      voyage.focus(selected,{z,x,y},false)
+      return
+    }
     chart.classList.toggle('at-ease',animate)
     area.classList.toggle('at-panned',z>1)
-    voyage?.focus(selected,z)
-    sheet.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'
+    // Keep the static map available when animation or canvas is unavailable.
+    if(!report)voyage?.focus(selected,{z,x,y},animate)
+    earth.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'
     place.hidden=true
     for(const r of regions){
       const u=.5+(r.u-.5)*z+x,v=.5+(r.v-.5)*z+y
@@ -113,7 +118,7 @@
       r.pin.classList.toggle('at-current',on)
       r.row.setAttribute('aria-pressed',String(on))
       if(!on||u<0||v<0||u>1||v>1)continue
-      place.textContent=r.name+' · '+fmt(r.n)
+      place.textContent=r.label
       place.style.left=clamp(u*100,23,77)+'%'
       place.style.top=v*100+'%'
       place.classList.toggle('at-under',v<.29)
@@ -128,9 +133,9 @@
     camera(zoom,(.5-r.u)*zoom,(.5-r.v)*zoom)
     text('[data-legend]',r.name+' · '+fmt(r.n)+(r.n===1?' visit':' visits')+' · '+r.percent)
   }
-  function reset(){
+  function reset(report=false){
     selected=regions[0]?.code||''
-    camera(1,0,0)
+    camera(1,0,0,true,report)
     text('[data-legend]',regions.length?'Select a marker or country to zoom in':'No country data for this period')
   }
   function zoomBy(k){
@@ -152,7 +157,8 @@
   }
   chart.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return
-    drag={id:e.pointerId,px:e.clientX,py:e.clientY,x,y,bounds:chart.getBoundingClientRect()}
+    const view=voyage?.current()||{x,y,z}
+    drag={id:e.pointerId,px:e.clientX,py:e.clientY,x:view.x,y:view.y,bounds:chart.getBoundingClientRect()}
     chart.setPointerCapture(e.pointerId)
   }
   chart.onpointermove=e=>{
@@ -166,10 +172,11 @@
     const {bounds,moved}=drag
     drag=null
     if(moved)return
+    const view=voyage?.current()||{x,y,z}
     let nearest,distance=23
     for(const r of regions){
-      const dx=bounds.left+(.5+(r.u-.5)*z+x)*bounds.width-e.clientX
-      const dy=bounds.top+(.5+(r.v-.5)*z+y)*bounds.height-e.clientY
+      const dx=bounds.left+(.5+(r.u-.5)*view.z+view.x)*bounds.width-e.clientX
+      const dy=bounds.top+(.5+(r.v-.5)*view.z+view.y)*bounds.height-e.clientY
       const d=Math.hypot(dx,dy)
       if(d<distance){nearest=r;distance=d}
     }
@@ -205,9 +212,10 @@
       const percent=share<.001?'<0.1%':Number((share*100).toFixed(1))+'%'
       const [u,v]=ports[code]
       const row=make('button'),pin=make('i')
-      const r={code,n,name,row,pin,percent,u:u/960,v:v/516}
+      const diameter=8+Math.sqrt(share)*7
+      const r={code,n,name,row,pin,percent,u:u/960,v:v/516,diameter,label:name+' · '+fmt(n)}
       mapped+=n
-      pin.style.setProperty('--diameter',(8+Math.sqrt(share)*7)+'px')
+      pin.style.setProperty('--diameter',diameter+'px')
       row.append(make('b',code),make('span',name),make('small',percent),make('strong',fmt(n)))
       row.style.setProperty('--share',share*100+'%')
       row.onclick=()=>{if(selected===code&&z>1)reset();else select(r,2.5)}
@@ -215,8 +223,8 @@
     }
     if(mapped<hits)rows.append(make('p',fmt(hits-mapped)+' without a listed country'))
     if(!hits)rows.append(make('p','No visits reported in this period.'))
-    reset()
-    voyage?.show(regions,selected,z)
+    reset(true)
+    voyage?.show(regions,selected,{z,x,y})
     const bars=get('.at-bars')
     bars.replaceChildren()
     const peak=Math.max(1,...days.map(d=>d.hits))

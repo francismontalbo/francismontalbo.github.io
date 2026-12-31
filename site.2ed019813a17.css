@@ -4519,9 +4519,9 @@ html:not(.still) .atlas-open .at-needle{transition:transform .89s cubic-bezier(.
 .at-source details[open]{flex-basis:100%}
 .at-source p{font:400 13px/1.55 Inter,sans-serif;color:var(--muted);max-width:90ch;margin-top:9px}
 .at-source a{color:var(--gold);text-decoration:underline}
-html:not(.still) .at-ease .at-sheet{transition:transform .59s var(--ease)}
-html:not(.still) .at-ease :is(.at-pins i,.at-place){transition:top .59s var(--ease),left .59s var(--ease)}
-html:not(.still) .at-pins .at-current:after{animation:at-ripple 2.8s ease-out infinite}
+html:not(.still) .at-ease .at-earth{transition:transform .59s var(--ease)}
+html:not(.still) .at-ease .at-sheet:not(.at-ready)+.at-pins i,html:not(.still) .at-ease .at-sheet:not(.at-ready)~.at-place{transition:top .59s var(--ease),left .59s var(--ease)}
+html:not(.still) .at-sheet:not(.at-ready)+.at-pins .at-current:after{animation:at-ripple 2.8s ease-out infinite}
 html:not(.still) #visitor-atlas[open]{animation:at-rise .39s var(--ease)}
 @keyframes at-ripple{0%{transform:scale(.77);opacity:1}79%,100%{transform:scale(2.2);opacity:0}}
 @keyframes at-rise{from{opacity:0;transform:translateY(14px) scale(.978)}}
@@ -4586,12 +4586,12 @@ html.atlas-view .at-cover{background:#112624}
 .at-sheet canvas{display:none;width:100%;height:100%}
 .at-sheet.at-ready canvas{display:block}
 .at-sheet.at-ready .at-earth{display:none}
-/* The engraved rings and highlights are rendered in the plate itself. */
-.at-sheet.at-ready+.at-pins i,.at-sheet.at-ready~.at-place{box-shadow:none}
-.at-sheet.at-ready+.at-pins i{outline:1px solid #532408}
-.at-sheet.at-ready+.at-pins i.at-current{outline:2px solid #6a341a}
-.at-sheet.at-ready+.at-pins i.at-current:after{border-color:#ffe8a8}
-.at-sheet.at-ready~.at-place{background:#0a201e}
+/* The animated canvas draws the enamel and label along with the coast.
+   Preserve the original elements for the static map fallback. */
+.at-sheet.at-ready+.at-pins,.at-sheet.at-ready~.at-place{visibility:hidden}
+html.atlas-view body>:not(#visitor-atlas),
+html.atlas-view body>:not(#visitor-atlas) *,
+html.atlas-view .keepsake:after{animation-play-state:paused!important}
 
 /* air.css */
 body:has(>.air){isolation:isolate}

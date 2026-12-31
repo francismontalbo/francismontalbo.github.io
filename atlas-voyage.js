@@ -208,29 +208,96 @@ function waterPattern(width,height,tile){
   layer.fillRect(0,0,width+span,height)
   return {image:layer.canvas,span}
 }
+// Stamp the enamel and gold only once. The moving layer can then place
+// every marker at a constant screen diameter, even halfway through a zoom.
+function enamel(rim){
+  const p=bitmap(72,72)
+  const lacquer=p.createRadialGradient(29,26,0,29,26,47)
+  for(const [stop,color] of [[.05,'#fff4be'],[.18,'#ff8545'],[.58,'#ba2012'],[1,'#5b1208']])lacquer.addColorStop(stop,color)
+  for(const [radius,fill] of [[36,'#532408'],[36-rim,'#fff1b3'],[28-rim,lacquer]]){
+    p.fillStyle=fill;p.beginPath();p.arc(36,36,radius,0,TAU);p.fill()
+  }
+  return p.canvas
+}
+
+function inscription(label,width,scale,small){
+  const ctx=bitmap(1,1)
+  const font=small?'550 11px Inter, sans-serif':'550 12px Inter, sans-serif'
+  ctx.font=font
+  const pad=small?8:12,leading=small?14:16
+  const lines=[]
+  for(const word of label.split(' ')){
+    const last=lines.length-1
+    if(!lines.length||ctx.measureText(lines[last]+' '+word).width>width*.45-2*pad)lines.push(word)
+    else lines[last]+=' '+word
+  }
+  const w=min(width*.45,Math.ceil(max(...lines.map(line=>ctx.measureText(line).width)))+2*pad)
+  const h=lines.length*leading+(small?10:16)
+  ctx.canvas.width=Math.ceil(w*scale);ctx.canvas.height=Math.ceil(h*scale)
+  ctx.scale(scale,scale)
+  ctx.fillStyle='#e6c687';ctx.fillRect(0,0,w,h)
+  ctx.fillStyle='#0a201e';ctx.fillRect(1,1,w-2,h-2)
+  ctx.fillStyle='#fff7dd';ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle'
+  lines.forEach((line,i)=>ctx.fillText(line,w/2,h/2+(i-(lines.length-1)/2)*leading+.5,w-pad))
+  return ctx.canvas
+}
+
+// Both the moving print and its lacquer pins use the same camera. No DOM
+// layout or CSS transforms are needed in the middle of a pan or a zoom.
+export function viewAt(start,end,progress){
+  const u=1-(1-clamp(progress))**4
+  const mix=(a,b)=>a+u*(b-a)
+  return {z:mix(start.z,end.z),x:mix(start.x,end.x),y:mix(start.y,end.y)}
+}
+
 function chartModel(canvas,land,tile,home){
   const c=canvas.getContext('2d',{alpha:false})
   if(!c)return
   const vessel=ship(c),spark=glint()
   const [hx,hy]=home
+  const ruby=enamel(6),chosen=enamel(10)
   let sea,ink,px,arcs=[],hasHome,hasVisits
+  let dots,title,density,coast
+  let widthPx,heightPx,crop,lastView
+  let settled=false
+  // Bounds in plate units, including generous overhangs for wake and glint.
+  let left,right,top,bottom
+  function outside(x,y,rx,ry){
+    return x+rx<left||x-rx>right||y+ry<top||y-ry>bottom
+  }
   const ripples=[[61,187],[308,303],[96,308],[520,80],[634,379],[842,241],[368,144],[726,277],[219,427],[91,76],[542,399],[827,427],[449,322],[929,209],[328,389],[147,255]]
   function engrave(width,regions,active,zoom=1){
     // Use the displayed pixel density and a bounded cache for high-DPI
     // phones. Never expand a backing store to five times viewport size.
     const native=width*min(devicePixelRatio||1,2.25)
-    const detail=zoom>1?min(native*2,1120):0
-    const w=clamp(Math.round(max(native,detail)),570,1540),h=Math.round(w*H/W)
+    const w=clamp(Math.round(native),570,1540),h=Math.round(w*H/W)
+    // Keep a high-detail atlas in memory. The output always stays the size
+    // of the window, regardless of how far the reader zooms in.
+    const resolution=max(w,min(w*2,1120)),rows=Math.round(resolution*H/W)
     if(!ink||w!==canvas.width){
-      canvas.width=w;canvas.height=h
-      sea=waterPattern(w,h,tile)
-      ink=bitmap(w,h)
+      canvas.width=widthPx=w;canvas.height=heightPx=h
+      coast=bitmap(resolution,rows)
+      coast.drawImage(land,0,0,resolution,rows)
+      sea=waterPattern(resolution,rows,tile)
+      ink=bitmap(resolution,rows)
+      crop=bitmap(w,h)
     }
+    // A settled view can blit the coastline at its exact output size.
+    // Invalidate on period, focus, zoom or density changes.
+    lastView=null
+    density=w/width
+    const small=window.innerWidth<=680
+    dots=regions.map(r=>{
+      const selected=r.code===active
+      const diameter=small?10:r.diameter
+      if(selected)title=inscription(r.label,width,density,small)
+      return {u:r.u,v:r.v,selected,size:Math.round((diameter+(selected?4:2))*density)}
+    }).sort((a,b)=>Number(a.selected)-Number(b.selected))
     px=clamp(W/width,.85,2)/Math.sqrt(zoom)
     ink.setTransform(1,0,0,1,0,0)
-    ink.clearRect(0,0,w,h)
-    ink.drawImage(land,0,0,w,h)
-    ink.scale(w/W,h/H)
+    ink.clearRect(0,0,resolution,rows)
+    ink.drawImage(coast.canvas,0,0)
+    ink.scale(resolution/W,rows/H)
     hasHome=regions.some(r=>r.code==='PH')
     hasVisits=regions.length>0
     arcs=routesFor(home,regions).sort((a,b)=>Number(b.code===active)-Number(a.code===active))
@@ -270,11 +337,12 @@ function chartModel(canvas,land,tile,home){
     const offset=t*.105%1
     c.drawImage(sea.image,(offset-1)*sea.span,0)
     c.save()
-    c.scale(canvas.width/W,canvas.height/H)
+    c.scale(ink.canvas.width/W,ink.canvas.height/H)
     c.strokeStyle='#f7dda6';c.lineWidth=1.19*px;c.lineCap='round'
     for(let i=0;i<ripples.length;i++){
       const pair=ripples[i],u=(t/(4.9+i%5*.37)+i*.61803)%1
       const x=pair[0]+u*47-19,y=pair[1]+3.5*sin(u*TAU+i),length=sin(u*Math.PI)*24
+      if(outside(x,y,length+4,10))continue
       c.globalAlpha=.58*sin(u*Math.PI)**2
       c.beginPath()
       c.moveTo(x-length,y);c.quadraticCurveTo(x-1,y-4,x+length*.42,y+.4)
@@ -282,7 +350,12 @@ function chartModel(canvas,land,tile,home){
       c.stroke()
     }
     c.restore()
-    c.drawImage(ink.canvas,0,0)
+    // Copy the same source crop once after movement stops. Skip this
+    // entirely while panning. The live water remains visible through it.
+    if(settled){
+      c.setTransform(1,0,0,1,0,0)
+      c.drawImage(crop.canvas,0,0)
+    }else c.drawImage(ink.canvas,0,0)
   }
   function beacon(t){
     if(!hasVisits)return
@@ -301,6 +374,7 @@ function chartModel(canvas,land,tile,home){
       const r=arcs[i+lanes*(Math.floor(time)%count)]
       const u=time%1
       const [x,y]=r.point(u)
+      if(outside(x,y,154,154))continue
       const distance=min(.25,58/max(1,r.length))
       const fade=clamp(8*min(u,1-u))
       let start=[x,y]
@@ -316,12 +390,49 @@ function chartModel(canvas,land,tile,home){
       c.globalAlpha=1
     }
   }
-  function draw(time){
+  function markers(t,z,tx,ty){
     c.setTransform(1,0,0,1,0,0)
+    for(const dot of dots){
+      const x=(tx+z*dot.u)*widthPx,y=(ty+z*dot.v)*heightPx
+      const size=dot.size
+      if(x<-size||y<-size||x>widthPx+size||y>heightPx+size)continue
+      c.drawImage(dot.selected?chosen:ruby,Math.round(x-size/2),Math.round(y-size/2),size,size)
+      if(!dot.selected)continue
+      const age=clamp(t%2.8/2.21),phase=1-(1-age)**2
+      c.globalAlpha=1-phase
+      c.lineWidth=density;c.strokeStyle='#ffe8a8'
+      c.beginPath();c.arc(x,y,(size/2+5*density)*(.77+1.43*phase),0,TAU);c.stroke()
+      c.globalAlpha=1
+      if(x>=0&&x<=widthPx&&y>=0&&y<=heightPx){
+        const left=clamp(x,.23*widthPx,.77*widthPx)-title.width/2
+        const top=y<heightPx*.29?y+24*density:y-24*density-title.height
+        c.drawImage(title,Math.round(left),Math.round(top))
+      }
+    }
+  }
+  function draw(time,view){
+    const {z,x,y}=view
+    const tx=(1-z)*.5+x,ty=(1-z)*.5+y
+    left=-tx*W/z;right=left+W/z
+    top=-ty*H/z;bottom=top+H/z
+    const a=widthPx*z,b=heightPx*z
+    const sx=a/ink.canvas.width,sy=b/ink.canvas.height
+    if(lastView!==view){
+      lastView=view
+      settled=false
+    }else if(!settled){
+      crop.setTransform(1,0,0,1,0,0)
+      crop.clearRect(0,0,widthPx,heightPx)
+      crop.setTransform(sx,0,0,sy,widthPx*tx,heightPx*ty)
+      crop.drawImage(ink.canvas,0,0)
+      settled=true
+    }
+    c.setTransform(sx,0,0,sy,widthPx*tx,heightPx*ty)
     waves(time)
-    c.scale(canvas.width/W,canvas.height/H)
-    vessel(time)
+    c.setTransform(a/W,0,0,b/H,widthPx*tx,heightPx*ty)
+    if(!outside(493,426,182,107))vessel(time)
     beacon(time)
+    markers(time,z,tx,ty)
   }
   return {engrave,draw}
 }
@@ -330,7 +441,12 @@ export async function mount(dialog,sheet,home){
   const tile=new Image()
   tile.src=canvas.dataset.tide
   await Promise.all([tile.decode(),land.decode()])
-  let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0,zoom=1
+  let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0
+  let view,target,transition
+  function finish(){
+    transition=null
+    view=target
+  }
   function tick(now){
     id=requestAnimationFrame(tick)
     // Limit redundant renders on high refresh monitors. Account for time
@@ -338,14 +454,19 @@ export async function mount(dialog,sheet,home){
     if(now-last<10)return
     elapsed+=min(.08,(now-last)/1000)
     last=now
-    model.draw(elapsed)
+    if(transition){
+      const progress=(now-transition.start)/590
+      if(progress>=1)finish()
+      else view=viewAt(transition.from,target,progress)
+    }
+    model.draw(elapsed,view)
   }
   function redraw(){
     if(!groups||!dialog.open)return
     width=chart.clientWidth
     if(!width)return
-    model.engrave(width,groups,active,zoom)
-    model.draw(elapsed)
+    model.engrave(width,groups,active,target.z)
+    model.draw(elapsed,view)
     sheet.classList.add('at-ready')
   }
   function sync(){
@@ -354,6 +475,7 @@ export async function mount(dialog,sheet,home){
     playing=run
     cancelAnimationFrame(id)
     if(run){last=performance.now();id=requestAnimationFrame(tick)}
+    else if(transition&&model&&dialog.open){finish();model.draw(elapsed,view)}
   }
   // Firefox can report a zero intersection for a visible modal opened
   // far down a page. Only the dialog scrolls, so check its own clip on
@@ -369,7 +491,7 @@ export async function mount(dialog,sheet,home){
     visibility()
   }
   const resize=window.ResizeObserver?new ResizeObserver(measure):null
-  function show(regions,code,scale){
+  function show(regions,code,camera){
     if(!groups){
       model=chartModel(canvas,land,tile,home)
       if(!model)return
@@ -379,7 +501,8 @@ export async function mount(dialog,sheet,home){
       dialog.addEventListener('scroll',visibility,{passive:true})
       resize?.observe(chart);resize?.observe(dialog)
     }
-    groups=regions;active=code;zoom=scale
+    groups=regions;active=code;target=camera
+    finish()
     redraw()
     visibility()
   }
@@ -390,14 +513,18 @@ export async function mount(dialog,sheet,home){
     dialog.removeEventListener('scroll',visibility)
     resize?.disconnect()
     cancelAnimationFrame(id)
-    playing=false;seen=true;groups=model=null;width=0;zoom=1
+    playing=false;seen=true;groups=model=null;width=0;transition=null
     sheet.classList.remove('at-ready')
     canvas.width=canvas.height=1
   }
-  function focus(code,scale){
-    if(active===code&&zoom===scale)return
-    active=code;zoom=scale
-    redraw()
+  function focus(code,camera,animate){
+    if(!model||!width)return
+    const reink=active!==code||target.z!==camera.z
+    active=code;target=camera
+    if(playing&&animate)transition={start:performance.now(),from:view}
+    else finish()
+    if(reink)model.engrave(width,groups,active,target.z)
+    if(!playing)model.draw(elapsed,view)
   }
-  return {show,stop,focus}
+  return {show,stop,focus,current:()=>model&&view}
 }

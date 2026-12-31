@@ -110,6 +110,9 @@ window.fjpmGold=function(canvas,x,y,intensity=1){
       ctx.fillRect(x-size/2,y-size/2,size,size)
     }
   }
+  // A visitor can open the atlas while the footer is still celebrating.
+  // Resume that burst on return without painting behind the map.
+  const atlas=canvas.id==='arrival'&&document.getElementById('visitor-atlas')
   let frame=0,last=0,elapsed=0
   function cancel(){
     if(active.get(canvas)!==cancel)return
@@ -117,10 +120,16 @@ window.fjpmGold=function(canvas,x,y,intensity=1){
     cancelAnimationFrame(frame)
     document.removeEventListener('visibilitychange',visibility)
     window.removeEventListener('pagehide',cancel)
+    if(atlas)atlas.removeEventListener('close',visibility)
     canvas.width=canvas.height=1
   }
   function draw(now){
     if(quiet()||!canvas.isConnected)return cancel()
+    if(atlas&&atlas.open){
+      last=0
+      atlas.addEventListener('close',visibility,{once:true})
+      return
+    }
     frame=requestAnimationFrame(draw)
     if(last&&now-last<14)return
     if(last)elapsed+=(now-last)/1000
