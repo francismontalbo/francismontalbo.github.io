@@ -39,7 +39,10 @@ const buffers={},loads={},levels={},sources=new Set(),last={}
 const files={pines:'art/sound/pines.mp3',water:'art/sound/water.mp3',gestures:'art/sound/gestures.mp3'}
 if(replay)files.unseal='art/sound/unseal.mp3'
 // Optional effects never block the opening or the main ambient tracks.
-const optional={kiai:'art/sound/kiai.mp3',garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'}
+const optional={
+  kiai:'art/sound/kiai.mp3',gate:'art/sound/gate-strike.mp3',bow:'art/sound/bow.mp3',impact:'art/sound/impact.mp3',
+  garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'
+}
 const soundURL=name=>new URL(optional[name]||files[name],base)
 const rand=(min,max)=>min+Math.random()*(max-min)
 const visible=()=>!document.hidden&&!away
@@ -63,7 +66,7 @@ for(const name of ['ambience','effects']){
     if(ready){
       mix()
       if(!levels[name])stopVoices(name)
-      else if(name==='effects'){warmGarden();warmScroll()}
+      else if(name==='effects'){native?.warmHits();warmGarden();warmScroll()}
       if(name==='ambience'&&!birdTimer)birds(2500)
     }
   }
@@ -101,7 +104,31 @@ function pressure(data,hz){
   strike(0,93,48,10,.78)
   strike(.185,87,56,15,.46)
 }
+// A split under tension has a sharp leading edge and several quieter
+// failures. Short, staggered noise bursts leave room for the recording.
+function fracture(data,hz){
+  let seed=7182
+  for(const [start,fall,amount] of [[0,115,.81],[.016,91,.51],[.037,58,.26],[.081,42,.15]]){
+    let low=0,high=0,level=amount
+    const decay=Math.exp(-fall/hz),first=Math.round(start*hz)
+    for(let i=first;i<data.length&&level>.0002;i++){
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0
+      const noise=seed/2147483648-1
+      high+=.82*(noise-high)
+      low+=.14*(noise-low)
+      data[i]+=(high-low)*level*Math.min(1,(i-first)/(hz*.00035))
+      level*=decay
+    }
+  }
+}
 let pulse
+function warmImpact(){
+  if(pulse)return
+  pulse=ctx.createBuffer(1,13440,24000)
+  const data=pulse.getChannelData(0)
+  pressure(data,pulse.sampleRate)
+  fracture(data,pulse.sampleRate)
+}
 function create(early){
   ctx=early?.ctx||new Audio()
   let output=ctx.destination
@@ -228,45 +255,52 @@ function measurePadding(buffer){
 const strike=4.07325
 const clips={
   // The two catches precede a lacquer clapper and low shell resonance.
-  arrival:[0,2.8,.78,'makimono'],kiai:[0,1.1,.87,'kiai'],
+  arrival:[0,2.8,1.04,'makimono'],kiai:[0,1.1,1.06,'kiai'],
+  gate:[0,1.45,1.08,'gate'],bow:[0,4.52,1.25,'bow'],
   // A single clock for the four pawl contacts. The breath begins after
   // the silent handle, independently of any overlapping crest pickups.
-  crank:[0,.66,.71,'hotaru'],stopClick:[0,.155,.49,'pawl'],breath:[1,4,.58,'hotaru'],
+  crank:[0,.66,.92,'hotaru'],stopClick:[0,.155,.63,'pawl'],breath:[1,4,.58,'hotaru'],
   rakeA:[0,.78,.52,'garden'],rakeB:[.9,.78,.5,'garden'],
-  fountain:[1.90206,1.96,.54,'garden'],bamboo:[strike,.8,.38,'garden'],
-  wheel:[strike,.43,.16,'garden'],
+  fountain:[1.90206,1.96,.54,'garden'],bamboo:[strike,.8,.49,'garden'],
+  wheel:[strike,.43,.2,'garden'],
   // Dry sand, bronze edge, recessed wooden seat and the latch spring.
   // Each has its own short release so close contacts can overlap.
   grit:[.374,.192,.39,'garden'],sift:[1.17,.39,.41,'garden'],
-  bronze:[9.109,.22,.42],seat:[4.099,.242,.38],spring:[.048,.113,.32,'unseal'],
+  bronze:[9.109,.22,.56],seat:[4.099,.242,.54],spring:[.048,.113,.41,'unseal'],
   // These are available with the lid still shut, before the sand reel
   // loads. The hinge uses opposite slopes of the same friction recording.
-  hinge:[1.152,.52,.32],tooth:[4.099,.118,.25],pawl:[9.11,.086,.32],
-  air:[5.675,1.27,.23],afterglow:[6.96,1.84,.44,'unseal'],
-  clasp:[0,.86,.86,'unseal'],write:[1,2.64,.66,'unseal'],burst:[4,4.94,.69,'unseal'],
-  paper:[1,1.45,.75],turn:[3,.86,.83],seal:[4,.62,.72],
-  wings:[5,2.12,.50],blade:[7.5,1.16,.88],glass:[9,1.92,.54],
+  hinge:[1.152,.52,.4],tooth:[4.099,.118,.33],pawl:[9.11,.086,.42],
+  air:[5.675,1.27,.34],afterglow:[6.96,1.84,.57,'unseal'],
+  clasp:[0,.86,1.1,'unseal'],write:[1,2.64,.84,'unseal'],burst:[4,4.94,.94,'unseal'],
+  paper:[1,1.45,.94],turn:[3,.86,1.06],seal:[4,.62,1.08],selection:[4.099,.118,.66],
+  wings:[5,2.12,.68],blade:[7.5,1.16,1.3],glass:[9,1.92,.73],
   warbler:[11,2.73,.20],canopy:[14,3.68,.43],grove:[18,2.23,.43]
 }
-// Use the same effects bus, mute handling and lifetime as the recordings.
-// Keep the everyday clicks, wings and page turns light.
-function impact(when,level,rate=1){
-  if(native||!active()||!levels.effects)return
-  if(!pulse){
-    pulse=ctx.createBuffer(1,13440,24000)
-    pressure(pulse.getChannelData(0),pulse.sampleRate)
+// Short impacts taper before the second pressure pulse. A faster replay
+// lifts a small contact into the range of a phone's built-in speakers.
+function impact(level,rate=1,delay=0,tail=0){
+  if(!active()||!levels.effects)return
+  if(native){
+    if(!tail)native.play('effects',0,.56,.66*level,rate,delay,'impact')
+    return
   }
+  warmImpact()
+  const when=ctx.currentTime+delay
   const src=ctx.createBufferSource(),amp=bus(foley)
   src.buffer=pulse
   src.playbackRate.value=rate
   amp.gain.value=level
+  if(tail){
+    amp.gain.setValueAtTime(level,when+tail*.23)
+    amp.gain.exponentialRampToValueAtTime(.0001,when+tail)
+  }
   src.connect(amp)
   track(src,'effects',[amp])
-  src.start(when,0)
+  src.start(when,0,tail ? tail*rate : pulse.duration)
 }
 // Render the bow separately from the seal. It has a short silent lead
 // before the pull, leaving time for small batches without blocking paint.
-let shotID=0
+let shotID=0,renderedBow
 function* bowSamples(out,hz,release,contact){
   const {min,max,sin,exp,PI}=Math,turn=2*PI
   const unit=x=>min(1,max(0,x))
@@ -285,16 +319,16 @@ function* bowSamples(out,hz,release,contact){
       speed=.989*speed-w*w*wood
       wood+=speed
       grain+=.23*(noise-grain)
-      sample=(wood*(.46+.27*grain)+.047*grain)*unit(u*6)*unit((1-u)*6)
+      sample=(wood*(.53+.32*grain)+.058*grain)*unit(u*6)*unit((1-u)*6)
     }
     // A low pressure wave under the drop and the change of colour.
     // The third impulse starts exactly when the fingers let go.
     const since=t<2.2?t-.28:t<release?t-2.2:age
     if(since>0&&since<.68){
       const p=turn*(49*since+1.85*(1-exp(-31*since)))
-      const amount=t<2.2?.34:t<release?.52:.63
-      const decay=(1-exp(-315*since))*exp(-8*since)
-      sample+=amount*decay*(sin(p)+.31*sin(2*p)+.21*sin(3*p))
+      const amount=t<2.2?.4:t<release?.65:.94
+      const decay=(1-exp(-580*since))*exp(-7*since)
+      sample+=amount*decay*(sin(p)+.38*sin(2*p)+.26*sin(3*p)+.11*sin(4*p))
     }
     const air=t-2.20
     high+=.59*(noise-high)
@@ -303,9 +337,10 @@ function* bowSamples(out,hz,release,contact){
       // Two inharmonic glints rise through the air. Let them die
       // before the voice, then pull the air inward ahead of release.
       const ring=turn*air*(638+331*air)
-      sample+=unit(air*9)*unit((1.04-air)*5)*(
-        .18*(high-low)+(.104*sin(ring)+.04*sin(2.37*ring))*exp(-air*2.4))
-      sample+=(high-low)*.37*exp(age*11)
+      sample+=unit(air*12)*unit((1.04-air)*5)*(
+        .2*(high-low)+(.13*sin(ring)+.066*sin(2.37*ring))*exp(-air*2.4))
+      // Brittle ignition, then a second glint as the arrow turns gold.
+      sample+=(high-low)*(.56*exp(-52*air)+.43*exp(-84*Math.abs(air-.69))+.43*exp(age*11))
     }
     if(age>=0){
       const u=age/(contact-release)
@@ -313,12 +348,16 @@ function* bowSamples(out,hz,release,contact){
       // of turbulent air as the arrow passes the listener.
       const phi=turn*(124*age+2.9*(1-exp(-40*age)))
       const snap=(1-exp(-1700*age))*exp(-18*age)*
-        (.29*sin(phi)+.16*sin(2.08*phi)+.12*sin(5.13*phi))
+        (.39*sin(phi)+.21*sin(2.08*phi)+.15*sin(5.13*phi))
       const w=turn*(710+1630/(1+exp(16*(u-.48))))/hz
       velocity=.968*velocity-w*w*reed+.018*noise
       reed+=velocity
-      const rush=(high-low+.62*reed)*(7.4*u*u*(1-u)*(1-u)+.37*exp(-68*age))
-      sample+=snap+rush+.21*noise*exp(-170*age)
+      const rush=(high-low+.64*reed)*(9.7*u*u*(1-u)*(1-u)+.47*exp(-68*age))
+      // The string catches the brace at 174 ms. Narrow double crack at
+      // release, followed by the deeper knock of the bow limbs settling.
+      const brace=age-.174
+      sample+=snap+rush+(noise-low)*(.76*exp(-150*age)+.41*exp(-135*Math.abs(age-.018)))
+      if(brace>0)sample+=(.43*sin(turn*171*brace)+.29*high)*exp(-40*brace)
     }
     // Round only the sharpest coincident peaks under the vocal.
     const over=Math.abs(sample)-.5
@@ -335,16 +374,32 @@ function yumiShot({detail}){
   // tail settles 40 ms before the seal takes over.
   const voiceAt=release-.34
   if(native){
-    // The native fallback has no synthesis clock. Reuse the short
-    // recordings already in memory and schedule on its cancellable pool.
-    native.warmVoice()
-    cue('air',{delay:.42,rate:.78,level:.81})
-    cue('glass',{delay:2.2,rate:1.32,level:.71})
+    // A single render of bowSamples includes the first wooden knock.
+    // No overlapping seeks during the draw on MPEG-only browsers.
+    native.warmShot()
+    if(native.ready('bow'))cue('bow',{space:0})
+    else{
+      // A cold MPEG decoder may still be opening the file. Use the
+      // silent interval after the knock to catch up without a late shot.
+      const start=performance.now()
+      cue('spring',{rate:.71,level:2.4,space:0,damp:.059})
+      native.later('effects',.18,()=>{
+        const elapsed=(performance.now()-start)/1000
+        if(elapsed>=contact)return
+        if(native.ready('bow'))return cue('bow',{segment:[elapsed,contact-elapsed],space:0})
+        if(elapsed<.42)cue('air',{delay:.42-elapsed,rate:.78})
+        if(elapsed<2.2)cue('glass',{delay:2.2-elapsed,rate:1.32})
+        const launch=release-.276/1.33-elapsed
+        if(launch>0)cue('blade',{delay:launch,rate:1.33})
+      })
+    }
     cue('kiai',{delay:voiceAt,space:0})
-    cue('blade',{delay:release-.12,rate:1.33,level:.85})
     return
   }
   const token=++shotID,start=ctx.currentTime
+  impact(.9,1.13,0,.14)
+  cue('spring',{rate:.71,level:1.8,space:0,damp:.059})
+  load('gate').catch(()=>{})
   const current=()=>token===shotID&&active()&&levels.effects
   // A late or missing voice cannot delay the seal, play over the
   // brush, or reappear after mute, tab suspension or a new opening.
@@ -353,18 +408,22 @@ function yumiShot({detail}){
     if(current()&&delay>=0)cue('kiai',{delay,space:0})
   }).catch(()=>{})
   const hz=16000
-  const buffer=ctx.createBuffer(1,Math.round(contact*hz),hz)
-  const samples=bowSamples(buffer.getChannelData(0),hz,release,contact)
+  // Replays need only a new source and panner, never a second render.
+  const cached=renderedBow?.release===release&&renderedBow.contact===contact
+  const buffer=cached?renderedBow.buffer:ctx.createBuffer(1,Math.round(contact*hz),hz)
+  const samples=cached?null:bowSamples(buffer.getChannelData(0),hz,release,contact)
   function render(){
     if(!current())return
     const until=performance.now()+1.8
-    while(!samples.next().done){
+    while(samples&&!samples.next().done){
       if(performance.now()>=until){setTimeout(render,0);return}
     }
+    renderedBow={release,contact,buffer}
     const now=ctx.currentTime
     if(now-start>=contact)return
     const src=ctx.createBufferSource(),amp=bus(foley),nodes=[amp]
     src.buffer=buffer
+    amp.gain.value=clips.bow[2]
     const pan=ctx.createStereoPanner?.()
     if(pan){
       pan.pan.setValueAtTime(-.24,start)
@@ -380,6 +439,42 @@ function yumiShot({detail}){
   }
   setTimeout(render,0)
 }
+function breakSeal(){
+  const gate=native?native.ready('gate'):buffers.gate
+  cue(gate?'gate':'clasp',{space:0})
+}
+// Contact times within the recorded samples, scaled with playback speed.
+// The heavy second blow belongs to the doors coming apart. It follows
+// the first splinter, leaving a quiet gap before the pen touches paper.
+function accent(name,delay,rate,level,when){
+  const hit=(offset,power,pitch,tail)=>impact(power*level,pitch*rate,delay+offset/rate,tail)
+  switch(name){
+    case 'gate':
+      hit(.02,1.1,1.13)
+      hit(.38,1.24,.87)
+      break
+    case 'clasp':hit(.072,1.08,1.09);break
+    case 'burst':
+      hit(1.02,.38,1.49,.106)
+      hit(1.58,1.29,.92)
+      break
+    case 'blade':hit(.276,.93,1.28);break
+    case 'crank':
+      if(when-(last.weight??-Infinity)<.34)return
+      last.weight=when
+      hit(.255,.68,1.18)
+      break
+    case 'seal':hit(.109,.52,1.68,.084);break
+    case 'selection':hit(.01,.24,2.17,.059);break
+    case 'seat':hit(.011,.36,1.88,.081);break
+    case 'spring':hit(.016,.16,2.32,.055);break
+    case 'bamboo':hit(.002,.18,1.9,.072);break
+    case 'paper':hit(.19,.28,1.63,.099);break
+    case 'turn':hit(.22,.24,1.72,.086);break
+    case 'wings':hit(.73,.31,1.43,.116);break
+    case 'glass':hit(.105,.3,1.57,.091);break
+  }
+}
 function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=null,soft=0,damp=0,rise=.003}={}){
   const group=bird?'ambience':'effects'
   if(!levels[group]||!active())return
@@ -388,12 +483,13 @@ function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=nul
   last[name]=when
   const [base,length,gain,file='gestures']=clips[name]
   const [offset,duration]=segment||[base,length]
+  if(!native&&!buffers[file])return
+  if(!bird)accent(name,delay,rate,level,when)
   if(native){
     const voice=native.play(group,offset,duration,gain*level*(soft ? .8 : 1),rate,delay,file,damp,rise)
     if(name==='hinge')hingeVoice=voice
     return voice
   }
-  if(!buffers[file])return
   const src=ctx.createBufferSource(),amp=ctx.createGain(),nodes=[amp]
   amp.gain.value=gain*level
   // The small wheel tooth has a short, damped tap. The hollow tube
@@ -440,15 +536,6 @@ function cue(name,{delay=0,rate=1,pan=0,level=1,space=.28,bird=false,segment=nul
   if(name==='hinge')hingeVoice=voice
   const start=file==='garden'?Math.max(0,offset+gardenPadding):offset
   src.start(when,start,duration)
-  // The fracture reel starts at 2.63 s and shatters at 4.21 s. The
-  // blade begins at 190 ms and crosses the paper at 466 ms.
-  if(name==='burst')impact(when+1.58,.91)
-  if(name==='clasp')impact(when+.072,.48,1.13)
-  if(name==='blade')impact(when+.276,.51,1.23)
-  if(name==='crank'&&when-(last.weight??-Infinity)>=.34){
-    last.weight=when
-    impact(when+.255,.42,1.18)
-  }
   return voice
 }
 function birds(wait){
@@ -628,7 +715,7 @@ function mechanism(name,index,pan){
       // A heavy seat, a catch releasing into air and the diffuse tail of
       // the entrance effect. The lower layers clear before the paper opens.
       settleHinge()
-      if(!native)impact(ctx.currentTime,.8,.97)
+      impact(1.13,.95)
       touch('seat',{rate:.54,level:1.33,soft:1820,damp:.077})
       if(!native)touch('bronze',{rate:.69,level:.81,soft:4800,damp:.037,delay:.026})
       touch('spring',{rate:.78,level:.86,soft:3450,damp:.04,delay:.052})
@@ -703,7 +790,7 @@ function bindScenes(){
       }else if(detail==='strike'){
         // A canceled draw never dispatches the strike. Wait for the
         // actual flash so skimming the footer leaves no delayed thump.
-        if(!native)impact(ctx.currentTime,arrivalVoice ? .58 : .92,.95)
+        impact(arrivalVoice ? .94 : 1.22,.91)
         if(arrivalVoice)return
         // A direct jump to the footer can beat the optional download.
         cue('seat',{rate:.57,level:1.6,space:0})
@@ -739,7 +826,11 @@ function bindScenes(){
         // Keep a short audible sweep when a delayed compositor frame
         // has already passed the start of the next crossbar.
         const offset=Math.min(end-.105,Math.max(start,now))
-        cue('write',{space:0,delay:Math.max(0,start-now),segment:[1+offset,end-offset]})
+        const delay=Math.max(0,start-now)
+        cue('write',{space:0,delay,segment:[1+offset,end-offset]})
+        // Use the length of the actual stroke to weight the nib landing.
+        // Avoid stacking late accents when the animation catches up.
+        if(now<=start+.036)impact(Math.min(.26,(end-start)*.59),1.94,delay+.013,.08)
       }
       if(i<strokes.length)requestAnimationFrame(follow)
     }
@@ -756,6 +847,10 @@ function bindScenes(){
   document.addEventListener('click',e=>{
     if(!active())return
     if(e.target.closest('[data-pub-save],#reader-save,[data-share-page]'))cue('seal',{rate:rand(.94,1.06)})
+    else if(e.target.closest('[data-slide]'))cue('turn',{rate:rand(1.1,1.18),level:.75})
+    else if(e.target.closest('.study-choices button,[data-pub-type],#pub-saved,button[data-scale]')){
+      cue('selection',{rate:rand(.94,1.11),space:.16,damp:.025})
+    }
   })
   document.addEventListener('animationstart',e=>{
     if(!enabled||!ready||!levels.effects)return
@@ -782,6 +877,10 @@ function bindScenes(){
 function mediaPlayer(){
   const pending=new Map(),beds=[],voices=[]
   let ambient=0,effects=0,ramp=0
+  function volume(voice){
+    const level=voice.group==='effects'?effects:ambient
+    voice.el.volume=Math.min(1,voice.gain*level)
+  }
   function element(name,loop=false){
     const el=document.createElement('audio')
     if(name==='garden')el.preservesPitch=false
@@ -807,6 +906,10 @@ function mediaPlayer(){
     }
     for(const voice of voices)if(!group||voice.group===group)release(voice)
   }
+  function later(group,delay,launch){
+    const timer=setTimeout(()=>{pending.delete(timer);launch()},delay*1000)
+    pending.set(timer,group)
+  }
   function play(group,offset,duration,gain,rate,delay,file,damp,rise){
     function launch(){
       if(!active()||!levels[group])return
@@ -817,13 +920,13 @@ function mediaPlayer(){
       const el=voice.el
       voice.group=group
       voice.gain=damp&&rise>.003?0:gain
-      el.volume=voice.gain*(group==='effects'?effects:ambient)
+      volume(voice)
       el.preservesPitch=!damp&&!optional[file]
       el.playbackRate=rate
       // The fastest contacts are only 123 ms apart. A complete short
       // recording can play to its own end on alternating channels, with
       // no seeking into the middle of an MP3 or per-frame gain changes.
-      if(file==='pawl'){
+      if(file==='pawl'||file==='impact'){
         // Use the least recently played channel. Native decoders can
         // still be rewinding after the ended event has fired.
         voices.splice(voices.indexOf(voice),1)
@@ -831,11 +934,11 @@ function mediaPlayer(){
         if(!el.ended&&el.currentTime>.001)el.currentTime=0
         const ended=el.onended=()=>release(voice)
         // Also return the channel if the platform drops the ended event.
-        voice.end=setTimeout(ended,Math.ceil(320/rate)+90)
+        voice.end=setTimeout(ended,Math.ceil((file==='pawl'?320:660)/rate)+90)
         el.play()?.catch(()=>{if(el.onended===ended)release(voice)})
         return voice
       }
-      if(file==='kiai')el.onended=()=>release(voice)
+      if(file==='kiai'||file==='gate'||file==='bow')el.onended=()=>release(voice)
       if(voice.home!==offset||Math.abs(el.currentTime-offset)>.001)el.currentTime=offset
       // Bound both by the playback head and a timer, even on a slow seek.
       el.ontimeupdate=()=>{if(el.currentTime>=offset+duration)release(voice)}
@@ -852,7 +955,7 @@ function mediaPlayer(){
             const k=Math.max(0,(played-damp)/(duration/rate-damp))
             const attack=rise>.003?Math.min(1,played/rise):1
             voice.gain=gain*attack*Math.exp(-7*k)
-            el.volume=voice.gain*effects
+            volume(voice)
             if(k<1)voice.tail=requestAnimationFrame(tail)
           }
           tail()
@@ -863,13 +966,12 @@ function mediaPlayer(){
       return voice
     }
     if((optional[file]||damp)&&!delay)return launch()
-    const timer=setTimeout(()=>{pending.delete(timer);launch()},delay*1000)
-    pending.set(timer,group)
+    later(group,delay,launch)
   }
   function mix(a,f,w,s){
     ambient=a*.74
     effects=f*.74
-    for(const v of voices)if(v.group)v.el.volume=v.gain*(v.group==='effects'?effects:ambient)
+    for(const v of voices)if(v.group)volume(v)
     // Only tick during a crossfade. Native players cannot automate gain.
     const from=beds.map(el=>el.volume),to=[ambient*w,ambient*s]
     const time=performance.now()
@@ -904,8 +1006,15 @@ function mediaPlayer(){
     stop()
     for(const el of beds){el.pause();el.volume=0}
   }
-  function warmVoice(){
-    if(!voices.some(v=>v.file==='kiai'))voices.push({el:element('kiai'),file:'kiai'})
+  function warmShot(){
+    for(const file of ['bow','kiai','gate']){
+      if(!voices.some(v=>v.file===file))voices.push({el:element(file),file})
+    }
+  }
+  function warmHits(){
+    if(!voices.some(v=>v.file==='impact')){
+      for(let i=0;i<2;i++)voices.push({el:element('impact'),file:'impact'})
+    }
   }
   function scroll(){
     if(!voices.some(v=>v.file==='makimono'))voices.push({el:element('makimono'),file:'makimono'})
@@ -928,7 +1037,7 @@ function mediaPlayer(){
     }
   }
   const ready=file=>voices.some(v=>v.file===file&&!v.group&&v.el.readyState>=1)
-  return {start,pause,mix,play,stop,garden,scroll,warmVoice,release,ready}
+  return {start,pause,mix,play,stop,garden,scroll,warmShot,warmHits,later,release,ready}
 }
 
 function indicate(){
@@ -976,8 +1085,18 @@ async function on(early){
     // Resume synchronously within the tap, including iOS Safari.
     const entering=document.documentElement.classList.contains('priming')
     const first=entering?['unseal','water']:Object.keys(files)
-    if(native)await native.start()
-    else await Promise.all([ctx.resume(),...first.map(name=>load(name,early))])
+    if(native){
+      const started=native.start()
+      if(levels.effects){
+        if(entering)native.warmShot()
+        native.warmHits()
+      }
+      await started
+    }else{
+      const started=Promise.all([ctx.resume(),...first.map(name=>load(name,early))])
+      if(levels.effects)warmImpact()
+      await started
+    }
     if(token!==generation)return
     ready=true
     warmGarden()
@@ -1001,10 +1120,14 @@ async function on(early){
   }
 }
 if(replay&&typeof fjpmOpening!=='undefined'){
-  fjpmOpening.register({start:on,cancel:off,breakSeal:()=>cue('clasp')})
+  fjpmOpening.register({start:on,cancel:off,breakSeal})
 }
 power.onclick=()=>enabled?off():on()
-if(replay)replay.onclick=()=>{show(false);opening.click()}
+if(replay)replay.onclick=()=>{
+  if(active()&&levels.effects)native?.warmShot()
+  show(false)
+  opening.click()
+}
 
 // Freeze the loops in place when leaving, and discard obsolete one-shots.
 function rest(){
