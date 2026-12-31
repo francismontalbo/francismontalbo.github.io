@@ -162,10 +162,14 @@
   const prints=[...document.querySelectorAll('img.woodcut')]
   const active=new Map(),upward=new WeakMap()
   const quiet=()=>root.classList.contains('still')
+  // The map covers the paper. Keep the brush at its current position,
+  // even if the image finishes decoding while the atlas is open.
+  const atlas=document.getElementById('visitor-atlas')
   function release(img){
     const job=active.get(img)
     if(!job)return
     cancelAnimationFrame(job.frame)
+    if(job.resume)atlas.removeEventListener('close',job.resume)
     job.layer?.paper.remove()
     if(job.secondWash)img.style.removeProperty('opacity')
     active.delete(img)
@@ -183,10 +187,26 @@
       await img.decode()
       if(active.get(img)!==job)return
       if(quiet()||document.hidden||!img.naturalWidth)return finish(img)
-      job.layer=painter(img,secondWash||upward.get(img),secondWash)
-      root.classList.add('inking')
-      let time=performance.now(),lastY=scrollY
+      let time,lastY
+      function resume(){
+        if(active.get(img)!==job)return
+        if(atlas?.open){
+          job.resume=resume
+          atlas.addEventListener('close',resume,{once:true})
+          return
+        }
+        job.resume=null
+        if(!job.layer){
+          try{job.layer=painter(img,secondWash||upward.get(img),secondWash)}
+          catch{return finish(img)}
+          root.classList.add('inking')
+        }
+        time=performance.now()
+        lastY=scrollY
+        job.frame=requestAnimationFrame(frame)
+      }
       function frame(now){
+        if(atlas?.open)return resume()
         // Skip redundant raster work on high refresh displays.
         if(now-time<14){
           job.frame=requestAnimationFrame(frame)
@@ -200,7 +220,7 @@
         try{job.layer.draw(job)}catch{return finish(img)}
         job.frame=requestAnimationFrame(frame)
       }
-      job.frame=requestAnimationFrame(frame)
+      resume()
     }catch{
       // An out-of-date decode must not take a new replay down with it.
       if(active.get(img)===job)finish(img)

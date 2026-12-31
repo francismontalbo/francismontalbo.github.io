@@ -96,7 +96,7 @@
     node.textContent=content
     return node
   }
-  let regions=[],z=1,x=0,y=0,drag
+  let regions=[],z=1,x=0,y=0,drag,pressed
   function camera(zoom,dx,dy,animate=true,report=false){
     z=clamp(zoom,1,5)
     const limit=(z-1)/2
@@ -105,28 +105,35 @@
       voyage.focus(selected,{z,x,y},false)
       return
     }
-    chart.classList.toggle('at-ease',animate)
     area.classList.toggle('at-panned',z>1)
-    // Keep the static map available when animation or canvas is unavailable.
     if(!report)voyage?.focus(selected,{z,x,y},animate)
+    if(report||selected!==pressed){
+      pressed=selected
+      for(const r of regions){
+        const on=r.code===selected
+        r.pin.classList.toggle('at-current',on)
+        r.row.setAttribute('aria-pressed',String(on))
+      }
+    }
+    text('[data-zoom-label]',Number(z.toFixed(1))+'×')
+    get('[data-zoom="in"]').disabled=z>=5
+    get('[data-zoom="out"]').disabled=z<=1
+    // A live canvas already positions the markers. Only the fallback image
+    // needs CSS geometry, and only when it is actually on screen.
+    if(!report&&sheet.classList.contains('at-ready'))return
+    chart.classList.toggle('at-ease',animate)
     earth.style.transform='translate('+x*100+'%,'+y*100+'%) scale('+z+')'
     place.hidden=true
     for(const r of regions){
       const u=.5+(r.u-.5)*z+x,v=.5+(r.v-.5)*z+y
       r.pin.style.left=u*100+'%';r.pin.style.top=v*100+'%'
-      const on=r.code===selected
-      r.pin.classList.toggle('at-current',on)
-      r.row.setAttribute('aria-pressed',String(on))
-      if(!on||u<0||v<0||u>1||v>1)continue
+      if(r.code!==selected||u<0||v<0||u>1||v>1)continue
       place.textContent=r.label
       place.style.left=clamp(u*100,23,77)+'%'
       place.style.top=v*100+'%'
       place.classList.toggle('at-under',v<.29)
       place.hidden=false
     }
-    text('[data-zoom-label]',Number(z.toFixed(1))+'×')
-    get('[data-zoom="in"]').disabled=z>=5
-    get('[data-zoom="out"]').disabled=z<=1
   }
   function select(r,zoom){
     selected=r.code

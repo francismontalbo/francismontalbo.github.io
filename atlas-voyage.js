@@ -260,6 +260,8 @@ function chartModel(canvas,land,tile,home){
   let dots,title,density,coast
   let widthPx,heightPx,crop,lastView
   let settled=false
+  let report,selection,paths,plateWidth
+  let previous,previousZoom,currentZoom
   // Bounds in plate units, including generous overhangs for wake and glint.
   let left,right,top,bottom
   function outside(x,y,rx,ry){
@@ -280,33 +282,48 @@ function chartModel(canvas,land,tile,home){
       coast.drawImage(land,0,0,resolution,rows)
       sea=waterPattern(resolution,rows,tile)
       ink=bitmap(resolution,rows)
+      previous=report=null
       crop=bitmap(w,h)
     }
-    // A settled view can blit the coastline at its exact output size.
-    // Invalidate on period, focus, zoom or density changes.
+    // A scale change does not change marker sizes, the selected country,
+    // the title, or the geometry of any route. Keep the two most recent
+    // stroke weights for reversing a zoom without rasterising again.
+    const changed=report!==regions||selection!==active||plateWidth!==width
+    if(changed){
+      report=regions;selection=active;plateWidth=width
+      currentZoom=previousZoom=null
+      density=w/width
+      const small=window.innerWidth<=680
+      dots=regions.map(r=>{
+        const selected=r.code===active
+        const diameter=small?10:r.diameter
+        if(selected)title=inscription(r.label,width,density,small)
+        return {u:r.u,v:r.v,selected,size:Math.round((diameter+(selected?4:2))*density)}
+      }).sort((a,b)=>Number(a.selected)-Number(b.selected))
+      hasHome=regions.some(r=>r.code==='PH')
+      hasVisits=regions.length>0
+      arcs=routesFor(home,regions).sort((a,b)=>Number(b.code===active)-Number(a.code===active))
+      paths=new Path2D()
+      for(const r of arcs){
+        r.line=new Path2D()
+        r.line.moveTo(hx,hy);r.line.quadraticCurveTo(r.cx,r.cy,r.x,r.y)
+        paths.addPath(r.line)
+      }
+    }
+    if(zoom===currentZoom)return
     lastView=null
-    density=w/width
-    const small=window.innerWidth<=680
-    dots=regions.map(r=>{
-      const selected=r.code===active
-      const diameter=small?10:r.diameter
-      if(selected)title=inscription(r.label,width,density,small)
-      return {u:r.u,v:r.v,selected,size:Math.round((diameter+(selected?4:2))*density)}
-    }).sort((a,b)=>Number(a.selected)-Number(b.selected))
     px=clamp(W/width,.85,2)/Math.sqrt(zoom)
+    if(currentZoom!=null){
+      const reuse=zoom===previousZoom
+      const next=previous||bitmap(resolution,rows)
+      previous=ink;previousZoom=currentZoom
+      ink=next;currentZoom=zoom
+      if(reuse)return
+    }else currentZoom=zoom
     ink.setTransform(1,0,0,1,0,0)
     ink.clearRect(0,0,resolution,rows)
     ink.drawImage(coast.canvas,0,0)
     ink.scale(resolution/W,rows/H)
-    hasHome=regions.some(r=>r.code==='PH')
-    hasVisits=regions.length>0
-    arcs=routesFor(home,regions).sort((a,b)=>Number(b.code===active)-Number(a.code===active))
-    const paths=new Path2D()
-    for(const r of arcs){
-      r.line=new Path2D()
-      r.line.moveTo(hx,hy);r.line.quadraticCurveTo(r.cx,r.cy,r.x,r.y)
-      paths.addPath(r.line)
-    }
     if(arcs.length){
       ink.globalAlpha=clamp(4/Math.sqrt(arcs.length),.27,1)
       ink.lineWidth=2.9*px;ink.strokeStyle='#603310b8';ink.stroke(paths)
@@ -331,13 +348,17 @@ function chartModel(canvas,land,tile,home){
       }
     }
   }
-  function waves(t){
+  // Crop at the source. At 5× zoom only 1/25 of the chart is visible.
+  function waves(t,tx,ty,z){
+    const w=ink.canvas.width/z,h=ink.canvas.height/z
+    const x=-tx*w,y=-ty*h
     // Two phases of wind ripple pass under the coast. Gold on the leading
     // crest and a soft trough behind it keep the print legible at rest.
     const offset=t*.105%1
-    c.drawImage(sea.image,(offset-1)*sea.span,0)
+    c.setTransform(1,0,0,1,0,0)
+    c.drawImage(sea.image,x+(1-offset)*sea.span,y,w,h,0,0,widthPx,heightPx)
     c.save()
-    c.scale(ink.canvas.width/W,ink.canvas.height/H)
+    c.setTransform(widthPx*z/W,0,0,heightPx*z/H,widthPx*tx,heightPx*ty)
     c.strokeStyle='#f7dda6';c.lineWidth=1.19*px;c.lineCap='round'
     for(let i=0;i<ripples.length;i++){
       const pair=ripples[i],u=(t/(4.9+i%5*.37)+i*.61803)%1
@@ -352,10 +373,8 @@ function chartModel(canvas,land,tile,home){
     c.restore()
     // Copy the same source crop once after movement stops. Skip this
     // entirely while panning. The live water remains visible through it.
-    if(settled){
-      c.setTransform(1,0,0,1,0,0)
-      c.drawImage(crop.canvas,0,0)
-    }else c.drawImage(ink.canvas,0,0)
+    if(settled)c.drawImage(crop.canvas,0,0)
+    else c.drawImage(ink.canvas,x,y,w,h,0,0,widthPx,heightPx)
   }
   function beacon(t){
     if(!hasVisits)return
@@ -416,19 +435,17 @@ function chartModel(canvas,land,tile,home){
     left=-tx*W/z;right=left+W/z
     top=-ty*H/z;bottom=top+H/z
     const a=widthPx*z,b=heightPx*z
-    const sx=a/ink.canvas.width,sy=b/ink.canvas.height
     if(lastView!==view){
       lastView=view
       settled=false
     }else if(!settled){
       crop.setTransform(1,0,0,1,0,0)
       crop.clearRect(0,0,widthPx,heightPx)
-      crop.setTransform(sx,0,0,sy,widthPx*tx,heightPx*ty)
-      crop.drawImage(ink.canvas,0,0)
+      const w=ink.canvas.width/z,h=ink.canvas.height/z
+      crop.drawImage(ink.canvas,-tx*w,-ty*h,w,h,0,0,widthPx,heightPx)
       settled=true
     }
-    c.setTransform(sx,0,0,sy,widthPx*tx,heightPx*ty)
-    waves(time)
+    waves(time,tx,ty,z)
     c.setTransform(a/W,0,0,b/H,widthPx*tx,heightPx*ty)
     if(!outside(493,426,182,107))vessel(time)
     beacon(time)
@@ -442,7 +459,16 @@ export async function mount(dialog,sheet,home){
   tile.src=canvas.dataset.tide
   await Promise.all([tile.decode(),land.decode()])
   let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0
-  let view,target,transition
+  let view,target,transition,dirty
+  // Several keyboard or tap actions can arrive before one paint.
+  // Only the last requested view needs a new set of line weights.
+  function paint(){
+    if(dirty){
+      model.engrave(width,groups,active,target.z)
+      dirty=false
+    }
+    model.draw(elapsed,view)
+  }
   function finish(){
     transition=null
     view=target
@@ -459,14 +485,14 @@ export async function mount(dialog,sheet,home){
       if(progress>=1)finish()
       else view=viewAt(transition.from,target,progress)
     }
-    model.draw(elapsed,view)
+    paint()
   }
   function redraw(){
     if(!groups||!dialog.open)return
     width=chart.clientWidth
     if(!width)return
-    model.engrave(width,groups,active,target.z)
-    model.draw(elapsed,view)
+    dirty=true
+    paint()
     sheet.classList.add('at-ready')
   }
   function sync(){
@@ -475,7 +501,7 @@ export async function mount(dialog,sheet,home){
     playing=run
     cancelAnimationFrame(id)
     if(run){last=performance.now();id=requestAnimationFrame(tick)}
-    else if(transition&&model&&dialog.open){finish();model.draw(elapsed,view)}
+    else if((transition||dirty)&&model&&dialog.open){finish();paint()}
   }
   // Firefox can report a zero intersection for a visible modal opened
   // far down a page. Only the dialog scrolls, so check its own clip on
@@ -519,12 +545,11 @@ export async function mount(dialog,sheet,home){
   }
   function focus(code,camera,animate){
     if(!model||!width)return
-    const reink=active!==code||target.z!==camera.z
+    if(active!==code||target.z!==camera.z)dirty=true
     active=code;target=camera
     if(playing&&animate)transition={start:performance.now(),from:view}
     else finish()
-    if(reink)model.engrave(width,groups,active,target.z)
-    if(!playing)model.draw(elapsed,view)
+    if(!playing)paint()
   }
   return {show,stop,focus,current:()=>model&&view}
 }
