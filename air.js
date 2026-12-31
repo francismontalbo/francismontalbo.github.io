@@ -8,6 +8,8 @@ const gate=document.querySelector('#entry-seal'),yard=gate?.querySelector('.impe
 const forced=matchMedia('(forced-colors: active), (prefers-contrast: more)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const period=14,turn=2*Math.PI
+// Match the gate's 100dvh even when the mobile address bar expands.
+const vh=window.CSS?.supports('height','1dvh')?'dvh':'vh'
 const sin=Math.sin,cos=Math.cos
 const clamp=(x,l,h)=>Math.max(l,Math.min(x,h))
 const round=x=>Math.round(x*1000)/1000
@@ -108,25 +110,32 @@ function play(el,frames,duration=period,delay=0){
   const animation=el.animate(frames,{duration:duration*1000,delay:-delay*1000,iterations:Infinity,easing:'linear'})
   tracks.push(animation)
 }
+function flame(t,side){
+  const phase=t*turn/period
+  return clamp(.68+.105*sin(phase*13)+.09*cos(phase*37+side)+.05*sin(phase*48)-.215*wind(t),.28,.98)
+}
 function lantern(place,side,lag){
   const light=part('sconce '+place)
   const flicker=[]
   for(let i=0;i<=252;i++){
-    const t=period*i/252-lag,phase=t*turn/period
-    const power=.68+.105*sin(phase*13)+.09*cos(phase*37+side)+.05*sin(phase*48)-.215*wind(t)
-    flicker.push({opacity:round(clamp(power,.28,.98)),
-      transform:'translate3d('+round(2.7*wind(t))+'%,-50%,0) scale('+round(.81+.36*power)+')'})
+    const t=period*i/252-lag,power=flame(t,side)
+    flicker.push({opacity:round(power),
+      transform:'translate3d('+round(1.15*wind(t))+'%,-50%,0) scale('+round(.85+.29*power)+')'})
   }
   play(light,flicker)
   // The little illuminated fibres are confined to the edges of the posts.
   for(let i=0;i<5;i++){
     const dust=part('fire-dust')
-    const phase=(v)=>'translate3d('+round(side===1?v:100-v)+'vw,'
-    const pos=(x,y)=>phase(x)+y+'vh,0)'
-    const v=4+i*3
-    play(dust,[{transform:pos(v,90),opacity:0},{transform:pos(v+1,78),opacity:.8},
-      {transform:pos(v-2,62),opacity:.3},{transform:pos(v+4,50),opacity:.97},
-      {transform:pos(v+7,31),opacity:0}],7.5+i*.53,1.61*i+lag*3)
+    const duration=i%2?period:period/2,offset=1.61*i+lag*3
+    const frames=[]
+    for(let j=0;j<=42;j++){
+      const p=j/42,t=p*duration-offset-lag
+      const x=3+i*(small?1.7:2.7)+1.6*sin(turn*p+i)+side*2.8*wind(t)
+      const y=88-p*(62-2*i)
+      frames.push({opacity:round(sin(p*Math.PI)*(.64+.28*sin(turn*p*3+i))),
+        transform:'translate3d('+round(side===1?x:100-x)+'vw,'+round(y)+vh+',0)'})
+    }
+    play(dust,frames,duration,offset)
   }
 }
 function verge(lit,side){
@@ -137,9 +146,9 @@ function verge(lit,side){
     const tree=spring(lag+.12,32,4.8)
     play(shadow,tree.map((f,i)=>{
       const t=period*i/(tree.length-1)-lag
-      const light=lit?.31+.12*sin(13*turn*t/period)+.09*wind(t):.072+.044*wind(t)
+      const light=lit?.17+.46*flame(t,side):.085+.036*wind(t)
       return {opacity:round(light),
-        transform:'translate3d('+round(f*5-2)+'%,0,0) rotate('+round(f*9-3)+'deg) scaleX('+side+')'}
+        transform:'rotate('+round((.26-f)*6.3)+'deg) skewX('+round((.26-f)*4.2)+'deg)'}
     }))
   }
   for(let layer=0;layer<3;layer++){
@@ -157,10 +166,11 @@ function fall(lit,i){
   const rand=random(i*743+139)
   const size=(lit?11:8)+rand()*(lit?16:7)
   const spin=rand()>.5?1:-1
-  const drift=lit?5:1.8
+  const drift=lit?(small?2.7:5):1.5
   const start=lit?11+rand()*53:2+rand()*42
-  const base=lit?2+rand()*13:.4+rand()*2.4
-  const sill=innerHeight>=innerWidth?96.9:94
+  const span=lit?(small?11:22):4
+  const base=span*(.22+rand()*.52)
+  const sill=lit?(tall?97.6:95.4):101
   const strength=lit?.95:.4
   leaf.innerHTML=lit?maple:sakura
   leaf.style.cssText='width:'+size+'px;color:'+['#ea6021','#ac2e0d','#d64f15','#f89b38'][i%4]
@@ -175,17 +185,35 @@ function fall(lit,i){
     // trajectory skitters on stone and comes to rest before fading away.
     v+=.17*((gust-.13)*side*drift-v)
     x+=v*.075*(1-.91*airtime**4)
-    const lateral=clamp(x+drift*sin(turns)*(1-airtime**7),-.9,lit?(innerWidth<=500?10:23):4.2)
+    // Keep the trajectory smooth at the gutter without clipping a leaf
+    // or pinning it to a straight line during a strong gust.
+    const curve=x+drift*sin(turns)*(1-airtime**7)
+    const lateral=span*(.5+.45*Math.tanh((curve/span-.5)*2.45))
     const bounce=p>.78?-.78*Math.abs(sin((p-.78)*54))*Math.exp((.78-p)*24):0
     const drop=start+(sill-start)*airtime**1.12+sin(turns*2)*(1-airtime)+bounce
     const alpha=clamp(Math.min(p*14,(1-p)*11),0,1)*strength
     const a=round(airtime*spin*(355+73*i)+sin(turns)*40)
-    const fold=round(.18+.82*Math.abs(cos(turns+gust*.33)))
-    frames.push({opacity:round(alpha),transform:'translate3d('+round(side===1?lateral:100-lateral)+'vw,'+round(drop)+'vh,0)'})
-    wings.push({transform:'rotate('+a+'deg) scaleX('+fold+') scaleY('+round(1-.62*clamp((p-.76)*35,0,1))+')'})
+    const settle=clamp((p-.744)/.036,0,1)
+    const fold=round(1-.82*(1-settle)*(1-Math.abs(cos(turns+gust*.33))))
+    frames.push({opacity:round(alpha),transform:'translate3d('+round(side===1?lateral:100-lateral)+'vw,'+round(drop)+vh+',0) translate(-50%,-50%)'})
+    wings.push({transform:'scaleY('+round(1-.62*settle)+') rotate('+a+'deg) scaleX('+fold+')'})
   }
   play(leaf,frames,duration,offset)
   play(leaf.firstChild,wings,duration,offset)
+  if(lit){
+    // A contact shadow appears only as the leaf approaches the stone.
+    const shade=document.createElement('span')
+    shade.className='contact-shade'
+    leaf.prepend(shade)
+    play(shade,[
+      {offset:0,opacity:0,transform:'translateY(190%) scale(1.4)'},
+      {offset:.738,opacity:0,transform:'translateY(190%) scale(1.4)'},
+      {offset:.78,opacity:.92,transform:'translateY(10%) scale(.86)'},
+      {offset:.8,opacity:.68,transform:'translateY(30%) scale(.94)'},
+      {offset:.837,opacity:.92,transform:'translateY(10%) scale(.86)'},
+      {offset:1,opacity:.92,transform:'translateY(10%) scale(.86)'}
+    ],duration,offset)
+  }
 }
 function remove(){
   clearTimeout(fade);fade=null
@@ -231,7 +259,8 @@ function sync(){
     if(next&&!document.hidden)mount(next)
   }
   if(!stage)return
-  rest(document.hidden||!!document.querySelector('dialog[open]:not(#entry-seal)')||
+  const pocket=kind==='paper'&&root.matches('.garden-immersive,.garden-in-view')
+  rest(document.hidden||pocket||!!document.querySelector('dialog[open]:not(#entry-seal)')||
     body.classList.contains('kabuto-flying')||root.classList.contains('inking'))
 }
 const changes=new MutationObserver(sync)
@@ -248,8 +277,9 @@ window.addEventListener('resize',()=>{
   clearTimeout(timer)
   timer=setTimeout(()=>{
     const portrait=innerWidth<=innerHeight,narrow=innerWidth<=500
-    if(stage&&(portrait!==tall||narrow!==small)){remove();sync()}
+    const refresh=stage&&(portrait!==tall||narrow!==small)
     tall=portrait;small=narrow
+    if(refresh){remove();sync()}
   },180)
 },{passive:true})
 let tall=innerWidth<=innerHeight,small=innerWidth<=500

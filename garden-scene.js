@@ -251,6 +251,28 @@ function createBasin(canvas,photo,action,sfx,quiet){
     }
     ctx.closePath()
     ctx.clip()
+    // The photograph already contains an upside-down maple in the pool.
+    // Refract only its narrow bands, behind the working parts. A passing
+    // blade increases the displacement, then the reflection settles.
+    if(!quiet()){
+      const breeze=1.8*sin(time*1.32)+.83*sin(time*3.18)
+      const chop=min(1,.15*m.spin+.7*m.impact+.36*boost)
+      ctx.globalAlpha=.75
+      for(let j=0;j<8;j++){
+        const y=59+j*9
+        const dx=breeze+(.58+chop*2.8)*sin(3.2*time+j*.97)
+        const dy=.78*sin(j*.6+time*2.59)+chop*sin(time*6+j*.65)
+        ctx.drawImage(pool,38+dx,y+dy,148,9,-122,y-160,148,9)
+      }
+      // Sun flecks stay inside the lip, including on the night camera.
+      for(let j=0;j<5;j++){
+        const a=j*4.72+time*(1.45+.08*j)
+        const x=37+j*16+4*breeze,y=22+16*sin(4.3*j)+3*cos(a)
+        ctx.globalAlpha=(.19+.14*chop)*(.5+.5*sin(a))**3
+        disk(x,y,3.4+2*cos(a),.87,'#fff2b7')
+      }
+      ctx.globalAlpha=1
+    }
     // A narrow band of reflected wood sits behind the actual paddles.
     // Clip all reflected light and the ripples to the inner stone lip.
     ctx.save()
@@ -456,7 +478,7 @@ function createBasin(canvas,photo,action,sfx,quiet){
     const sx=canvas.width/526,sy=canvas.height/339
     const k=g.ry/g.rx
     // Feed jet, chamber surface and the bobbing reflected bamboo.
-    let l=-40,t=-64,r=154,b=116
+    let l=-122,t=-102,r=154,b=116
     if(m.tilt!==tilt)r=306
     if(m.wheel!==axle||m.knock!==knock||m.impact||m.jet.length){
       l=-194;b=170
@@ -3210,7 +3232,11 @@ function installClasp(){
   // Flight endpoints change with the view. Seat travelling coins once and
   // let the escapement keep its clock, including a pending start.
   window.addEventListener('resize',()=>reframe())
-  return {fly,finish,reframe,update,crop:swarm.crop}
+  function crop(camera){
+    swarm.crop(camera)
+    groveCamera?.crop(camera)
+  }
+  return {fly,finish,reframe,update,crop}
 }
 const clasp=installClasp()
 
@@ -3505,6 +3531,15 @@ function installBox(){
       settle(ended?g.target>=(g.open ? .48 : .61):!g.open)
     }
   }
+  // A touch on the lacquer is also an invitation to open the garden.
+  // Keep pan-y on the lid. The browser cancels the click for a scroll.
+  // Dragging the latch and keyboard activation keep their existing paths.
+  find('.box-outer').addEventListener('click',event=>{
+    if(event.defaultPrevented||latch.contains(event.target)||handle||gesture||
+       land.dataset.lid!=='closed'||event.button!==0)return
+    beginMotion(true)
+    settle(true)
+  })
   tray.addEventListener('pointerdown',pointerDown)
   tray.addEventListener('pointermove',pointerMove)
   for(const name of ['pointerup','pointercancel','lostpointercapture'])tray.addEventListener(name,release)
@@ -3521,6 +3556,289 @@ function installBox(){
   return {openNow(){if(land.dataset.lid!=='open')stop(true)}}
 }
 const boxLid=installBox()
+
+// The garden has its own wind because the photo, sand and water share a
+// moving camera. Everything here stays in the photograph's coordinate system.
+function installGrove(){
+  if(!ctx||!window.MutationObserver)return
+  const bed=find('#garden-bed')
+  const grove=document.createElement('canvas')
+  const brush=grove.getContext('2d',localPixels)
+  if(!brush)return
+  grove.className='maple-grove'
+  grove.setAttribute('aria-hidden','true')
+  // The WebKit night camera is inserted directly after .garden-fireflies.
+  // Stay above both cameras but below the wooden rake.
+  tool.before(grove)
+  let crop,view,raf=0,last=0,clock=0,night=0
+  let lights,crown,cast,leaf,shadow,sun,moon,fieldWidth,fieldHeight
+  let x0,y0,width,height
+  function sheet(name,width,height){
+    const c=document.createElement('canvas')
+    c.width=width;c.height=height;c.className=name
+    return c
+  }
+  // Separate the low-frequency tree shade from the fixed grains. The
+  // stationary warm pass partly lifts the baked shadow. The moving pass
+  // restores the same luminance at rest, leaving the rake's relief intact.
+  function canopy(){
+    if(!mask)return
+    const sw=crop?216:314,sh=crop?294:202
+    const left=crop ? .61 : .67,depth=crop ? .83 : 1
+    const light=sheet('sun-bed',sw,sh),shade=sheet('sand-shade',sw,sh)
+    const a=light.getContext('2d',{willReadFrequently:true}),b=shade.getContext('2d',localPixels)
+    if(!a||!b)return
+    a.drawImage(photo,0,0,photo.naturalWidth*left,photo.naturalHeight*depth,0,0,sw,sh)
+    let lifted
+    try{lifted=a.getImageData(0,0,sw,sh)}catch{return} // Local file previews may restrict pixel reads.
+    const dark=b.createImageData(sw,sh),p=lifted.data,q=dark.data
+    for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+      const i=4*(y*sw+x),g=p[i+1]
+      const inSand=mask[floor(y*depth*h/sh)*w+floor(x*left*w/sw)]
+      // Leave contact shade against the stones fixed. Feather it out
+      // before either the moving projection or its penumbra reaches moss.
+      const shore=crop?1:(sqrt((x/61)**2+((y-84)/55)**2)-1)*2.8
+      const edge=clamp(min((sw-x-1)/33,(sh-y-1)/36,shore),0,1)
+      const density=inSand?edge*clamp((216-g)/48,0,1)*clamp((g-72)/42,0,1):0
+      const lift=.63*density
+      const value=g+lift*(224-g)
+      p[i]=255;p[i+1]=224;p[i+2]=183;p[i+3]=255*lift
+      q[i]=54;q[i+1]=39;q[i+2]=35
+      q[i+3]=255*(value-g)/max(1,value-39)
+    }
+    a.putImageData(lifted,0,0);b.putImageData(dark,0,0)
+    return [light,shade]
+  }
+
+  // Seven lobes, alternating serrations, a folded face and fine veinlets.
+  // All the pigment is painted once, including the detached leaf.
+  function maple(brush,x,y,length,angle,tone,tilt){
+    brush.save()
+    brush.translate(x,y)
+    brush.rotate(angle)
+    brush.scale(length,length*tilt)
+    brush.lineCap='round'
+    brush.beginPath()
+    brush.moveTo(0,.02);brush.quadraticCurveTo(.1,.1,.015,.55)
+    brush.strokeStyle='#723526';brush.lineWidth=.029;brush.stroke()
+    for(let n=-3;n<=3;n++){
+      brush.save()
+      brush.rotate(n*.542+.036*sin(x+n*6.7))
+      brush.scale(.82+.13*cos(2*n+x),1-.05*n*n+.04*sin(n*3+x))
+      const ink=brush.createLinearGradient(-.14,-.6,.13,-.36)
+      ink.addColorStop(0,'#791b2b');ink.addColorStop(.45,tone)
+      ink.addColorStop(.53,'#f68776');ink.addColorStop(1,'#b52236')
+      brush.fillStyle=ink
+      brush.beginPath()
+      brush.moveTo(0,.035)
+      for(let k=1;k<=28;k++){
+        const u=k/28
+        const width=.144*sin(PI*u**.77)*(k%2?1:.84)
+        brush.lineTo(width+.028*u*u,-u)
+      }
+      for(let k=27;k>=0;k--){
+        const u=k/28
+        brush.lineTo(-.14*sin(PI*u**.72)*(k%2?1:.82)+.028*u*u,-u)
+      }
+      brush.fill()
+      brush.beginPath()
+      brush.moveTo(.02,-.9);brush.lineTo(0,0)
+      for(let i=1;i<7;i++){
+        const u=i*.095
+        brush.moveTo(0,-u);brush.lineTo(.095,-u-.123)
+        brush.moveTo(0,-u-.042);brush.lineTo(-.099,-u-.19)
+      }
+      brush.strokeStyle='#ffe4a74d';brush.lineWidth=.009;brush.stroke()
+      brush.restore()
+    }
+    brush.restore()
+  }
+  function twig(){
+    const crown=sheet('momiji',380,238),c=crown.getContext('2d',localPixels)
+    // Connect to the fork of the maple in the upper-right corner.
+    const wood=(points,weight)=>{
+      c.beginPath();c.moveTo(points[0],points[1])
+      c.bezierCurveTo(...points.slice(2));c.lineWidth=weight;c.strokeStyle='#361712';c.stroke()
+      c.lineWidth=weight*.27;c.strokeStyle='#ac6143';c.stroke()
+    }
+    wood([387,6,279,93,248,43,62,159],5)
+    wood([278,59,208,96,221,139,116,184],2.7)
+    wood([208,81,145,97,138,69,87,90],2.1)
+    const leaves=[[261,63,51,4.3],[218,79,38,3.2],[187,89,40,5.9],[103,87,41,5.36],
+      [180,144,51,2.8],[152,111,53,4.2],[112,131,38,5.2],[63,159,56,4.28],[121,181,45,3.81]]
+    for(const [x,y,s,a] of leaves)maple(c,x,y,s,a,x%2?'#d34246':'#ab263b',.7+.24*cos(y))
+    // Let the edge of the branch catch the light in the fountain close-up.
+    wood([345,34,342,102,285,134,260,175],2.4)
+    maple(c,306,108,51,4.71,'#9b182b',.83)
+    maple(c,280,147,48,2.95,'#bd3031',.94)
+    maple(c,258,177,54,3.4,'#cb4244',.72)
+    const cast=sheet('momiji-shadow',190,119),d=cast.getContext('2d',localPixels)
+    // Bake the penumbra once. A live blur at fountain zoom would repaint
+    // hundreds of thousands of pixels every frame on software WebKit.
+    d.shadowBlur=4;d.shadowColor='#2d170f';d.shadowOffsetX=190
+    d.drawImage(crown,-190,0,190,119)
+    return [crown,cast]
+  }
+
+  const turn=PI*2,duration=18000
+  const gust=t=>.56*sin(turn*t*2)+.3*sin(turn*t*5-.88)+.14*sin(turn*t*11+1.4)
+  function gleam(color){
+    const pad=sheet('glow',112,112)
+    const c=pad.getContext('2d',localPixels)
+    const radial=c.createRadialGradient(56,56,0,56,56,56)
+    radial.addColorStop(0,color+'88')
+    radial.addColorStop(.42,color+'40')
+    radial.addColorStop(1,color+'00')
+    c.fillStyle=radial;c.fillRect(0,0,112,112)
+    return pad
+  }
+  function prepare(){
+    crop=square
+    lights=canopy()
+    ;[crown,cast]=twig()
+    leaf=sheet('maple-drift',144,144)
+    maple(leaf.getContext('2d',localPixels),72,75,67,0,'#d53924',.95)
+    shadow=sheet('maple-contact',72,72)
+    const c=shadow.getContext('2d',localPixels)
+    c.shadowColor='#261209';c.shadowBlur=3;c.shadowOffsetX=72
+    c.drawImage(leaf,-72,0,72,72)
+    sun=gleam('#fff2ae');moon=gleam('#a4eaff')
+  }
+  function paint(){
+    const t=clock/duration%1
+    const wind=gust(t),bend=gust(t-.014),day=1-night
+    const w=fieldWidth,h=fieldHeight
+    brush.clearRect(x0,y0,width,height)
+    if(lights&&day>0&&!view?.close){
+      const sw=w*(crop ? .61:.67),sh=h*(crop ? .83:1)
+      brush.globalAlpha=day
+      brush.drawImage(lights[0],0,0,sw,sh)
+      brush.save()
+      brush.rotate(-.0366*wind)
+      const s=1+.024*wind
+      brush.transform(s,0,.052*bend,s,0,0)
+      brush.globalAlpha=(.85-.14*bend)*day
+      brush.drawImage(lights[1],0,0,sw,sh)
+      brush.restore()
+    }
+    // Gently changing sky light reaches the left lip, moss and spout.
+    const beam=crop?w*.16:w*.125
+    const x=w*(crop ? .688:.752)+beam*.14*bend,y=h*(crop ? .177:.36)+beam*.08*wind
+    if(!view?.close&&x+beam*2>x0&&x-beam*1.5<x0+width){
+      const glow=.52+.33*wind+.09*sin(turn*t*21)
+      brush.globalAlpha=glow*.90
+      brush.drawImage(night>.5?moon:sun,x-beam*.56,y-beam*.58,beam*1.12,beam*1.16)
+      brush.globalAlpha=glow*.64
+      brush.drawImage(sun,x+beam*.42,y+beam*.084,beam*.65,beam*.53)
+    }
+    // Pivot the bough around the fork in the photograph. Its reflection
+    // on the moss travels farther than the leaves that cast it.
+    const bw=w*(crop ? .26:.2),bh=bw*238/380
+    const bx=w*(crop ? .735:.818),by=-.022*w*.43
+    if(x0<bx+bw*.12&&x0+width>bx-bw*1.15&&y0<by+bh*1.4){
+      const angle=.059*bend+.008*sin(turn*t*17)
+      brush.save()
+      brush.translate(bx,by)
+      brush.rotate(angle)
+      brush.transform(1,0,.07*bend,1,0,0)
+      brush.globalAlpha=(.34+.09*wind)*(1-.39*night)
+      brush.drawImage(cast,-bw*(.925-.04*wind),bh*.145,bw,bh)
+      brush.globalAlpha=1-night*.47
+      brush.drawImage(crown,-bw,0,bw,bh)
+      brush.restore()
+    }
+    if(t<.86&&!view?.close){
+      // A broad swaying descent becomes a short skid. The shadow's
+      // displacement vanishes with altitude, leaving contact shade.
+      const u=clamp(t*1.84,0,1),skid=1-Math.exp(-max(0,t-.544)*31)
+      const sway=sin(u*turn*2.4)*sin(PI*u)
+      const size=w*(crop ? .054:.034)
+      const lx=w*((crop ? .521:.651)-.27*u-.038*skid-.056*sway)
+      const ly=h*((crop ? .104:.172)+(crop ? .566:.612)*u**1.2+.039*sway+.03*skid)
+      const altitude=1-u,span=size*(.82+.2*altitude)
+      const spin=(79+u*245+62*sway+19*skid)*PI/180
+      const pitch=.14+.86*abs(cos(PI*u*4+.48))
+      const opacity=clamp(min(t*32,(.86-t)*5),0,1)*(1-.5*night)
+      brush.save()
+      brush.translate(lx+size*(.068+1.44*altitude),ly+size*(.081+2.34*altitude))
+      brush.rotate(spin)
+      brush.globalAlpha=opacity*(.09+.38*u**3)
+      brush.drawImage(shadow,-span*.5,-size*pitch*.395,span,size*pitch*.79)
+      brush.restore()
+      brush.save()
+      brush.translate(lx,ly);brush.rotate(spin)
+      brush.globalAlpha=opacity
+      brush.drawImage(leaf,-span*.5,-span*pitch*.5,span,span*pitch)
+      brush.restore()
+    }
+    brush.globalAlpha=1
+  }
+  // The camera can exceed 4,000px across. Use a single bounded surface,
+  // reproject it only on resize, and never read pixels in the frame loop.
+  function resize(){
+    fieldWidth=view?.width||stage.clientWidth
+    fieldHeight=view?.height||stage.clientHeight
+    x0=view?.x||0;y0=view?.y||0
+    width=view?.w||fieldWidth;height=view?.h||fieldHeight
+    // The close-up already has animated water, dappled reflections and
+    // specular flecks. Restrict the moving foreground to the overhang.
+    if(view?.close)height=max(0,min(height,(crop ? .218 : .42)*fieldHeight-y0))
+    grove.hidden=!width||!height
+    if(grove.hidden)return
+    const density=min(devicePixelRatio||1,localPixels.willReadFrequently?1.12:1.65,
+      sqrt((localPixels.willReadFrequently?158000:620000)/(width*height)))
+    const cw=ceil(width*density),ch=ceil(height*density)
+    if(grove.width!==cw)grove.width=cw
+    if(grove.height!==ch)grove.height=ch
+    Object.assign(grove.style,{left:x0+'px',top:y0+'px',width:width+'px',height:height+'px'})
+    brush.setTransform(cw/width,0,0,ch/height,-x0*cw/width,-y0*ch/height)
+  }
+  let interval=16,lastTick=0
+  function frame(now){
+    // On a congested compositor leave room for the wheel and touch
+    // input. Slow wind still follows elapsed time and never slows water.
+    if(lastTick)interval+=.12*(min(90,now-lastTick)-interval)
+    lastTick=now
+    if(last&&interval>21&&now-last<(drag!=null?80:55)){
+      raf=requestAnimationFrame(frame)
+      return
+    }
+    const dt=last?min(120,now-last):0
+    last=now;clock+=dt
+    const evening=garden.classList.contains('firefly-hour')
+    night=clamp(night+(evening?1:-1)*dt/1950,0,1)
+    if(width&&height)paint()
+    raf=requestAnimationFrame(frame)
+  }
+  function sync(){
+    const still=quiet()
+    const live=stage.classList.contains('live')&&!document.hidden&&!bed.classList.contains('eclipsed')
+    if(still||!live||square===undefined||square!==narrow.matches){
+      if(raf)cancelAnimationFrame(raf)
+      raf=last=lastTick=0
+      if(still)grove.hidden=true
+      return
+    }
+    if(raf&&square===crop)return
+    if(crop!==square)prepare()
+    if(bed.classList.contains('night-set'))night=1
+    grove.hidden=false
+    resize()
+    if(!raf)raf=requestAnimationFrame(frame)
+  }
+  const changes=new MutationObserver(sync)
+  for(const el of [stage,bed,document.documentElement])changes.observe(el,{attributes:true,attributeFilter:['class']})
+  photo.addEventListener('load',sync)
+  document.addEventListener('visibilitychange',sync)
+  contrastMode.addEventListener?.('change',sync)
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!view&&raf)resize()}).observe(stage)
+  else window.addEventListener('resize',resize)
+  grove.hidden=true
+  sync()
+  return {crop(camera){view=camera;if(raf)resize()}}
+}
+const groveCamera=installGrove()
+
 
 // The same sand, water clock, and controls travel into the top layer.
 // This also works in browsers with modal dialogs but no Fullscreen API.
@@ -3642,7 +3960,7 @@ function installRetreat(){
     if(full.open)full.close()
     const native=ownsScreen&&document.fullscreenElement===root
     ownsScreen=false
-    if(native)document.exitFullscreen().catch(()=>{})
+    const restore=native?document.exitFullscreen().catch(()=>{}):null
     stage.removeAttribute('style')
     spout.tabIndex=canvas.tabIndex=0
     coins.forEach((coin,i)=>coin.tabIndex=claimed.has(i)?-1:0)
@@ -3652,10 +3970,17 @@ function installRetreat(){
     root.classList.remove('garden-immersive')
     clasp.crop(null)
     expand.focus({preventScroll:true})
-    // Anchor to the actual control when the window has reflowed during rotation.
-    const delta=expand.getBoundingClientRect().top-previous.top
-    window.scrollTo({left:previous.x,top:window.scrollY+delta,behavior:'instant'})
-    size()
+    // A native exit in Firefox can finish before the device's viewport
+    // returns. Set the anchor immediately, then correct it after reflow
+    // only while the visitor still has focus on the same return control.
+    const anchor=()=>{
+      if(prior||full.open||document.activeElement!==expand)return
+      const delta=expand.getBoundingClientRect().top-previous.top
+      if(abs(delta)>.5)window.scrollTo({left:previous.x,top:window.scrollY+delta,behavior:'instant'})
+      size()
+    }
+    anchor()
+    if(restore)restore.then(()=>requestAnimationFrame(()=>requestAnimationFrame(anchor)))
   }
   function enter(){
     if(prior||!photo.naturalWidth)return

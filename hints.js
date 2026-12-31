@@ -7,6 +7,7 @@
   const rules=[
     ['#motion-enable','Start with the seal and choose sound or silence.'],
     ['.hero-ctas a[href="#works"]','Follow the beetle to my papers.','papers'],
+    ['.garden-path','Open the lacquer box and find three crests to unlock my invitation.'],
     ['#reel-play','See the research behind each portrait.'],
     ['#audio-toggle','Mix the landscape and sound effects separately.'],
     ['.study-choices button','Switch fields to compare the research.'],
@@ -62,10 +63,15 @@
     const w=tip.offsetWidth,h=tip.offsetHeight
     const center=box.left+box.width*.5
     const x=Math.min(innerWidth-w-12,Math.max(12,center-w*.5))
-    // Keep the beetle's perch clear and never cover the active control.
-    const below=box.bottom+h+18<innerHeight&&(key==='papers'||box.top-h-18<edge)
-    const y=below?box.bottom+12:box.top-h-12
-    if(y<0||y+h>innerHeight)return clear()
+    // On a narrow layout the lantern sits below the two main actions.
+    // Leave the whole row and the beetle's perch clear of the paper hint.
+    const path=key==='papers'&&el.parentElement.querySelector('.garden-path')
+    const stacked=path&&path.getBoundingClientRect().top>=box.bottom
+    const above=box.top-h-(stacked?48:12)
+    const below=!stacked&&box.bottom+h+18<innerHeight&&
+      (key==='papers'||el.matches('.garden-path')||above<edge+6)
+    const y=below?box.bottom+12:above
+    if(y<(stacked?edge:0)||y+h>innerHeight)return clear()
     tip.classList.toggle('below',below)
     tip.style.left=Math.round(x)+'px'
     tip.style.top=Math.round(y)+'px'
