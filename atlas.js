@@ -80,19 +80,42 @@
   gate.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
   const area=get('.at-viewport'),chart=get('.at-chart'),earth=get('.at-earth')
   const sheet=get('.at-sheet'),voyageFile=document.currentScript.dataset.voyage
-  let voyage,loading,approach
+  let voyage,loading,approach,cover,openedAt,expiry
+  const contrast=matchMedia('(forced-colors: active), (prefers-contrast: more)')
+  const motion=()=>!document.documentElement.classList.contains('still')&&!contrast.matches
+  // Keep the first glimpse independent of the report and map download.
+  // A tap, keyboard action or filter change always wins over the opening.
+  function uncover(){
+    if(openedAt==null)return
+    openedAt=null
+    clearTimeout(expiry)
+    chart.classList.remove('at-unseal')
+    voyage?.uncover()
+  }
+  for(const type of ['pointerdown','keydown','click'])dialog.addEventListener(type,uncover,true)
   function embark(){
+    if(motion()&&!cover){
+      cover=new Image()
+      cover.fetchPriority=dialog.open?'auto':'low'
+      cover.src='art/atlas-byobu.svg'
+    }
     if(voyage||loading)return
     approach?.disconnect()
-    // Request both illustrations alongside the module, even on a cold tap.
+    // Request the illustrations alongside the module, even on a cold tap.
     const tile=new Image()
     if(!dialog.open)tile.fetchPriority='low'
     tile.src=sheet.querySelector('canvas').dataset.tide
     if(!earth.hasAttribute('src')||earth.complete&&!earth.naturalWidth)earth.src=earth.dataset.map
     loading=import(voyageFile).then(async({mount})=>{
       voyage=await mount(dialog,sheet,ports.PH,tile)
-      if(dialog.open)voyage.show(regions,selected,{z,x,y})
-    }).catch(error=>{loading=null;console.warn('Atlas motion unavailable',error)})
+      if(dialog.open)display()
+    }).catch(error=>{loading=null;uncover();console.warn('Atlas motion unavailable',error)})
+  }
+  function display(){
+    if(!voyage)return
+    clearTimeout(expiry)
+    voyage.show(regions,selected,{z,x,y},openedAt,cover)
+    chart.classList.remove('at-unseal')
   }
   // After the opening, prepare only when a compass is in reach. This does
   // not allocate the drawing buffers or start motion until the dialog opens.
@@ -250,7 +273,7 @@
     if(mapped<hits)rows.append(make('p',fmt(hits-mapped)+' without a listed country'))
     if(!hits)rows.append(make('p','No visits reported in this period.'))
     reset(true)
-    voyage?.show(regions,selected,{z,x,y})
+    display()
     const bars=get('.at-bars')
     bars.replaceChildren()
     const peak=Math.max(1,...days.map(d=>d.hits))
@@ -285,6 +308,10 @@
     opener=a
     reportDay=''
     period=7
+    openedAt=motion()?performance.now():null
+    chart.classList.toggle('at-unseal',openedAt!=null)
+    // Keep a static map usable even if module loading stalls.
+    if(openedAt!=null)expiry=setTimeout(uncover,1450)
     dialog.showModal()
     document.documentElement.classList.add('atlas-view')
     render()
@@ -299,6 +326,7 @@
   dialog.addEventListener('close',()=>{
     if(dialog.open)return
     document.documentElement.classList.remove('atlas-view')
+    uncover()
     voyage?.stop()
     drag=null
     opener?.focus({preventScroll:true})

@@ -922,6 +922,10 @@ function bindScenes(){
     vacant=flying
   })
   document.addEventListener('kabuto-launch',()=>cue('wings',{pan:-.35,level:.43,rate:1.24,space:3}))
+  document.addEventListener('atlas-latch',()=>{
+    cue('seal',{level:.47,rate:.78,pan:-.16})
+    cue('paper',{level:.62,rate:.87,pan:.12})
+  })
   // The browser can dispatch animationstart for the paused doors before a
   // tap. Start the nine-stroke recording only when the nib is released.
   document.addEventListener('fjpm-inscribe',event=>{

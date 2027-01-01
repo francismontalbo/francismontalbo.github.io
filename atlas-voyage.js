@@ -409,7 +409,8 @@ function chartModel(canvas,land,tile,home){
       c.globalAlpha=1
     }
   }
-  function markers(t,z,tx,ty){
+  function markers(t,z,tx,ty,opacity){
+    c.globalAlpha=opacity
     c.setTransform(1,0,0,1,0,0)
     for(const dot of dots){
       const x=(tx+z*dot.u)*widthPx,y=(ty+z*dot.v)*heightPx
@@ -418,10 +419,10 @@ function chartModel(canvas,land,tile,home){
       c.drawImage(dot.selected?chosen:ruby,Math.round(x-size/2),Math.round(y-size/2),size,size)
       if(!dot.selected)continue
       const age=clamp(t%2.8/2.21),phase=1-(1-age)**2
-      c.globalAlpha=1-phase
+      c.globalAlpha=opacity*(1-phase)
       c.lineWidth=density;c.strokeStyle='#ffe8a8'
       c.beginPath();c.arc(x,y,(size/2+5*density)*(.77+1.43*phase),0,TAU);c.stroke()
-      c.globalAlpha=1
+      c.globalAlpha=opacity
       if(x>=0&&x<=widthPx&&y>=0&&y<=heightPx){
         const left=clamp(x,.23*widthPx,.77*widthPx)-title.width/2
         const top=y<heightPx*.29?y+24*density:y-24*density-title.height
@@ -429,7 +430,91 @@ function chartModel(canvas,land,tile,home){
       }
     }
   }
-  function draw(time,view){
+  // A line of sunlight slips through the seam, then catches the home
+  // bearing and runs out along the actual paths in the selected report.
+  // Everything shares the ship's frame and its existing 48 px light stamp.
+  function dawn(seconds){
+    if(seconds<0)return
+    const split=clamp(seconds/.8)
+    if(split<1){
+      const a=sin(split*Math.PI)
+      // The glint arcs from the compass to the Philippines as the doors clear.
+      const k=hasVisits?clamp((split-.27)/.55):0
+      const s=k*k*(3-2*k),cx=480+s*(hx-480),cy=225+s*(hy-225)-65*sin(Math.PI*s)
+      c.globalAlpha=a*(1-s)*.75
+      c.drawImage(spark,480-116*a,225-361*a,232*a,722*a)
+      c.globalAlpha=a
+      c.drawImage(spark,cx-106,cy-106,212,212)
+      c.drawImage(spark,cx-280*a,cy-12*a,560*a,24*a)
+      for(let i=0;i<34;i++){
+        const angle=i*2.39996
+        const distance=(1-(1-split)**2)*(100+i*9)
+        const x=480+distance*cos(angle),y=225+distance*sin(angle)*.66-39*split
+        const r=3+3*sin(i*1.1+split*6)+i%4
+        c.drawImage(spark,x-r,y-r,r*2,r*2)
+      }
+      c.globalAlpha=1
+    }
+    if(!hasVisits||seconds<=.45)return
+    const u=clamp((seconds-.45)/1.31),travel=1-(1-u)**3
+    const light=sin(Math.PI*(1-(1-u)**4))
+    c.globalAlpha=light*.84
+    c.drawImage(spark,hx-110,hy-110,220,220)
+    c.drawImage(spark,hx-243,hy-14,486,28)
+    c.globalAlpha=(1-u)**2
+    c.strokeStyle=ivory;c.lineWidth=px
+    c.beginPath();c.arc(hx,hy,22*px+travel*196,0,TAU);c.stroke()
+    for(let i=0;i<min(arcs.length,10);i++){
+      const stage=clamp(u*1.4-.04*i)
+      if(stage<=0||stage>=1)continue
+      const [x,y]=arcs[i].point(stage*(2-stage))
+      c.globalAlpha=sin(stage*Math.PI)
+      c.drawImage(spark,x-16*px,y-16*px,32*px,32*px)
+    }
+    c.globalAlpha=1
+  }
+  // Flatten the gilded screens once. The gap in the source holds the
+  // two cast shadows. Cropping each half costs two blits, no moving DOM
+  // layers, SVG re-rasterisation or extra full-screen compositing.
+  let plate,sounded=false
+  function screens(t,cover){
+    if(!plate){
+      const p=bitmap(1080,H)
+      p.drawImage(cover,0,0,480,H,0,0,480,H)
+      p.drawImage(cover,480,0,480,H,600,0,480,H)
+      for(const edge of [480,600]){
+        const shade=p.createLinearGradient(edge,0,540,0)
+        shade.addColorStop(0,'#100700ed')
+        shade.addColorStop(.29,'#10070080')
+        shade.addColorStop(1,'#10070000')
+        p.fillStyle=shade;p.fillRect(min(edge,540),0,60,H)
+      }
+      plate=p.canvas
+    }
+    if(t>=0&&!sounded){
+      sounded=true
+      canvas.dispatchEvent(new Event('atlas-latch',{bubbles:true}))
+    }
+    const u=clamp(t/1.07)
+    // Accelerate from the catch, then let the rails coast into the frame.
+    const travel=540*u**3/(u**3+.42*(1-u)**3)
+    const scale=widthPx/W
+    c.setTransform(scale,0,0,heightPx/H,0,0)
+    c.drawImage(plate,0,0,540,H,-travel,0,540,H)
+    const edge=480+travel
+    // Do not let one leaf's shadow fall over the other leaf.
+    const shade=min(60,travel)
+    c.drawImage(plate,600-shade,0,480+shade,H,edge-shade,0,480+shade,H)
+    // The reflected light runs down the brass to the compass pivot.
+    if(t<.35){
+      const v=clamp((t+.48)/.48),y=225*(1-(1-v)**2)
+      c.globalAlpha=v*(1-clamp(t/.35))
+      c.drawImage(spark,480-48,y-48,96,96)
+      c.drawImage(spark,480-107,y-5,214,10)
+      c.globalAlpha=1
+    }
+  }
+  function draw(time,view,reveal,cover){
     const {z,x,y}=view
     const tx=(1-z)*.5+x,ty=(1-z)*.5+y
     left=-tx*W/z;right=left+W/z
@@ -449,7 +534,13 @@ function chartModel(canvas,land,tile,home){
     c.setTransform(a/W,0,0,b/H,widthPx*tx,heightPx*ty)
     if(!outside(493,426,182,107))vessel(time)
     beacon(time)
-    markers(time,z,tx,ty)
+    if(reveal<1.76)dawn(reveal)
+    if(reveal>=.64){
+      markers(time,z,tx,ty,clamp((reveal-.64)/.4))
+      c.globalAlpha=1
+    }
+    if(reveal<1.07&&cover)screens(reveal,cover)
+    else plate=null
   }
   return {engrave,draw}
 }
@@ -457,7 +548,7 @@ export async function mount(dialog,sheet,home,tile){
   const chart=sheet.parentElement,canvas=sheet.querySelector('canvas'),land=sheet.querySelector('img')
   await Promise.all([tile.decode(),land.decode()])
   let groups,active,id,last,elapsed=0,playing=false,seen=true,model,width=0
-  let view,target,transition,dirty
+  let view,target,transition,dirty,opening,cover
   // Several keyboard or tap actions can arrive before one paint.
   // Only the last requested view needs a new set of line weights.
   function paint(){
@@ -465,7 +556,10 @@ export async function mount(dialog,sheet,home,tile){
       model.engrave(width,groups,active,target.z)
       dirty=false
     }
-    model.draw(elapsed,view)
+    // Time zero is the latch releasing, 660 ms after opening the dialog.
+    const reveal=opening==null?Infinity:(performance.now()-opening-660)/1000
+    if(opening!=null&&reveal>=1.76)opening=null
+    model.draw(elapsed,view,reveal,cover)
   }
   function finish(){
     transition=null
@@ -495,6 +589,10 @@ export async function mount(dialog,sheet,home,tile){
   }
   function sync(){
     const run=dialog.open&&seen&&!document.hidden&&!document.documentElement.classList.contains('still')
+    if(!run&&opening!=null){
+      opening=null
+      if(dialog.open&&model&&width)dirty=true
+    }
     if(playing===run)return
     playing=run
     cancelAnimationFrame(id)
@@ -515,8 +613,10 @@ export async function mount(dialog,sheet,home,tile){
     visibility()
   }
   const resize=window.ResizeObserver?new ResizeObserver(measure):null
-  function show(regions,code,camera){
+  function show(regions,code,camera,openedAt,image){
     if(!groups){
+      cover=image?.complete&&image.naturalWidth?image:null
+      opening=cover?openedAt:null
       model=chartModel(canvas,land,tile,home)
       if(!model)return
       document.addEventListener('visibilitychange',sync)
@@ -537,11 +637,15 @@ export async function mount(dialog,sheet,home,tile){
     dialog.removeEventListener('scroll',visibility)
     resize?.disconnect()
     cancelAnimationFrame(id)
-    playing=false;seen=true;groups=model=null;width=0;transition=null
+    playing=false;seen=true;groups=model=null;width=0;transition=null;cover=opening=null
     sheet.classList.remove('at-ready')
     canvas.width=canvas.height=1
   }
+  function uncover(){
+    opening=null
+  }
   function focus(code,camera,animate){
+    uncover()
     if(!model||!width)return
     if(active!==code||target.z!==camera.z)dirty=true
     active=code;target=camera
@@ -549,5 +653,5 @@ export async function mount(dialog,sheet,home,tile){
     else finish()
     if(!playing)paint()
   }
-  return {show,stop,focus,current:()=>model&&view}
+  return {show,stop,focus,uncover,current:()=>model&&view}
 }

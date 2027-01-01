@@ -138,6 +138,60 @@ function lantern(place,side,lag){
     play(dust,frames,duration,offset)
   }
 }
+// Lantern occlusion on the right leaf. Render only the penumbra, once,
+// on three small transparent plates. The collar follows the lean, and the
+// loose hair continues forward for a moment when the head draws back.
+function watcher(){
+  if(!window.Path2D)return
+  const door=part('gate-watch')
+  door.style.cssText='inset:var(--top) var(--jamb) var(--base) auto;overflow:hidden;width:'+
+    (tall?'min(32vw,31vh)':'min(21vw,35vh)')
+  const beats=[
+    // seconds, distance behind the jamb, pitch, light intercepted
+    [0,89,  5,0],[.38,89,5,0],[.65,53,3,.26],[1.07,16,-1,.58],
+    [1.35,7,-3,.65],[1.64,5,-5,.64],[1.89,3,-9,.7],
+    [2.04,7,-8,.65],[2.26,65,3,.32],[2.51,97,6,0],
+    // A second, much shorter interruption if the visitor lingers.
+    [9.1,96,4,0],[9.36,41,1,.35],[9.6,27,-5,.45],[9.81,90,7,0],[23,89,5,0]
+  ]
+  const source=document.createElement('canvas')
+  source.width=520;source.height=360
+  const ink=source.getContext('2d')
+  if(!ink)return
+  function plate(path,blur,lag,pivot,opacity){
+    const el=document.createElement('canvas')
+    el.width=220;el.height=360
+    const c=el.getContext('2d')
+    if(!c)return
+    el.style.cssText='position:absolute;width:100%;height:auto;right:0;opacity:0;top:'+
+      (tall?'13%':'-.7%')+';transform-origin:'+pivot
+    // Project on a separate plate so the fade mask has no shadow of
+    // its own. Keep the penumbra inside the buffer on every engine.
+    ink.clearRect(0,0,520,360)
+    ink.shadowOffsetX=300;ink.shadowBlur=blur;ink.shadowColor='#060304'
+    ink.fill(new Path2D(path))
+    c.drawImage(source,300,0,220,360,0,0,220,360)
+    c.globalCompositeOperation='destination-in'
+    const falloff=c.createLinearGradient(0,114,0,350)
+    falloff.addColorStop(0,'black');falloff.addColorStop(.46,'#000d');falloff.addColorStop(1,'transparent')
+    c.fillStyle=falloff;c.fillRect(0,0,220,360)
+    door.appendChild(el)
+    play(el,beats.map(([time,x,angle,dark])=>({
+      offset:time/23,opacity:dark*opacity,
+      transform:'translate3d('+x+'%,'+round((x-9)*.039)+'%,0) rotate('+angle+'deg)'
+    })),23,-lag)
+  }
+  // Neck, kimono collar and the slope of the far shoulder.
+  plate('M99 119Q126 165 107 184L87 188L83 202C64 214 53 216 43 242Q34 287 10 357H253V141Z',17,.078,'78% 83%',.87)
+  // Inclined brow, bridge, upper lip and chin against the wood.
+  plate('M50 93C44 61 66 30 99 26C126 19 165 32 177 66C198 104 171 149 222 211L244 282Q172 240 129 194L109 165Q100 148 93 151C82 153 70 162 65 155L60 145Q51 144 55 138Q45 137 50 131L50 125C36 126 31 123 38 116L52 99Q47 96 50 93Z',4.4,0,'77% 62%',1)
+  // Discontinuous locks, with softer ends where they fall away from the door.
+  plate('M92 34C23 58 45 160 20 196C51 159 26 62 92 34M77 56Q35 95 74 169Q44 96 87 66ZM81 65C82 124 122 165 61 244C108 199 104 171 108 145Q123 200 69 276Q126 210 132 129L120 61Z',3.1,.122,'47% 20%',.81)
+  // The same interruption reaches the rim of the lantern first.
+  const veil=part('lamp-veil')
+  veil.style.cssText='right:var(--lamp-x);top:var(--lamp-y);width:var(--aura);aspect-ratio:1/1.4;transform:translate(50%,-50%);background:radial-gradient(closest-side,#140708 15%,#160706b0 47%,transparent 100%)'
+  play(veil,beats.map(([time,x,angle,dark])=>({offset:time/23,opacity:dark*.78})),23,.12)
+}
 function verge(lit,side){
   const place=side===1?'west':'east',lag=side===1?0:1.48
   if(lit)lantern(place,side,lag)
@@ -231,6 +285,7 @@ function mount(next){
   stage.className='air'
   stage.setAttribute('aria-hidden','true')
   ;(lit?yard:body).appendChild(stage)
+  if(lit)watcher()
   verge(lit,1);verge(lit,-1)
   const n=lit?8:5
   for(let i=0;i<n;i++)fall(lit,i)

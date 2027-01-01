@@ -4592,6 +4592,13 @@ html.atlas-view .at-cover{background:#112624}
 html.atlas-view body>:not(#visitor-atlas),
 html.atlas-view body>:not(#visitor-atlas) *,
 html.atlas-view .keepsake:after{animation-play-state:paused!important}
+/* Cover the static fallback only while the chart is preparing. The
+   moving screens themselves share the ship's canvas and frame clock. */
+.at-unseal .at-sheet:not(.at-ready){z-index:2}
+.at-unseal .at-sheet:not(.at-ready):after{
+  content:"";position:absolute;inset:0;
+  background:#0a211f url(art/atlas-byobu.svg) center/100% 100% no-repeat
+}
 
 /* air.css */
 body:has(>.air){isolation:isolate}
