@@ -223,6 +223,17 @@ html.still .air,html.garden-immersive body>.air,html.garden-in-view body>.air{di
   .air .fallen{max-width:12px}
 }
 @media print,(forced-colors:active),(prefers-contrast:more){.air{display:none!important}}
+/* Keep the real label and all controls in place if the software renderer
+   takes over. Release its single surface before the bow shot begins. */
+.courtyard{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.composite-gate:not(.aiming) .imperial-gate{perspective:none}
+.composite-gate:not(.aiming) .imperial-gate:before,
+.composite-gate:not(.aiming) .seal-print:before{content:none}
+.composite-gate:not(.aiming) .imperial-gate>.air{opacity:0;visibility:hidden;transition:none}
+.composite-gate:not(.aiming) .seal-print>svg{visibility:hidden}
+#entry-seal.composite-gate .leaflet{animation:none}
+.aiming .courtyard{display:none}
+.composite-gate .seal-options button{box-shadow:0 2px 5px #100500a6}
 
 /* The home player sits on the silk scroll. Direct links use the same
    controls on a compact paper sheet, without loading the scroll engine. */

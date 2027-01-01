@@ -40,6 +40,7 @@ const files={pines:'art/sound/pines.mp3',water:'art/sound/water.mp3',gestures:'a
 if(replay)files.unseal='art/sound/unseal.mp3'
 // Optional effects never block the opening or the main ambient tracks.
 const optional={
+  whisper:'art/sound/whisper.mp3',
   kiai:'art/sound/kiai.mp3',gate:'art/sound/gate-strike.mp3',bow:'art/sound/bow.mp3',impact:'art/sound/impact.mp3',
   hanabi:'art/sound/hanabi.mp3',
   garden:'art/sound/garden.mp3',hotaru:'art/sound/hotaru.mp3',pawl:'art/sound/pawl.mp3',makimono:'art/sound/makimono.mp3'
@@ -257,6 +258,7 @@ function measurePadding(buffer){
 // the water and wooden catches at zero crossings just before contact.
 const strike=4.07325
 const clips={
+  whisper:[0,1.54,.48,'whisper'],
   // The two catches precede a lacquer clapper and low shell resonance.
   arrival:[0,2.8,1.04,'makimono'],kiai:[0,1.1,1.06,'kiai'],
   gate:[0,1.45,1.08,'gate'],bow:[0,4.52,1.25,'bow'],
@@ -400,10 +402,20 @@ function yumiShot({detail}){
   // The shout peaks just before the string snaps. Its short recorded
   // tail settles 40 ms before the seal takes over.
   const voiceAt=release-.34
+  // An encounter changes the direction of the breath, never the visitor's
+  // sound choice. Keep it inside the quiet part of the draw before ignition.
+  const token=++shotID
+  const origin=document.getElementById('entry-seal')?.dataset.encounter
+  const breath={pan:origin==='west'?-.52:.49,level:origin ? .94 : .71,rise:.032,space:0}
+  const onset=.63
   if(native){
     // A single render of bowSamples includes the first wooden knock.
     // No overlapping seeks during the draw on MPEG-only browsers.
     native.warmShot()
+    const until=performance.now()+1000*onset
+    native.later('effects',onset,()=>{
+      if(token===shotID&&performance.now()-until<125&&native.ready('whisper'))cue('whisper',breath)
+    })
     if(native.ready('bow'))cue('bow',{space:0})
     else{
       // A cold MPEG decoder may still be opening the file. Use the
@@ -423,11 +435,15 @@ function yumiShot({detail}){
     cue('kiai',{delay:voiceAt,space:0})
     return
   }
-  const token=++shotID,start=ctx.currentTime
+  const start=ctx.currentTime
   impact(.9,1.13,0,.14)
   cue('spring',{rate:.71,level:1.8,space:0,damp:.059})
   load('gate').catch(()=>{})
   const current=()=>token===shotID&&active()&&levels.effects
+  load('whisper').then(()=>{
+    const delay=start+onset-ctx.currentTime
+    if(current()&&delay>=0)cue('whisper',{...breath,delay})
+  }).catch(()=>{})
   // A late or missing voice cannot delay the seal, play over the
   // brush, or reappear after mute, tab suspension or a new opening.
   load('kiai').then(()=>{
@@ -1060,7 +1076,7 @@ function mediaPlayer(){
         el.play()?.catch(()=>{if(el.onended===ended)release(voice)})
         return voice
       }
-      if(file==='kiai'||file==='gate'||file==='bow')el.onended=()=>release(voice)
+      if(file==='kiai'||file==='gate'||file==='bow'||file==='whisper')el.onended=()=>release(voice)
       if(Math.abs(el.currentTime-offset)>.001)el.currentTime=offset
       // Bound both by the playback head and a timer, even on a slow seek.
       el.ontimeupdate=()=>{if(el.currentTime>=offset+duration)release(voice)}
@@ -1140,7 +1156,7 @@ function mediaPlayer(){
     for(const el of beds){el.pause();el.volume=0}
   }
   function warmShot(){
-    for(const file of ['bow','kiai','gate']){
+    for(const file of ['bow','kiai','gate','whisper']){
       if(!voices.some(v=>v.file===file))voices.push({el:element(file),file})
     }
   }
@@ -1235,7 +1251,10 @@ async function on(early,timing){
       const started=Promise.all([ctx.resume(),...first.map(name=>load(name,early))])
       if(levels.effects){
         warmImpact()
-        if(entering)warmBow(token,timing)
+        if(entering){
+          warmBow(token,timing)
+          load('whisper').catch(()=>{})
+        }
       }
       await started
     }
